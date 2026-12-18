@@ -1,9 +1,9 @@
 # Welcome to Multiple Scattering from Scratch
 
-This interactive textbook teaches you how to build a complete photoelectron diffraction (PED) code in Python from scratch. One unified codebase, **`pyms`**, grows cleanly across three deeply illustrated chapters from **`v0.1`** to **`v1.0.0`**. You derive every equation step by step, run color-coded physics experiments, and verify every result against analytical laws, CPU-to-GPU parity checks, and published experimental spectra.
+This interactive textbook teaches you how to build a complete photoelectron diffraction (PED) code in Python from scratch. One unified codebase, **`pyms`** (`v1.1.0`), grows cleanly across **3 deeply illustrated chapters** (`v0.1` to `v1.0.0`), backed by **3 self-contained Mathematical Appendices**, **43 verified BibTeX references**, and **VESTA-grade 3D crystal and real-life Figure 1 visuals**. You derive every equation step by step, run color-coded physics experiments, and verify every result against analytical laws, CPU-to-GPU parity checks, and published experimental spectra.
 
 :::{note} How This Book Is Organized
-Every chapter follows the same eight-part textbook anatomy: level badge and learning objectives, physical picture with color schematics, slow step-by-step derivations with symbol tables, line-by-line code walkthroughs, live color experiments, automated Outside-Judge checks, worked exercises with collapsible `:::{dropdown}` solutions, and a recap bridging to the next version.
+Every chapter follows the same eight-part textbook anatomy: level badge and learning objectives, physical picture with color schematics, slow step-by-step derivations with symbol tables, line-by-line code walkthroughs, live color experiments, automated Outside-Judge checks, worked exercises with collapsible `:::{dropdown}` solutions, and a recap bridging to the next version. Complete line-by-line algebraic proofs live in the **Mathematical Appendices**, while every inline citation links automatically to **43 Crossref/DataCite-verified references** in `references.bib`.
 :::
 
 ## The Three-Chapter Journey (`v0.1` to `v1.0.0`)
@@ -25,6 +25,19 @@ Scale to high energies, heavy elements, and real surface-science benchmarks. You
 | **Ch. 1** | `v0.1` | <span class="badge-beginner">Beginner</span> | Numerov radial solver, phase shifts, $t_\ell$, $Y_{\ell m}$, $h_\ell^{(1)}$, refraction, single & low-order scattering | CO C 1s MFPAD (50–150 eV) |
 | **Ch. 2** | `v0.2` | <span class="badge-intermediate">Intermediate</span> | Kohn-Sham LDA, muffin-tin clusters, Hedin-Lundqvist $\Sigma$, LU & GMRES, Debye-Waller, PhD $\chi(k)$ | Sb/Ag(111) LEPD; CO/Ni(100) & h-BN/Ni(111) PhD |
 | **Ch. 3** | `v1.0.0` | <span class="badge-advanced">Advanced</span> | Axial `R-T-R`, Rehr-Albers, CPU/GPU plugin layer, Dirac spin-orbit & CDAD, community Rosetta Stone | 2H-MoS$_2$/Au(111), Ag(001), Au$_2$Sn/Au(111) XPD |
+
+## Mathematical Appendices & Verified Bibliography
+
+For readers who want every intermediate algebraic step without crowding the main chapters, three dedicated appendices accompany the textbook alongside a fully verified bibliography:
+
+- **Appendix A** ([`appendices/app_a_radial_numerov.md`](appendices/app_a_radial_numerov.md)): Separation of the 3D Schrödinger equation, Rydberg atomic units, Taylor proof of Numerov's $O(h^4)$ formula, Frobenius series & 5-point derivative stencil, muffin-tin matching, unitarity, optical theorem, and the exact hydrogenic $1s \to kp$ dipole integral.
+- **Appendix B** ([`appendices/app_b_propagator_rtr.md`](appendices/app_b_propagator_rtr.md)): Free-space Helmholtz Green's function, Gaunt/Wigner $3j$ two-center expansion, Dyson/KKR equation and emitter-column locality, spectral radius $\rho(TG)$ and restarted GMRES, exact axial `R-T-R` factorization ($O(\ell_{\max}^5) \to O(\ell_{\max}^3)$), separable Rehr-Albers propagators, far-field limit, and Snell refraction.
+- **Appendix C** ([`appendices/app_c_lda_dirac_thermal.md`](appendices/app_c_lda_dirac_thermal.md)): Logarithmic-grid radial Kohn-Sham LDA (VWN5/PZ81, Anderson mixing, Richardson extrapolation), Mattheiss muffin-tin superposition and Hedin-Lundqvist self-energy/IMFP, coupled radial Dirac equation and non-relativistic limit, correlated Debye-Waller thermal damping, and reliability factors ($R_a$, $R_\chi$, Pendry's $R_P$).
+- **References** ([`bibliography.md`](bibliography.md)): Master bibliography of **43 verified BibTeX entries** (`references.bib`), rendered automatically with inline citations and per-page reference lists.
+
+## VESTA-Grade 3D Visuals & Unified Color Key
+
+All three chapters feature publication-grade, ray-shaded VESTA-style 3D crystal/cluster figures (glossy metallic spheres, two-tone bonds, glowing golden emitter halos, crystal layer planes, and corner axis triads) — led by Chapter 1's real-life **fcc Cu(001) + hemispherical glass dome + zoomed scattering geometry** Figure 1 — together with seamless polar stereograms.
 
 ## Frozen Mathematical Contract
 

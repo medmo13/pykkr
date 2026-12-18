@@ -2,15 +2,33 @@ version: 1
 project:
   id: multiple-scattering-from-scratch
   title: "Multiple Scattering from Scratch"
-  subtitle: "Photoelectron Diffraction in Python from v0.1 to v1.0.0"
+  subtitle: "Photoelectron Diffraction in Python from v0.1 to v1.1.0"
+  bibliography:
+    - references.bib
+  numbering:
+    headings: true
+    figures: true
+    equations: true
+    tables: true
   toc:
     - file: intro.md
+      title: "Preface"
     - file: ch01_beginner.ipynb
-      title: "Chapter 1 (v0.1): From One Atom to Your First Diffraction Pattern"
+      title: "Chapter 1 — Beginner (v0.1)"
     - file: ch02_intermediate.ipynb
-      title: "Chapter 2 (v0.2): Real Atoms, Full Multiple Scattering, and Realistic Spectra"
+      title: "Chapter 2 — Intermediate (v0.2)"
     - file: ch03_advanced.ipynb
-      title: "Chapter 3 (v1.0.0): Fast Propagators, CPU/GPU Plugins, Relativistic Physics, and Experimental Proof"
+      title: "Chapter 3 — Advanced (v1.0.0)"
+    - title: "Mathematical Appendices"
+      children:
+        - file: appendices/app_a_radial_numerov.md
+          title: "Appendix A: Radial Solver, Phase Shifts & Dipole Integrals"
+        - file: appendices/app_b_propagator_rtr.md
+          title: "Appendix B: Propagators, Dyson Equation, R-T-R & Rehr-Albers"
+        - file: appendices/app_c_lda_dirac_thermal.md
+          title: "Appendix C: LDA, Muffin-Tin, Dirac, Thermal Damping & R-Factors"
+    - file: bibliography.md
+      title: "References"
 site:
   template: book-theme
   options:

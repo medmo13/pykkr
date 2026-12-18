@@ -1,16 +1,21 @@
 # Multiple Scattering from Scratch
 
-**Photoelectron Diffraction (PED / XPD / PhD) in Python — from `v0.1` to `v1.0.0`.**
+**Photoelectron Diffraction (PED / XPD / PhD) in Python — Textbook Edition `v1.1.0` (`v0.1` → `v0.2` → `v1.0.0` → `v1.1.0`).**
 
-An executable three-chapter Jupyter Book and unified Python package (`pyms`) that builds a full multiple-scattering photoelectron diffraction solver from first principles. Every chapter pairs step-by-step derivations and color-coded physics diagrams with automated physics-law checks, CPU/GPU parity tests, and published experimental benchmarks.
+An executable three-chapter Jupyter Book (`mystmd v1.15.0`) and unified Python package (`pyms`) that builds a full multiple-scattering photoelectron diffraction solver from first principles. The textbook pairs **3 numbered chapters**, **3 self-contained Mathematical Appendices**, **43 verified BibTeX references** (Crossref/DataCite checked), and **VESTA-grade 3D crystal & real-life Figure 1 visuals** with automated physics-law checks, CPU/GPU parity tests, and published experimental benchmarks.
 
-## Three-Chapter Book Map
+## Textbook Structure (Chapters, Appendices & Bibliography)
 
-| Chapter | Release | Level | Topics | Real Experimental Benchmarks |
-|---------|---------|-------|--------|------------------------------|
-| [`book/ch01_beginner.ipynb`](book/ch01_beginner.ipynb) | `v0.1` | Beginner | Numerov radial solver, phase shifts, $t_\ell$, $1s \to kp$ dipole integral, spherical harmonics, propagator $G$, refraction, low-order scattering | CO C 1s MFPAD (Adachi et al., 2012) |
-| [`book/ch02_intermediate.ipynb`](book/ch02_intermediate.ipynb) | `v0.2` | Intermediate | Kohn-Sham LDA atoms, Mattheiss muffin-tin clusters, Hedin-Lundqvist self-energy & IMFP, `s/p/d/f` core shells, LU & GMRES, Debye-Waller damping, PhD $\chi(k)$ | Sb/Ag(111) LEPD (Cruguel et al., 1997); CO/Ni(100) (Hoeft et al., 2003) & h-BN/Ni(111) PhD (Auwärter et al., 1999; Muntwiler et al., 2017) |
-| [`book/ch03_advanced.ipynb`](book/ch03_advanced.ipynb) | `v1.0.0` | Advanced | Exact axial `R-T-R` ($O(\ell_{\max}^3)$), Rehr-Albers factorization, CPU/GPU plugin parity, Dirac spin-orbit & CDAD, community-code comparison | 2H-MoS$_2$/Au(111) (Bana et al., 2018), Ag(001) (Liang et al., 2018), Au$_2$Sn/Au(111) (Hochhaus et al., 2025) |
+| Page | Role / Release | Level | Topics | Real Experimental Benchmarks |
+|------|----------------|-------|--------|------------------------------|
+| [`book/intro.md`](book/intro.md) | Preface | All | Overview, frozen contract, four-verb workflow, CPU/GPU guide, unified color key | — |
+| [`book/ch01_beginner.ipynb`](book/ch01_beginner.ipynb) | Ch. 1 (`v0.1`) | Beginner | Real-life fcc Cu(001) Figure 1, Numerov radial solver, phase shifts, $t_\ell$, $1s \to kp$ dipole integral, propagator $G$, refraction, low-order scattering | CO C 1s MFPAD (Adachi et al., 2012) |
+| [`book/ch02_intermediate.ipynb`](book/ch02_intermediate.ipynb) | Ch. 2 (`v0.2`) | Intermediate | Kohn-Sham LDA atoms, Mattheiss muffin-tin clusters, Hedin-Lundqvist self-energy & IMFP, `s/p/d/f` core shells, LU & GMRES, Debye-Waller damping, PhD $\chi(k)$, VESTA `Cu(111)`/`Au13`/`CO/Ni(100)` clusters | Sb/Ag(111) LEPD (Cruguel et al., 1997); CO/Ni(100) (Hoeft et al., 2003) & h-BN/Ni(111) PhD (Auwärter et al., 1999; Muntwiler et al., 2017) |
+| [`book/ch03_advanced.ipynb`](book/ch03_advanced.ipynb) | Ch. 3 (`v1.0.0`) | Advanced | Exact axial `R-T-R` ($O(\ell_{\max}^3)$), Rehr-Albers factorization, CPU/GPU plugin parity, Dirac spin-orbit & CDAD, community-code comparison | 2H-MoS$_2$/Au(111) (Bana et al., 2018), Ag(001) (Liang et al., 2018), Au$_2$Sn/Au(111) (Hochhaus et al., 2025) |
+| [`book/appendices/app_a_radial_numerov.md`](book/appendices/app_a_radial_numerov.md) | Appendix A | Reference | Full derivations: 3D radial separation, Rydberg units, Numerov $O(h^4)$ proof, Frobenius start, muffin-tin matching, optical theorem, $1s \to kp$ integral | — |
+| [`book/appendices/app_b_propagator_rtr.md`](book/appendices/app_b_propagator_rtr.md) | Appendix B | Reference | Full derivations: Helmholtz Green's function, Gaunt/$3j$ two-center expansion, Dyson/KKR equation, GMRES, exact axial `R-T-R`, Rehr-Albers, Snell refraction | — |
+| [`book/appendices/app_c_lda_dirac_thermal.md`](book/appendices/app_c_lda_dirac_thermal.md) | Appendix C | Reference | Full derivations: logarithmic-grid Kohn-Sham LDA (VWN5/PZ81), Mattheiss & Hedin-Lundqvist, radial Dirac equation, correlated Debye-Waller, $R_a$/$R_\chi$/$R_P$ | — |
+| [`book/bibliography.md`](book/bibliography.md) | References | Reference | Master bibliography backed by **43 verified BibTeX entries** in [`book/references.bib`](book/references.bib) with inline auto-citations | Crossref & DataCite verified |
 
 ## Installation
 
@@ -65,11 +70,11 @@ cd book && npx --yes mystmd build --html
 ## Repository Layout
 
 - `src/pyms/` — unified package (`atoms`, `potential`, `operator`, `solver`, `backends`, `observables`, `api`, `data`, `plotting`, `conventions`).
-- `book/` — MyST Book v2 configuration (`myst.yml`, `custom.css`), preface (`intro.md`), and the three executable chapters.
+- `book/` — MyST Book v2 configuration (`myst.yml` with auto-numbering & BibTeX, `custom.css`), preface (`intro.md`), 3 executable chapters, 3 Mathematical Appendices (`appendices/`), and verified master bibliography (`bibliography.md`, `references.bib`).
 - `data/experiments/` — curated experimental benchmark arrays with full DOI provenance in `MANIFEST.json` (~2.7 MB total).
 - `docs/` — frozen architecture contract, verified literature reference, and pedagogy/style guide.
 - `tests/` — automated unit, physics-law, operator, solver, GPU parity, data, and plotting tests.
 
 ## License
 
-See repository metadata for licensing details. Release tag: **`v1.0.0`**.
+See repository metadata for licensing details. Release tag: **`v1.1.0`**.

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pyms"
-version = "1.0.0"
+version = "1.1.0"
 description = "Multiple scattering photoelectron diffraction from scratch (CPU and GPU)."
 requires-python = ">=3.11"
 dependencies = [

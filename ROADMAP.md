@@ -4,7 +4,7 @@
 
 This project delivers an executable Jupyter Book and one unified Python package (`pyms`) that builds a complete photoelectron diffraction solver from scratch across three cohesive, level-targeted chapters progressing from `v0.1` to `v1.0.0`. Heavy calculations run through a selectable plugin layer for CPU (`numpy` and `scipy`) and GPU (`torch` CUDA). Every release proves correctness against physics laws, CPU-to-GPU parity checks, and published experimental photoelectron diffraction spectra.
 
-## Release Progression (`v0.1` -> `v0.2` -> `v1.0.0`)
+## Release Progression (`v0.1` -> `v0.2` -> `v1.0.0` -> `v1.1.0`)
 
 - [x] **Chapter 1 (`v0.1`) — Beginner: From One Atom to Your First Diffraction Pattern** (`book/ch01_beginner.ipynb`)
   - Numerov 1D radial Schrödinger solver, scattering phase shifts, single-site $t$-matrix, and $1s \to kp$ radial dipole integral.
@@ -23,15 +23,22 @@ This project delivers an executable Jupyter Book and one unified Python package 
   - Relativistic Dirac radial equation solver for spin-orbit split shells and circular dichroism (CDAD).
   - Experimental benchmarks: 2H-MoS$_2$/Au(111) (*Bana et al., 2018*), Ag(001) (*Liang et al., 2018*), and Au$_2$Sn/Au(111) (*Hochhaus et al., 2025*), plus community-code Rosetta Stone (`MsSpec`, `EDAC`, `MSCD`, `FEFF10`, `korringa`, `pyms`).
 
-## Automated Outside-Judge Checks (`v1.0.0` Status)
+- [x] **Textbook Edition (`v1.1.0`) — Mathematical Appendices, Verified Bibliography, Auto-Numbering & VESTA Visuals**
+  - Three self-contained Mathematical Appendices (`book/appendices/app_a_radial_numerov.md`, `app_b_propagator_rtr.md`, `app_c_lda_dirac_thermal.md`) containing every complete line-by-line derivation behind Chapters 1–3.
+  - Verified BibTeX bibliography (`book/references.bib`, **43 Crossref/DataCite-checked entries**) and `book/bibliography.md` integrated into `mystmd v1.15.0` with inline citations and automatic References blocks.
+  - Textbook auto-numbering enabled across headings, figures, equations, and tables (`book/myst.yml`) with zero manual numeric heading prefixes and zero build warnings.
+  - Upgraded VESTA-grade 3D ray-shaded crystal/cluster visuals, metallic schematics, real-life fcc Cu(001) + glass dome + zoom Figure 1 in Chapter 1, and seamless polar stereograms across all chapters.
+
+## Automated Outside-Judge Checks (`v1.1.0` Status)
 
 1. **Physics laws** — [x] Verified: $t$-matrix unitarity $|1 + 2i t_\ell| = 1$ (~$10^{-16}$), zero-potential phase shifts (~$10^{-11}$ rad), optical theorem, hydrogenic $1s \to kp$ dipole integral, 3D Euler rotational invariance (~$10^{-15}$), and Dirac non-relativistic limit.
 2. **Solver agreement** — [x] Verified: exact axial `R-T-R` matches dense Gaunt below $10^{-14}$; Rehr-Albers error drops monotonically with order and $kr$; weak-scattering series and GMRES match dense LU.
 3. **CPU and GPU parity** — [x] Verified: PyTorch CUDA matches NumPy CPU within `< 1e-10` (`complex128`) and `< 1e-5` (`complex64`) with strong RTX A500 speedups on dense solves and `R-T-R` GMRES.
 4. **Experimental benchmarks** — [x] Verified across 7 published experimental systems (6 `.npz` arrays + `community_benchmarks.json`) curated in `data/experiments/MANIFEST.json`: CO, Sb/Ag(111), CO/Ni(100), h-BN/Ni(111), 2H-MoS$_2$/Au(111), Ag(001), and Au$_2$Sn/Au(111).
-5. **Reproducible book build** — [x] Completed for `v1.0.0`: all 3 chapters execute cleanly and build into static HTML via MyST Book v2 with custom textbook styling (`book/custom.css`).
+5. **Reproducible book build** — [x] Completed for `v1.1.0`: all 8 pages (Preface, 3 Chapters, 3 Mathematical Appendices, Master Bibliography) build cleanly into static HTML via `mystmd v1.15.0` with auto-numbering, verified BibTeX citations, and custom textbook styling (`book/custom.css`).
 
 ## Release Status
 
 - `v0.1.0` — Tagged (single-atom foundation).
-- `v1.0.0` — **Complete** (unified 3-chapter textbook, full `pyms` CPU/GPU package, curated experimental benchmarks, and verified test suite).
+- `v1.0.0` — Tagged (unified 3-chapter textbook, full `pyms` CPU/GPU package, curated experimental benchmarks, and verified test suite).
+- `v1.1.0` — **Complete** (Textbook Edition: 3 numbered Chapters, 3 Mathematical Appendices, 43 verified BibTeX references, auto-numbering, VESTA-grade 3D crystal & real-life Figure 1 visuals).
