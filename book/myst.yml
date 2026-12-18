@@ -1,0 +1,14 @@
+version: 1
+project:
+  id: multiple-scattering-from-scratch
+  title: "Multiple Scattering from Scratch"
+  subtitle: "Photoelectron Diffraction in Python from v0.1 to v1.0.0"
+  toc:
+    - file: intro.md
+    - title: "Part I: Beginner — Foundations and First Pattern"
+      children:
+        - file: ch01_single_atom.ipynb
+site:
+  template: book-theme
+  options:
+    folders: true
