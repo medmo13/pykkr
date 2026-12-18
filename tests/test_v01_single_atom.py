@@ -114,7 +114,7 @@ def test_radial_dipole_integral_matches_hydrogenic_exact() -> None:
 
 def test_conventions_and_backends() -> None:
     """Check frozen units, L indexing, and CPU/GPU backend selection."""
-    assert pyms.__version__ == "0.1.0"
+    assert pyms.__version__ == "1.0.0"
     assert abs(ry_to_ev(ev_to_ry(100.0)) - 100.0) < 1e-12
     assert abs(ev_to_k(RY_TO_EV).real - 1.0) < 1e-12
     assert BOHR_TO_ANG > 0.52 and BOHR_TO_ANG < 0.53

@@ -1,0 +1,1854 @@
+{
+  "schema": "pyms-experiments-manifest/1.0",
+  "description": "Curated real experimental PED/XPD/LEPD/PhD datasets and verified community code benchmarks for multiple-scattering-from-scratch.",
+  "total_bytes": 2714720,
+  "total_mib": 2.589,
+  "datasets": {
+    "co_adachi2012": {
+      "file": "co_adachi2012.npz",
+      "size_bytes": 61381,
+      "sha256": "ade6a1fd77b4774ee4fa27649146efb1edc693b0066f106a1bfb3f0ac2d42c51",
+      "arrays": {
+        "E120_par_afp_ch": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.02891945430552796,
+          "max": 3.2807750017333923
+        },
+        "E120_par_afp_gs": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.03222803377456098,
+          "max": 3.3317704719117325
+        },
+        "E120_par_afp_mat": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.029010353597050675,
+          "max": 3.318399994966979
+        },
+        "E120_par_fpms": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.028444033270684118,
+          "max": 3.4702286099994595
+        },
+        "E120_par_i_exp": {
+          "shape": [
+            36
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD (mean=1)",
+          "n_nan": 0,
+          "min": 0.16518381820463537,
+          "max": 2.5337039455996235
+        },
+        "E120_par_mt": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.03312076296847085,
+          "max": 2.9044674248763456
+        },
+        "E120_par_phi_exp_deg": {
+          "shape": [
+            36
+          ],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": -170.045,
+          "max": 179.916
+        },
+        "E120_par_sigma_exp": {
+          "shape": [
+            36
+          ],
+          "dtype": "float64",
+          "unit": "normalized 1-sigma uncertainty",
+          "n_nan": 0,
+          "min": 0.013008566221997812,
+          "max": 0.17588429094338168
+        },
+        "E150_par_afp_ch": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.039896549716086506,
+          "max": 3.0671879640518624
+        },
+        "E150_par_afp_gs": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.03045676446185683,
+          "max": 3.0384954971474003
+        },
+        "E150_par_afp_mat": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.03823227308286406,
+          "max": 3.1281680458159835
+        },
+        "E150_par_fpms": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.04556692524584959,
+          "max": 3.098611006355048
+        },
+        "E150_par_i_exp": {
+          "shape": [
+            36
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD (mean=1)",
+          "n_nan": 0,
+          "min": 0.21139002116112926,
+          "max": 2.393199871530561
+        },
+        "E150_par_mt": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.05691340555539675,
+          "max": 2.6498834954398935
+        },
+        "E150_par_phi_exp_deg": {
+          "shape": [
+            36
+          ],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": -179.814,
+          "max": 170.246
+        },
+        "E150_par_sigma_exp": {
+          "shape": [
+            36
+          ],
+          "dtype": "float64",
+          "unit": "normalized 1-sigma uncertainty",
+          "n_nan": 0,
+          "min": 0.016838083097269363,
+          "max": 0.16835110796634364
+        },
+        "E150_perp_afp_ch": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.005541983648919766,
+          "max": 1.9527652292341724
+        },
+        "E150_perp_afp_gs": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.005051661483781852,
+          "max": 2.006794496208763
+        },
+        "E150_perp_afp_mat": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.005997621527179485,
+          "max": 1.923202396115473
+        },
+        "E150_perp_fpms": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.006337253480415557,
+          "max": 1.9054014642413317
+        },
+        "E150_perp_i_exp": {
+          "shape": [
+            36
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD (mean=1)",
+          "n_nan": 0,
+          "min": 0.2033147877958659,
+          "max": 1.8699996165775716
+        },
+        "E150_perp_mt": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.006307379428305033,
+          "max": 2.1359588933344402
+        },
+        "E150_perp_phi_exp_deg": {
+          "shape": [
+            36
+          ],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": -170.29,
+          "max": 179.993
+        },
+        "E150_perp_sigma_exp": {
+          "shape": [
+            36
+          ],
+          "dtype": "float64",
+          "unit": "normalized 1-sigma uncertainty",
+          "n_nan": 0,
+          "min": 0.020652342811939374,
+          "max": 0.18749760360982126
+        },
+        "E150_tilt135_afp_ch": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.01602744124993714,
+          "max": 2.270134702614965
+        },
+        "E150_tilt135_afp_gs": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.022029421433677296,
+          "max": 2.4678646771063066
+        },
+        "E150_tilt135_afp_mat": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.014474197875684653,
+          "max": 2.179957153167055
+        },
+        "E150_tilt135_fpms": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.021420537900604237,
+          "max": 2.2435761453068266
+        },
+        "E150_tilt135_i_exp": {
+          "shape": [
+            36
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD (mean=1)",
+          "n_nan": 0,
+          "min": 0.19975405494544216,
+          "max": 1.8139142057239699
+        },
+        "E150_tilt135_mt": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.022125531777739085,
+          "max": 2.507592772917951
+        },
+        "E150_tilt135_phi_exp_deg": {
+          "shape": [
+            36
+          ],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": -174.946,
+          "max": 175.016
+        },
+        "E150_tilt135_sigma_exp": {
+          "shape": [
+            36
+          ],
+          "dtype": "float64",
+          "unit": "normalized 1-sigma uncertainty",
+          "n_nan": 0,
+          "min": 0.020635818217839854,
+          "max": 0.18085244394179803
+        },
+        "E50_par_afp_ch": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.04749999196232953,
+          "max": 3.405660787225354
+        },
+        "E50_par_afp_gs": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.0231985545167012,
+          "max": 3.8765114531261124
+        },
+        "E50_par_afp_mat": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.05635183520852078,
+          "max": 2.8024535895963743
+        },
+        "E50_par_fpms": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.031298821221959865,
+          "max": 4.653173178405291
+        },
+        "E50_par_i_exp": {
+          "shape": [
+            36
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD (mean=1)",
+          "n_nan": 0,
+          "min": 0.11616387835897371,
+          "max": 2.8345660861629125
+        },
+        "E50_par_mt": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.00818542134622214,
+          "max": 4.068270899231938
+        },
+        "E50_par_phi_exp_deg": {
+          "shape": [
+            36
+          ],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": -170.083,
+          "max": 179.949
+        },
+        "E50_par_sigma_exp": {
+          "shape": [
+            36
+          ],
+          "dtype": "float64",
+          "unit": "normalized 1-sigma uncertainty",
+          "n_nan": 0,
+          "min": 0.008469893441065527,
+          "max": 0.19770061954317644
+        },
+        "E60_par_afp_ch": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.04551319496420032,
+          "max": 2.4265172284631187
+        },
+        "E60_par_afp_gs": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.03862954307424728,
+          "max": 3.348791882792424
+        },
+        "E60_par_afp_mat": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.04611724372923851,
+          "max": 2.7319738313428235
+        },
+        "E60_par_fpms": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.04250607878334906,
+          "max": 3.8600956432775178
+        },
+        "E60_par_i_exp": {
+          "shape": [
+            36
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD (mean=1)",
+          "n_nan": 0,
+          "min": 0.12164378065572543,
+          "max": 2.6356050902444035
+        },
+        "E60_par_mt": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.009959482670927541,
+          "max": 3.567681084678582
+        },
+        "E60_par_phi_exp_deg": {
+          "shape": [
+            36
+          ],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": -170.218,
+          "max": 179.895
+        },
+        "E60_par_sigma_exp": {
+          "shape": [
+            36
+          ],
+          "dtype": "float64",
+          "unit": "normalized 1-sigma uncertainty",
+          "n_nan": 0,
+          "min": 0.008631162542769095,
+          "max": 0.18448443362598338
+        },
+        "E75_par_afp_ch": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.03369566556941062,
+          "max": 3.188198863302526
+        },
+        "E75_par_afp_gs": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.0374315863939827,
+          "max": 2.4806710120046946
+        },
+        "E75_par_afp_mat": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.03300169197865263,
+          "max": 3.371299704443191
+        },
+        "E75_par_fpms": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.03526358305749477,
+          "max": 2.993465837819419
+        },
+        "E75_par_i_exp": {
+          "shape": [
+            36
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD (mean=1)",
+          "n_nan": 0,
+          "min": 0.15284863967145554,
+          "max": 2.137222083006571
+        },
+        "E75_par_mt": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.01914008350666245,
+          "max": 2.52260915901132
+        },
+        "E75_par_phi_exp_deg": {
+          "shape": [
+            36
+          ],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": -179.978,
+          "max": 170.111
+        },
+        "E75_par_sigma_exp": {
+          "shape": [
+            36
+          ],
+          "dtype": "float64",
+          "unit": "normalized 1-sigma uncertainty",
+          "n_nan": 0,
+          "min": 0.008276105555448466,
+          "max": 0.1075747630318531
+        },
+        "E90_par_afp_ch": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.03112084364653175,
+          "max": 3.5424103854706095
+        },
+        "E90_par_afp_gs": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.029595273719509662,
+          "max": 3.1208899722354713
+        },
+        "E90_par_afp_mat": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.030007794286846242,
+          "max": 3.638058447231155
+        },
+        "E90_par_fpms": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.025242233979474043,
+          "max": 3.5875070082415395
+        },
+        "E90_par_i_exp": {
+          "shape": [
+            36
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD (mean=1)",
+          "n_nan": 0,
+          "min": 0.15051872082875337,
+          "max": 2.3998271036201553
+        },
+        "E90_par_mt": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "normalized MFPAD",
+          "n_nan": 0,
+          "min": 0.021463024386967514,
+          "max": 2.713867548625567
+        },
+        "E90_par_phi_exp_deg": {
+          "shape": [
+            36
+          ],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": -169.999,
+          "max": 179.996
+        },
+        "E90_par_sigma_exp": {
+          "shape": [
+            36
+          ],
+          "dtype": "float64",
+          "unit": "normalized 1-sigma uncertainty",
+          "n_nan": 0,
+          "min": 0.012777093173276017,
+          "max": 0.16814806724283302
+        },
+        "energies_ev": {
+          "shape": [
+            6
+          ],
+          "dtype": "float64",
+          "unit": "eV",
+          "n_nan": 0,
+          "min": 50.0,
+          "max": 150.0
+        },
+        "theta_grid_deg": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": -180.0,
+          "max": 180.0
+        }
+      },
+      "id": "co_adachi2012",
+      "title": "CO gas C 1s high-energy MFPADs (50-150 eV)",
+      "citation": "Adachi et al., J. Phys. B: At. Mol. Opt. Phys. 45(19), 194007 (2012)",
+      "doi": "10.1088/0953-4075/45/19/194007",
+      "system": "CO (gas-phase molecule)",
+      "core_level": "C 1s",
+      "kinetic_energy_ev": [
+        50.0,
+        60.0,
+        75.0,
+        90.0,
+        120.0,
+        150.0
+      ],
+      "geometry": "Linear polarization parallel (50-150 eV, Fig. 2), perpendicular (150 eV, Fig. 3b), and 135 deg tilted (150 eV, Fig. 3c); +-5 deg x +-30 deg acceptance.",
+      "cases": [
+        "E50_par",
+        "E60_par",
+        "E75_par",
+        "E90_par",
+        "E120_par",
+        "E150_par",
+        "E150_perp",
+        "E150_tilt135"
+      ],
+      "source_paths": [
+        "/home/mohammed/Desktop/REAL-WORK/FULL_POTENTIAL/benchmarks/figures/exp_validation_cache.npz"
+      ],
+      "status": "present",
+      "doi_verified_source": "docs/LITERATURE_AND_CODES_REFERENCE.md"
+    },
+    "sbag111_cruguel1997": {
+      "file": "sbag111_cruguel1997.npz",
+      "size_bytes": 9627,
+      "sha256": "73d55cc659c7ee899b10fdbf50fdc35f638e2c8b8b5e84e27efcf9ec11550890",
+      "arrays": {
+        "hv80_cfg1_gpu": {
+          "shape": [
+            81
+          ],
+          "dtype": "float64",
+          "unit": "normalized intensity [0, 1]",
+          "n_nan": 0,
+          "min": 0.6617075,
+          "max": 0.951016
+        },
+        "hv80_cfg1_lu": {
+          "shape": [
+            81
+          ],
+          "dtype": "float64",
+          "unit": "normalized intensity [0, 1]",
+          "n_nan": 0,
+          "min": 0.661798,
+          "max": 0.9509905
+        },
+        "hv80_cfg1_se_n1": {
+          "shape": [
+            81
+          ],
+          "dtype": "float64",
+          "unit": "normalized intensity [0, 1]",
+          "n_nan": 0,
+          "min": 0.755827,
+          "max": 1.24186
+        },
+        "hv80_cfg1_se_n2": {
+          "shape": [
+            81
+          ],
+          "dtype": "float64",
+          "unit": "normalized intensity [0, 1]",
+          "n_nan": 0,
+          "min": 0.506331,
+          "max": 1.11911
+        },
+        "hv80_cfg1_se_n3": {
+          "shape": [
+            81
+          ],
+          "dtype": "float64",
+          "unit": "normalized intensity [0, 1]",
+          "n_nan": 0,
+          "min": 0.5872435,
+          "max": 2.10327
+        },
+        "hv80_cfg1_se_n4": {
+          "shape": [
+            81
+          ],
+          "dtype": "float64",
+          "unit": "normalized intensity [0, 1]",
+          "n_nan": 0,
+          "min": 1.088455,
+          "max": 9.998775
+        },
+        "hv80_cfg1_se_n6": {
+          "shape": [
+            81
+          ],
+          "dtype": "float64",
+          "unit": "normalized intensity [0, 1]",
+          "n_nan": 0,
+          "min": 1.5669499999999998,
+          "max": 384.674
+        },
+        "hv80_cfg1_se_n8": {
+          "shape": [
+            81
+          ],
+          "dtype": "float64",
+          "unit": "normalized intensity [0, 1]",
+          "n_nan": 0,
+          "min": 10.9175,
+          "max": 18828.85
+        },
+        "hv80_cfgstar_gpu": {
+          "shape": [
+            81
+          ],
+          "dtype": "float64",
+          "unit": "normalized intensity [0, 1]",
+          "n_nan": 0,
+          "min": 0.7087605,
+          "max": 0.9284870000000001
+        },
+        "hv90_cfg1_gpu": {
+          "shape": [
+            81
+          ],
+          "dtype": "float64",
+          "unit": "normalized intensity [0, 1]",
+          "n_nan": 0,
+          "min": 0.222301,
+          "max": 0.48455
+        },
+        "hv90_cfg1_lu": {
+          "shape": [
+            81
+          ],
+          "dtype": "float64",
+          "unit": "normalized intensity [0, 1]",
+          "n_nan": 0,
+          "min": 0.22264699999999998,
+          "max": 0.4847295
+        },
+        "hv90_cfg1_se_n1": {
+          "shape": [
+            81
+          ],
+          "dtype": "float64",
+          "unit": "normalized intensity [0, 1]",
+          "n_nan": 0,
+          "min": 0.2213295,
+          "max": 0.398108
+        },
+        "hv90_cfg1_se_n2": {
+          "shape": [
+            81
+          ],
+          "dtype": "float64",
+          "unit": "normalized intensity [0, 1]",
+          "n_nan": 0,
+          "min": 0.272121,
+          "max": 0.7994405
+        },
+        "hv90_cfg1_se_n3": {
+          "shape": [
+            81
+          ],
+          "dtype": "float64",
+          "unit": "normalized intensity [0, 1]",
+          "n_nan": 0,
+          "min": 0.07592460000000001,
+          "max": 0.6500015
+        },
+        "hv90_cfg1_se_n4": {
+          "shape": [
+            81
+          ],
+          "dtype": "float64",
+          "unit": "normalized intensity [0, 1]",
+          "n_nan": 0,
+          "min": 0.330758,
+          "max": 2.6799999999999997
+        },
+        "hv90_cfg1_se_n6": {
+          "shape": [
+            81
+          ],
+          "dtype": "float64",
+          "unit": "normalized intensity [0, 1]",
+          "n_nan": 0,
+          "min": 0.392772,
+          "max": 13.6766
+        },
+        "hv90_cfg1_se_n8": {
+          "shape": [
+            81
+          ],
+          "dtype": "float64",
+          "unit": "normalized intensity [0, 1]",
+          "n_nan": 0,
+          "min": 2.07924,
+          "max": 112.0195
+        },
+        "hv90_cfgstar_gpu": {
+          "shape": [
+            81
+          ],
+          "dtype": "float64",
+          "unit": "normalized intensity [0, 1]",
+          "n_nan": 0,
+          "min": 0.221246,
+          "max": 0.46359769999999995
+        },
+        "hv90_cfgstar_lu": {
+          "shape": [
+            81
+          ],
+          "dtype": "float64",
+          "unit": "normalized intensity [0, 1]",
+          "n_nan": 0,
+          "min": 0.2214709,
+          "max": 0.46383749999999996
+        },
+        "hv_ev": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "unit": "eV",
+          "n_nan": 0,
+          "min": 80.0,
+          "max": 90.0
+        },
+        "i80_exp": {
+          "shape": [
+            81
+          ],
+          "dtype": "float64",
+          "unit": "normalized intensity [0, 1]",
+          "n_nan": 0,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "i90_exp": {
+          "shape": [
+            81
+          ],
+          "dtype": "float64",
+          "unit": "normalized intensity [0, 1]",
+          "n_nan": 0,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "phi_exp_deg": {
+          "shape": [
+            81
+          ],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": -120.0,
+          "max": 120.0
+        },
+        "theta_deg": {
+          "shape": [],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": 40.0,
+          "max": 40.0
+        }
+      },
+      "id": "sbag111_cruguel1997",
+      "title": "Sb/Ag(111) Sb 4d LEPD azimuthal scan (hv = 80 & 90 eV)",
+      "citation": "Cruguel, H., Lepine, B., Ababou, S., Solal, F., Jezequel, G., Natoli, C. R., & Belkhou, R., Phys. Rev. B 55(24), R16061-R16064 (1997)",
+      "doi": "10.1103/PhysRevB.55.R16061",
+      "system": "Sb / Ag(111)",
+      "core_level": "Sb 4d",
+      "photon_energy_ev": [
+        80.0,
+        90.0
+      ],
+      "geometry": "Azimuthal scan at polar emission angle theta = 40 deg, phi in [-120, 120] deg (digitized from Figs. 1-2).",
+      "source_paths": [
+        "/home/mohammed/Desktop/REAL-WORK/Conv_EYE/results/exp_sbag111/curves.npz",
+        "/home/mohammed/Desktop/REAL-WORK/Conv_EYE/results/exp_sbag111/exp_cruguel1997_digitized.csv"
+      ],
+      "status": "present"
+    },
+    "phd_hoeft2003_osterwalder1995": {
+      "file": "phd_hoeft2003_osterwalder1995.npz",
+      "size_bytes": 7434,
+      "sha256": "b89b30a53e0f680189770f54f7c736aab25f9a7b1e6ca980e3131a97fff46b2f",
+      "arrays": {
+        "co_ni100_chi_afp_mat": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy",
+          "n_nan": 0,
+          "min": -0.3042159309318219,
+          "max": 0.16466396835750857
+        },
+        "co_ni100_chi_afp_scf": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy",
+          "n_nan": 0,
+          "min": -0.22459711871123497,
+          "max": 0.20182049326117787
+        },
+        "co_ni100_chi_exp": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy",
+          "n_nan": 0,
+          "min": -0.11750967451717231,
+          "max": 0.12063418370307376
+        },
+        "co_ni100_chi_exp_21": {
+          "shape": [
+            21
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy",
+          "n_nan": 0,
+          "min": -0.11550544578012578,
+          "max": 0.12005877320255552
+        },
+        "co_ni100_chi_fpms_21": {
+          "shape": [
+            21
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy",
+          "n_nan": 0,
+          "min": -0.4606782992652535,
+          "max": 0.2111139836422699
+        },
+        "co_ni100_chi_mt_21": {
+          "shape": [
+            21
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy",
+          "n_nan": 0,
+          "min": -0.3882983368559386,
+          "max": 0.33355545888982596
+        },
+        "co_ni100_dv_align_ev": {
+          "shape": [],
+          "dtype": "float64",
+          "unit": "eV",
+          "n_nan": 0,
+          "min": 10.0,
+          "max": 10.0
+        },
+        "co_ni100_dv_chi_afp_scf": {
+          "shape": [
+            20
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy (delta_V0 = +10 eV aligned)",
+          "n_nan": 0,
+          "min": -0.224529550562254,
+          "max": 0.18789321262149167
+        },
+        "co_ni100_dv_energy_ev": {
+          "shape": [
+            20
+          ],
+          "dtype": "float64",
+          "unit": "eV",
+          "n_nan": 0,
+          "min": 82.0,
+          "max": 158.0
+        },
+        "co_ni100_energy_21_ev": {
+          "shape": [
+            21
+          ],
+          "dtype": "float64",
+          "unit": "eV",
+          "n_nan": 0,
+          "min": 70.0,
+          "max": 158.0
+        },
+        "co_ni100_energy_ev": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "unit": "eV",
+          "n_nan": 0,
+          "min": 70.0,
+          "max": 158.0
+        },
+        "hbn_ni111_chi_afp_mat": {
+          "shape": [
+            31
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy",
+          "n_nan": 0,
+          "min": -0.10886974386891135,
+          "max": 0.14400591779135008
+        },
+        "hbn_ni111_chi_afp_scf": {
+          "shape": [
+            31
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy",
+          "n_nan": 0,
+          "min": -0.490060698352929,
+          "max": 0.37564817058259425
+        },
+        "hbn_ni111_chi_exp": {
+          "shape": [
+            31
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy",
+          "n_nan": 0,
+          "min": -0.3272081023299171,
+          "max": 0.3943518392367184
+        },
+        "hbn_ni111_chi_fpms": {
+          "shape": [
+            31
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy",
+          "n_nan": 0,
+          "min": -0.30087390234832034,
+          "max": 0.3413608083766746
+        },
+        "hbn_ni111_chi_mt": {
+          "shape": [
+            31
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy",
+          "n_nan": 0,
+          "min": -0.5519797502434008,
+          "max": 0.3050499262381351
+        },
+        "hbn_ni111_dv_align_ev": {
+          "shape": [],
+          "dtype": "float64",
+          "unit": "eV",
+          "n_nan": 0,
+          "min": 22.0,
+          "max": 22.0
+        },
+        "hbn_ni111_dv_chi_afp_scf": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy (delta_V0 = +22 eV aligned)",
+          "n_nan": 0,
+          "min": -0.4064726811094591,
+          "max": 0.31055984617065163
+        },
+        "hbn_ni111_dv_energy_ev": {
+          "shape": [
+            23
+          ],
+          "dtype": "float64",
+          "unit": "eV",
+          "n_nan": 0,
+          "min": 50.0,
+          "max": 119.0
+        },
+        "hbn_ni111_energy_ev": {
+          "shape": [
+            31
+          ],
+          "dtype": "float64",
+          "unit": "eV",
+          "n_nan": 0,
+          "min": 26.0,
+          "max": 119.0
+        }
+      },
+      "id": "phd_hoeft2003_osterwalder1995",
+      "title": "Energy-scan PhD benchmarks: c(2x2)-CO/Ni(100) C 1s and h-BN/Ni(111) N 1s",
+      "datasets_included": {
+        "co_ni100": {
+          "citation": "Hoeft et al., Surf. Sci. 540(2-3), 441-456 (2003)",
+          "doi": "10.1016/S0039-6028(03)00885-9",
+          "system": "c(2x2)-CO / Ni(100)",
+          "core_level": "C 1s (atop)",
+          "kinetic_energy_ev": [
+            70.0,
+            158.0
+          ],
+          "n_energies": 23,
+          "geometry": "Normal emission (0 deg) energy-scan PhD (legacy FPMS/MT subset drops 106 & 110 eV -> 21 energies).",
+          "companion_doi": "10.1103/PhysRevLett.90.116104",
+          "doi_verified_source": "docs/LITERATURE_AND_CODES_REFERENCE.md"
+        },
+        "hbn_ni111": {
+          "citation": "Auwaerter et al., Surf. Sci. 429(1-3), 229-236 (1999); Muntwiler et al., J. Synchrotron Radiat. 24(1), 354-366 (2017) [paired in source cache with Osterwalder et al., Surf. Sci. 331-333, 1002-1014 (1995), general angle-scanned PED method paper]",
+          "doi": "10.1107/S1600577516018646",
+          "system": "h-BN / Ni(111)",
+          "core_level": "N 1s",
+          "kinetic_energy_ev": [
+            26.0,
+            119.0
+          ],
+          "n_energies": 31,
+          "geometry": "Normal emission (0 deg) energy-scan PhD.",
+          "related_dois": {
+            "Auwaerter1999_hbn_ni111_xpd_stm": "10.1016/S0039-6028(99)00381-7",
+            "Muntwiler2017_pearl_hbn_ni111": "10.1107/S1600577516018646",
+            "Osterwalder1995_angle_scanned_ped_method": "10.1016/0039-6028(95)00076-3"
+          },
+          "doi_verified_source": "docs/LITERATURE_AND_CODES_REFERENCE.md"
+        }
+      },
+      "source_paths": [
+        "/home/mohammed/Desktop/REAL-WORK/FULL_POTENTIAL/benchmarks/figures/other_exp_cache.npz"
+      ],
+      "status": "present",
+      "notes": "Shifted delta-V0 aligned AFPMST curves stored on their finite overlapping energy subsets to eliminate edge NaNs."
+    },
+    "mos2_bana2018": {
+      "file": "mos2_bana2018.npz",
+      "size_bytes": 971070,
+      "sha256": "874268d7dfec035dca3a68cf788c7b657a25aa47d60367dfa557442d9e611277",
+      "arrays": {
+        "chi_afp_grid": {
+          "shape": [
+            24,
+            181
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy",
+          "n_nan": 0,
+          "min": -0.5878391307577229,
+          "max": 0.817629307249859
+        },
+        "chi_exp": {
+          "shape": [
+            38999
+          ],
+          "dtype": "float32",
+          "unit": "chi anisotropy",
+          "n_nan": 0,
+          "min": -0.8866127133369446,
+          "max": 0.9252520799636841
+        },
+        "chi_exp_binned": {
+          "shape": [
+            36,
+            180
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy (NaN = unobserved sector)",
+          "n_nan": 3813,
+          "min": -0.855513730774755,
+          "max": 0.8619594706429375
+        },
+        "chi_exp_binned_valid": {
+          "shape": [
+            36,
+            180
+          ],
+          "dtype": "bool",
+          "unit": "bool mask (True = observed bin)",
+          "n_nan": 0,
+          "min": null,
+          "max": null
+        },
+        "chi_fpms_grid": {
+          "shape": [
+            24,
+            181
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy",
+          "n_nan": 0,
+          "min": -0.7800631454824036,
+          "max": 0.752564139490635
+        },
+        "chi_mt_grid": {
+          "shape": [
+            24,
+            181
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy",
+          "n_nan": 0,
+          "min": -0.7470512845518666,
+          "max": 0.8846108889982474
+        },
+        "phi_bin_deg": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "deg (bin edges)",
+          "n_nan": 0,
+          "min": 0.0,
+          "max": 360.0
+        },
+        "phi_deg": {
+          "shape": [
+            38999
+          ],
+          "dtype": "float32",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": 0.30939146876335144,
+          "max": 359.9693908691406
+        },
+        "phi_grid_deg": {
+          "shape": [
+            181
+          ],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": 0.0,
+          "max": 360.0
+        },
+        "pred_afp": {
+          "shape": [
+            38999
+          ],
+          "dtype": "float32",
+          "unit": "chi anisotropy (AFPMST periodic slab SCF, lmax=9, sigma=2 deg)",
+          "n_nan": 0,
+          "min": -0.5859206318855286,
+          "max": 0.7980919480323792
+        },
+        "pred_fpms": {
+          "shape": [
+            38999
+          ],
+          "dtype": "float32",
+          "unit": "chi anisotropy (Legacy FPMS, lmax=14, sigma=2 deg)",
+          "n_nan": 0,
+          "min": -0.7649794816970825,
+          "max": 0.7510517239570618
+        },
+        "pred_mt": {
+          "shape": [
+            38999
+          ],
+          "dtype": "float32",
+          "unit": "chi anisotropy (Muffin-Tin Norman, lmax=14, sigma=2 deg)",
+          "n_nan": 0,
+          "min": -0.7427316904067993,
+          "max": 0.877187967300415
+        },
+        "r_disc": {
+          "shape": [
+            38999
+          ],
+          "dtype": "float32",
+          "unit": "stereographic radius tan(theta/2)/tan(79.3/2)",
+          "n_nan": 0,
+          "min": 0.002608655486255884,
+          "max": 0.8343881964683533
+        },
+        "theta_bin_deg": {
+          "shape": [
+            37
+          ],
+          "dtype": "float64",
+          "unit": "deg (bin edges)",
+          "n_nan": 0,
+          "min": 0.0,
+          "max": 72.0
+        },
+        "theta_deg": {
+          "shape": [
+            38999
+          ],
+          "dtype": "float32",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": 0.2477356493473053,
+          "max": 69.32719421386719
+        },
+        "theta_grid_deg": {
+          "shape": [
+            24
+          ],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": 0.0,
+          "max": 70.0
+        },
+        "theta_max_deg": {
+          "shape": [],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": 79.3,
+          "max": 79.3
+        }
+      },
+      "id": "mos2_bana2018",
+      "title": "2H-MoS2/Au(111) Mo 3d5/2 stereographic XPD (130 eV)",
+      "citation": "Bana et al., 2D Mater. 5(3), 035012 (2018)",
+      "doi": "10.1088/2053-1583/aabb74",
+      "system": "2H-MoS2 / Au(111)",
+      "core_level": "Mo 3d5/2",
+      "kinetic_energy_ev": 130.0,
+      "geometry": "Stereographic hemisphere projection up to theta_max = 79.3 deg; 38,999 raw experimental pixels (Fig. 3c). Unobserved sector bins in chi_exp_binned (36, 180) are NaN and flagged by chi_exp_binned_valid.",
+      "raw_vs_cache_max_diff": 0.0,
+      "source_paths": [
+        "/home/mohammed/Desktop/REAL-WORK/Full_Potential_MsSpec/release/msspec-fp/examples/data/mos2_bana2018_chi.npz",
+        "/home/mohammed/Desktop/REAL-WORK/FULL_POTENTIAL/benchmarks/figures/exp_validation_cache.npz"
+      ],
+      "status": "present",
+      "doi_verified_source": "docs/LITERATURE_AND_CODES_REFERENCE.md"
+    },
+    "ag001_liang2018": {
+      "file": "ag001_liang2018.npz",
+      "size_bytes": 785202,
+      "sha256": "9aaeab7dac7a5bcea85a940f3f81677e17689eb6744fd2a053ed8fa3df6aac1b",
+      "arrays": {
+        "chi2d_R10p5_fine_aa": {
+          "shape": [
+            73,
+            361
+          ],
+          "dtype": "float64",
+          "unit": "dimensionless",
+          "n_nan": 0,
+          "min": -0.5400436169009056,
+          "max": 1.0442168936222012
+        },
+        "chi2d_R5p5_fine_aa": {
+          "shape": [
+            73,
+            361
+          ],
+          "dtype": "float64",
+          "unit": "dimensionless",
+          "n_nan": 0,
+          "min": -0.445705698153823,
+          "max": 0.9888022633917171
+        },
+        "chi2d_exp_fine_aa": {
+          "shape": [
+            73,
+            361
+          ],
+          "dtype": "float64",
+          "unit": "dimensionless",
+          "n_nan": 0,
+          "min": -2.1376949033963557,
+          "max": 2.1112338419795584
+        },
+        "chi2d_lu_R5p5_fine_aa": {
+          "shape": [
+            73,
+            361
+          ],
+          "dtype": "float64",
+          "unit": "dimensionless",
+          "n_nan": 0,
+          "min": -0.445705698153823,
+          "max": 0.9888022633917171
+        },
+        "chi_exp": {
+          "shape": [
+            2050
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy",
+          "n_nan": 0,
+          "min": -0.4961605126229579,
+          "max": 0.4615137610163228
+        },
+        "chi_sim_pts_R10p5": {
+          "shape": [
+            2050
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy",
+          "n_nan": 0,
+          "min": -0.35468858263509645,
+          "max": 0.5242301967527343
+        },
+        "chi_sim_pts_R5p5": {
+          "shape": [
+            2050
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy",
+          "n_nan": 0,
+          "min": -0.2971244216882564,
+          "max": 0.780340958965646
+        },
+        "chi_sim_pts_R7p0": {
+          "shape": [
+            2050
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy",
+          "n_nan": 0,
+          "min": -0.33280253032091467,
+          "max": 0.720015768722633
+        },
+        "chi_sim_pts_R8p0": {
+          "shape": [
+            2050
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy",
+          "n_nan": 0,
+          "min": -0.3632054924603199,
+          "max": 0.8763088578346873
+        },
+        "chi_sim_pts_R9p5": {
+          "shape": [
+            2050
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy",
+          "n_nan": 0,
+          "min": -0.3679788722189455,
+          "max": 0.644394030908632
+        },
+        "det_sum": {
+          "shape": [
+            2050
+          ],
+          "dtype": "float64",
+          "unit": "counts (raw summed detector intensity)",
+          "n_nan": 0,
+          "min": 392.67,
+          "max": 5921.33
+        },
+        "i_exp": {
+          "shape": [
+            2050
+          ],
+          "dtype": "float64",
+          "unit": "counts (Shirley-background-subtracted Ag 3d5/2 area)",
+          "n_nan": 0,
+          "min": 260.907967687602,
+          "max": 5082.728448097307
+        },
+        "mask_fit": {
+          "shape": [
+            2050
+          ],
+          "dtype": "bool",
+          "unit": "bool (points included in R_a fit)",
+          "n_nan": 0,
+          "min": null,
+          "max": null
+        },
+        "phi0_R10p5_deg": {
+          "shape": [],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": 37.75,
+          "max": 37.75
+        },
+        "phi0_R5p5_deg": {
+          "shape": [],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": 37.9,
+          "max": 37.9
+        },
+        "phi0_R7p0_deg": {
+          "shape": [],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": 37.7,
+          "max": 37.7
+        },
+        "phi0_R8p0_deg": {
+          "shape": [],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": 37.9,
+          "max": 37.9
+        },
+        "phi0_R9p5_deg": {
+          "shape": [],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": 37.85,
+          "max": 37.85
+        },
+        "phi_deg": {
+          "shape": [
+            2050
+          ],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": 30.0,
+          "max": 127.0
+        },
+        "phi_fine_deg": {
+          "shape": [
+            361
+          ],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": 0.0,
+          "max": 360.0
+        },
+        "shirley_converged": {
+          "shape": [
+            2050
+          ],
+          "dtype": "int64",
+          "unit": "bool-as-int (1=converged)",
+          "n_nan": 0,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "sigma_ang_deg": {
+          "shape": [],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": 2.5,
+          "max": 2.5
+        },
+        "theta_deg": {
+          "shape": [
+            2050
+          ],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": 0.0,
+          "max": 70.0
+        },
+        "theta_fine_deg": {
+          "shape": [
+            73
+          ],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": 0.0,
+          "max": 72.0
+        }
+      },
+      "id": "ag001_liang2018",
+      "title": "Ag(001) Ag 3d5/2 stereographic XPD (1118.7 eV, Al K-alpha)",
+      "citation": "Liang, X., Lubin, C., Mathieu, C., & Barrett, N., J. Appl. Cryst. 51(3), 935-942 (2018)",
+      "doi": "10.1107/S1600576718004314",
+      "source_url": "https://raw.githubusercontent.com/LiangXihui/XPD/master/",
+      "system": "Ag(001)",
+      "core_level": "Ag 3d5/2",
+      "photon_energy_ev": 1486.6,
+      "kinetic_energy_ev": 1118.7,
+      "geometry": "2,050 experimental spectra covering theta in [0, 70] deg, phi in [30, 127] deg; anti-aliased fine map on (73, 361) grid.",
+      "source_paths": [
+        "/home/mohammed/Desktop/REAL-WORK/Conv_EYE/results/exp_ag001/exp_ag001_processed.npz",
+        "/home/mohammed/Desktop/REAL-WORK/Conv_EYE/results/exp_ag001/exp_vs_sim_maps.npz"
+      ],
+      "status": "present"
+    },
+    "au2sn_hochhaus2025": {
+      "file": "au2sn_hochhaus2025.npz",
+      "size_bytes": 845163,
+      "sha256": "7d1cefc426e947927bfe76c5953283c78390c4a6b61c32462c83348cdcaf858a",
+      "arrays": {
+        "chi_edac": {
+          "shape": [
+            71,
+            360
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy (EDAC GA best_0059.ms)",
+          "n_nan": 0,
+          "min": -0.16072925794187923,
+          "max": 0.2609665662338523
+        },
+        "chi_exp": {
+          "shape": [
+            71,
+            360
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy",
+          "n_nan": 0,
+          "min": -0.12610326766375018,
+          "max": 0.23513146096967175
+        },
+        "chi_gpu_R13p0": {
+          "shape": [
+            71,
+            360
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy (GPU GMRES, R=13.0 A)",
+          "n_nan": 0,
+          "min": -0.14382157099313164,
+          "max": 0.26862148454733237
+        },
+        "chi_gpu_R15p0": {
+          "shape": [
+            71,
+            360
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy (GPU GMRES, R=15.0 A)",
+          "n_nan": 0,
+          "min": -0.14319880038566993,
+          "max": 0.269894373601175
+        },
+        "chi_gpu_R9p0": {
+          "shape": [
+            71,
+            360
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy (GPU GMRES, R=9.0 A)",
+          "n_nan": 0,
+          "min": -0.1408947037233417,
+          "max": 0.2631545113992494
+        },
+        "chi_lu_R9p0": {
+          "shape": [
+            71,
+            360
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy (exact Dense LU, R=9.0 A)",
+          "n_nan": 0,
+          "min": -0.14089865106637164,
+          "max": 0.26327735040877126
+        },
+        "chi_se13_ra4_n10": {
+          "shape": [
+            71,
+            360
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy (series expansion n=10, R=13 A)",
+          "n_nan": 0,
+          "min": -0.5593970529995668,
+          "max": 1.4279342615036927
+        },
+        "chi_se13_ra4_n2": {
+          "shape": [
+            71,
+            360
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy (series expansion n=2, R=13 A)",
+          "n_nan": 0,
+          "min": -0.22501096547738342,
+          "max": 0.44106422650108845
+        },
+        "chi_se13_ra4_n4": {
+          "shape": [
+            71,
+            360
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy (series expansion n=4, R=13 A)",
+          "n_nan": 0,
+          "min": -0.2616174009371092,
+          "max": 0.5811247500436246
+        },
+        "chi_se13_ra4_n6": {
+          "shape": [
+            71,
+            360
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy (series expansion n=6, R=13 A)",
+          "n_nan": 0,
+          "min": -0.33476895047968264,
+          "max": 0.5874633513092306
+        },
+        "chi_se13_ra4_n8": {
+          "shape": [
+            71,
+            360
+          ],
+          "dtype": "float64",
+          "unit": "chi anisotropy (series expansion n=8, R=13 A)",
+          "n_nan": 0,
+          "min": -0.5075789392671134,
+          "max": 0.6828932360571275
+        },
+        "kinetic_energy_ev": {
+          "shape": [],
+          "dtype": "float64",
+          "unit": "eV",
+          "n_nan": 0,
+          "min": 211.7,
+          "max": 211.7
+        },
+        "phi_deg": {
+          "shape": [
+            360
+          ],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": 0.0,
+          "max": 359.0
+        },
+        "theta_deg": {
+          "shape": [
+            71
+          ],
+          "dtype": "float64",
+          "unit": "deg",
+          "n_nan": 0,
+          "min": 2.0,
+          "max": 72.0
+        }
+      },
+      "id": "au2sn_hochhaus2025",
+      "title": "Au2Sn/Au(111) Sn 4d stereographic XPD (211.7 eV)",
+      "citation": "Hochhaus, J. A., Hilgers, S., Schmitz, M., Kesper, L., Berges, U., & Westphal, C., Sci. Rep. 15, 7953 (2025)",
+      "doi": "10.1038/s41598-025-91733-2",
+      "dataset_doi": "10.17877/TUDODATA-2026-3D1ERC",
+      "license": "CC-BY-4.0",
+      "system": "Au2Sn / Au(111) surface alloy",
+      "core_level": "Sn 4d",
+      "kinetic_energy_ev": 211.7,
+      "geometry": "Full 360 deg azimuthal XPD map over theta in [2, 72] deg (71 x 360 grid, 1 deg step).",
+      "source_paths": [
+        "/home/mohammed/Desktop/REAL-WORK/Conv_EYE/results/exp_au2sn/maps.npz",
+        "/home/mohammed/Desktop/REAL-WORK/Conv_EYE/results/exp_au2sn/raw/provenance.json"
+      ],
+      "status": "present"
+    },
+    "community_benchmarks": {
+      "id": "community_benchmarks",
+      "title": "Community solver & experimental comparison metrics (MsSpec, EDAC, MSCD, korringa, FPMS, AFPMST, MT)",
+      "file": "community_benchmarks.json",
+      "size_bytes": 34843,
+      "sha256": "33f42c340e50da26ab6ba9487b53b40b809ea3518d7e395d8ce75d5d9da6e6a3",
+      "source_paths": [
+        "/home/mohammed/Desktop/REAL-WORK/MY_OWN_PES_CODE/PED_BENCH_SUMMARY.md",
+        "/home/mohammed/Desktop/REAL-WORK/FULL_POTENTIAL/benchmarks/EXPERIMENTAL_COMPARISON.md",
+        "/home/mohammed/Desktop/REAL-WORK/FULL_POTENTIAL/benchmarks/experimental_comparison_results.json",
+        "/home/mohammed/Desktop/REAL-WORK/FULL_POTENTIAL/benchmarks/OTHER_EXPERIMENTS_COMPARISON.md",
+        "/home/mohammed/Desktop/REAL-WORK/FULL_POTENTIAL/benchmarks/other_experiments_results.json",
+        "/home/mohammed/Desktop/REAL-WORK/Conv_EYE/results/exp_ag001/summary.json",
+        "/home/mohammed/Desktop/REAL-WORK/Conv_EYE/results/exp_sbag111/summary.json",
+        "/home/mohammed/Desktop/REAL-WORK/Conv_EYE/results/exp_au2sn/summary.json"
+      ],
+      "status": "present"
+    }
+  },
+  "skipped_or_absent": {
+    "exp_cu807": {
+      "source_dir": "/home/mohammed/Desktop/REAL-WORK/Conv_EYE/results/exp_cu807",
+      "reason": "cu807_curves.npz contains only simulation curves (cs_phi0_*, cs_phi60_*); no raw/digitized experimental curve array is stored in that directory."
+    }
+  }
+}

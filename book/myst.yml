@@ -5,10 +5,14 @@ project:
   subtitle: "Photoelectron Diffraction in Python from v0.1 to v1.0.0"
   toc:
     - file: intro.md
-    - title: "Part I: Beginner — Foundations and First Pattern"
-      children:
-        - file: ch01_single_atom.ipynb
+    - file: ch01_beginner.ipynb
+      title: "Chapter 1 (v0.1): From One Atom to Your First Diffraction Pattern"
+    - file: ch02_intermediate.ipynb
+      title: "Chapter 2 (v0.2): Real Atoms, Full Multiple Scattering, and Realistic Spectra"
+    - file: ch03_advanced.ipynb
+      title: "Chapter 3 (v1.0.0): Fast Propagators, CPU/GPU Plugins, Relativistic Physics, and Experimental Proof"
 site:
   template: book-theme
   options:
     folders: true
+    style: custom.css
