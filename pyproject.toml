@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68.0"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,8 @@ name = "pykkr"
 version = "1.3.0"
 description = "Multiple scattering photoelectron diffraction from scratch (CPU and GPU)."
 readme = "README.md"
-license = { text = "MIT (code); CC-BY-4.0 (book text)" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Mohammed" }]
 keywords = [
     "photoelectron diffraction",
@@ -25,7 +26,6 @@ classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Science/Research",
     "Intended Audience :: Education",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -41,7 +41,10 @@ dependencies = [
 ]
 
 [project.urls]
-# Add Repository / Documentation URLs once the public Git remote is published.
+Homepage = "https://medmo13.github.io/pykkr/"
+Repository = "https://github.com/medmo13/pykkr"
+Documentation = "https://medmo13.github.io/pykkr/"
+Issues = "https://github.com/medmo13/pykkr/issues"
 
 [project.optional-dependencies]
 gpu = ["torch>=2.2"]

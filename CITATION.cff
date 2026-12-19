@@ -7,6 +7,8 @@ date-released: "2026-12-19"
 license:
   - MIT
   - CC-BY-4.0
+repository-code: "https://github.com/medmo13/pykkr"
+url: "https://medmo13.github.io/pykkr/"
 authors:
   - name: "Mohammed"
 abstract: >-

@@ -8,6 +8,7 @@ project:
     - name:
         literal: "Mohammed"
   license: "CC-BY-4.0"
+  github: "https://github.com/medmo13/pykkr"
   bibliography:
     - references.bib
   numbering:

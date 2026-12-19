@@ -1,6 +1,13 @@
 # Multiple Scattering from Scratch
 
+[![CI](https://github.com/medmo13/pykkr/actions/workflows/ci.yml/badge.svg)](https://github.com/medmo13/pykkr/actions/workflows/ci.yml)
+[![Live Book](https://img.shields.io/badge/Book-GitHub%20Pages-0F766E?logo=jupyter)](https://medmo13.github.io/pykkr/)
+[![PyPI](https://img.shields.io/pypi/v/pykkr?color=1B365D)](https://pypi.org/project/pykkr/)
+[![License: MIT / CC-BY-4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-B45309)](LICENSE)
+
 **Photoelectron Diffraction (PED / XPD / PhD) in Python — Textbook Edition `v1.3.0` (`v0.1` → `v0.2` → `v1.0.0` → `v1.1.0` → `v1.2.0` → `v1.3.0`).**
+
+📖 **Read online:** [https://medmo13.github.io/pykkr/](https://medmo13.github.io/pykkr/) · 📄 **Download 186-page PDF:** [Latest Release](https://github.com/medmo13/pykkr/releases/latest) · 📦 **Install:** `pip install pykkr`
 
 An executable Jupyter Book (`mystmd`) and unified Python package (`pykkr`) that builds a complete multiple-scattering photoelectron diffraction solver from first principles. The textbook pairs **Chapter 0 (Setup & Installation)**, **3 numbered chapters**, **3 self-contained Mathematical Appendices**, **43 verified BibTeX references** (Crossref/DataCite checked), and **VESTA-grade 3D crystal & real-life Figure 1 visuals** with automated physics-law checks, CPU/GPU parity tests, and published experimental benchmarks.
 
@@ -23,7 +30,10 @@ An executable Jupyter Book (`mystmd`) and unified Python package (`pykkr`) that 
 Requires Python `>= 3.11` and NumPy `>= 2.0`. See [`book/ch00_setup.md`](book/ch00_setup.md) for step-by-step Linux, macOS, Windows (PowerShell), and Google Colab instructions.
 
 ```bash
-# Core CPU package + tests + Jupyter Book
+# Install from PyPI
+pip install pykkr
+
+# Or install locally from this repository with tests and Jupyter Book tools
 python -m venv .venv
 .venv/bin/pip install -e ".[dev,book]"
 
@@ -31,7 +41,7 @@ python -m venv .venv
 .venv/bin/pip install -e ".[gpu]"
 ```
 
-*(The finalized PyPI-ready package name is `pykkr`, verified free on PyPI; install it locally from this repository with `pip install -e ".[dev]"`.)*
+*(The package name `pykkr` is published on PyPI with GitHub Actions Trusted Publishing.)*
 
 ## Quick Start (CPU or GPU)
 
