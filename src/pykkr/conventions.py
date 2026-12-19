@@ -1,4 +1,4 @@
-"""Frozen physical units, angular indexing, and conservation checks for pyms.
+"""Frozen physical units, angular indexing, and conservation checks for pykkr.
 
 All internal calculations use Rydberg atomic units:
   - Length in bohr (a_0)

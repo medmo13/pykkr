@@ -19,7 +19,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from pyms.atoms.dirac import (
+from pykkr.atoms.dirac import (
     C_RY_DEFAULT,
     dirac_phase_shift,
     dirac_phase_shifts,
@@ -28,7 +28,7 @@ from pyms.atoms.dirac import (
     solve_dirac_radial,
     spin_averaged_tl,
 )
-from pyms.atoms.lda import (
+from pykkr.atoms.lda import (
     DEFAULT_CONFIGS,
     default_config,
     lda_xc,
@@ -36,15 +36,15 @@ from pyms.atoms.lda import (
     solve_atom,
     solve_atom_extrapolated,
 )
-from pyms.conventions import ANG_TO_BOHR, BOHR_TO_ANG, EV_TO_RY, assert_t_unitarity
-from pyms.potential.cluster import (
+from pykkr.conventions import ANG_TO_BOHR, BOHR_TO_ANG, EV_TO_RY, assert_t_unitarity
+from pykkr.potential.cluster import (
     atomic_functions,
     build_muffin_tin_cluster,
     compute_cluster_scattering,
 )
-from pyms.potential.models import screened_coulomb_potential, square_well_potential
-from pyms.potential.phases import phase_shift, phase_shifts
-from pyms.potential.xc import (
+from pykkr.potential.models import screened_coulomb_potential, square_well_potential
+from pykkr.potential.phases import phase_shift, phase_shifts
+from pykkr.potential.xc import (
     fermi_level,
     hedin_lundqvist_potential,
     imfp_bohr,

@@ -1,4 +1,4 @@
-"""Publication-ready textbook schematics, VESTA-grade 3D renders, and plots for pyms.
+"""Publication-ready textbook schematics, VESTA-grade 3D renders, and plots for pykkr.
 
 All helpers follow a single colorblind-safe palette so readers recognize
 each physical concept by color throughout the entire book:
@@ -2768,10 +2768,10 @@ def plot_cluster_3d(
         ax.set_axis_off()
         # Remove any previous VESTA overlay so repeated calls stay clean
         for child in list(ax.child_axes):
-            if child.get_gid() == "_pyms_vesta_overlay":
+            if child.get_gid() == "_pykkr_vesta_overlay":
                 child.remove()
         draw_ax = ax.inset_axes([0.0, 0.0, 1.0, 1.0])
-        draw_ax.set_gid("_pyms_vesta_overlay")
+        draw_ax.set_gid("_pykkr_vesta_overlay")
     elif ax.name == "rectilinear":
         draw_ax = ax
     else:

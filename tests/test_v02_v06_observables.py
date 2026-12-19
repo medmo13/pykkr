@@ -1,4 +1,4 @@
-"""Verification tests for pyms observables (PED, PhD, thermal, metrics) and four-verb API."""
+"""Verification tests for pykkr observables (PED, PhD, thermal, metrics) and four-verb API."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import math
 import numpy as np
 import pytest
 
-from pyms.observables import (
+from pykkr.observables import (
     amplitudes_to_intensity,
     angle_grid_hemisphere,
     cdad_asymmetry,
@@ -27,7 +27,7 @@ from pyms.observables import (
     refract_angles,
     source_weights,
 )
-from pyms.api import Cluster, dipole_sources, observe, prepare, solve
+from pykkr.api import Cluster, dipole_sources, observe, prepare, solve
 
 
 def _euler_rotation(alpha: float, beta: float, gamma: float) -> np.ndarray:
@@ -43,16 +43,16 @@ def _euler_rotation(alpha: float, beta: float, gamma: float) -> np.ndarray:
 
 def _has_operator_and_solver() -> bool:
     try:
-        from pyms.operator import dense, rtr  # noqa: F401
-        from pyms.solver import solvers  # noqa: F401
+        from pykkr.operator import dense, rtr  # noqa: F401
+        from pykkr.solver import solvers  # noqa: F401
         return True
     except ImportError:
         return False
 
 
 def _solve_reference_X(pos_bohr: np.ndarray, tl: np.ndarray, k: complex, lmax: int, iem: int, li: int) -> tuple[np.ndarray, list[tuple[int, int]]]:
-    """Solve (I - T G) X = E_emit using pyms.operator.dense."""
-    from pyms.operator.dense import build_A
+    """Solve (I - T G) X = E_emit using pykkr.operator.dense."""
+    from pykkr.operator.dense import build_A
 
     n_atoms = len(pos_bohr)
     nL = (lmax + 1) ** 2
@@ -413,8 +413,8 @@ def test_four_verb_api_end_to_end():
 @pytest.mark.skipif(not _has_operator_and_solver(), reason="operator/solver modules not yet installed")
 def test_api_muffin_tin_e_fermi_and_core_dipoles_regression():
     """Regression tests for physics-reviewer #24 BUG 1, BUG 2, and NOTE 3."""
-    from pyms.conventions import ry_to_ev
-    from pyms.potential.cluster import build_muffin_tin_cluster, compute_cluster_scattering
+    from pykkr.conventions import ry_to_ev
+    from pykkr.potential.cluster import build_muffin_tin_cluster, compute_cluster_scattering
 
     cu5 = Cluster(
         positions_ang=np.array([
@@ -476,8 +476,8 @@ def test_api_muffin_tin_e_fermi_and_core_dipoles_regression():
 
 def test_edge_cases_floor_and_zero_kdir() -> None:
     """Regression tests for -floor division safety, scalar richardson, and zero kdir guard."""
-    from pyms.atoms.lda import richardson
-    from pyms.observables.metrics import _pendry_y
+    from pykkr.atoms.lda import richardson
+    from pykkr.observables.metrics import _pendry_y
 
     # _pendry_y must never emit NaN when intensity == -floor
     energy = np.array([10.0, 12.0, 14.0])

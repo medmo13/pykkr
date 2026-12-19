@@ -45,7 +45,7 @@ The complete formatted reference list is rendered automatically at the bottom of
 - [@SaadSchultz1986] — Introduces the Generalized Minimal Residual (GMRES) Krylov method for large nonsymmetric linear systems such as $(\mathbf{I} - \mathbf{T}\mathbf{G})$.
 - [@Brouder1988] — Develops the exact curved-wave disorder and thermal-vibration expansion for multiple-scattering $t$-matrices.
 - [@Tanuma1994] — Extends predictive inelastic mean free path calculations (TPP-2M formalism) across the 50–2000 eV electron-energy range.
-- [@Kotochigova1997] — NIST atomic LDA reference total energies across the periodic table used to validate `pyms.atoms.lda`.
+- [@Kotochigova1997] — NIST atomic LDA reference total energies across the periodic table used to validate `pykkr.atoms.lda`.
 - [@Strange1998] — Modern textbook connecting the radial Dirac equation and relativistic scattering theory directly to condensed-matter physics.
 
 ## Community Multiple-Scattering Codes
@@ -58,18 +58,18 @@ The complete formatted reference list is rendered automatically at the bottom of
 ## Experimental Benchmark Datasets
 
 - [@Osterwalder1995] — General angle-scanned photoelectron diffraction method paper (paired in the repository cache with the PEARL h-BN/Ni(111) PhD dataset).
-- [@Cruguel1997] — Low-energy Sb $4d$ azimuthal PED scans for Sb/Ag(111) at $h\nu = 80$ and $90\text{ eV}$ (`src/pyms/_data/experiments/sbag111_cruguel1997.npz`).
+- [@Cruguel1997] — Low-energy Sb $4d$ azimuthal PED scans for Sb/Ag(111) at $h\nu = 80$ and $90\text{ eV}$ (`src/pykkr/_data/experiments/sbag111_cruguel1997.npz`).
 - [@Auwaerter1999] — Classic XPD and STM structural study of monolayer hexagonal boron nitride on Ni(111).
-- [@Hoeft2003] — Normal-emission energy-scan C $1s$ PhD benchmark for $c(2\times 2)$-CO/Ni(100) (`src/pyms/_data/experiments/phd_hoeft2003_osterwalder1995.npz`).
-- [@Adachi2012] — Fixed-in-space gas-phase CO C $1s$ photoelectron angular distributions from $50$ to $150\text{ eV}$ (`src/pyms/_data/experiments/co_adachi2012.npz`).
-- [@Muntwiler2017] — PEARL beamline instrumentation and h-BN/Ni(111) N $1s$ energy-scan PhD reference (`src/pyms/_data/experiments/phd_hoeft2003_osterwalder1995.npz`).
-- [@Bana2018] — Epitaxial monolayer 2H-MoS$_2$/Au(111) Mo $3d_{5/2}$ stereographic XPD map at $130\text{ eV}$ (`src/pyms/_data/experiments/mos2_bana2018.npz`).
-- [@Liang2018] — IGOR Pro XPD processing tool and Ag $3d_{5/2}$ stereographic benchmark on Ag(001) at $1118.7\text{ eV}$ (`src/pyms/_data/experiments/ag001_liang2018.npz`).
-- [@Hochhaus2025] — Sn $4d$ full-azimuth stereographic XPD study of the $\text{Au}_2\text{Sn}$/Au(111) surface alloy at $211.7\text{ eV}$ (`src/pyms/_data/experiments/au2sn_hochhaus2025.npz`).
+- [@Hoeft2003] — Normal-emission energy-scan C $1s$ PhD benchmark for $c(2\times 2)$-CO/Ni(100) (`src/pykkr/_data/experiments/phd_hoeft2003_osterwalder1995.npz`).
+- [@Adachi2012] — Fixed-in-space gas-phase CO C $1s$ photoelectron angular distributions from $50$ to $150\text{ eV}$ (`src/pykkr/_data/experiments/co_adachi2012.npz`).
+- [@Muntwiler2017] — PEARL beamline instrumentation and h-BN/Ni(111) N $1s$ energy-scan PhD reference (`src/pykkr/_data/experiments/phd_hoeft2003_osterwalder1995.npz`).
+- [@Bana2018] — Epitaxial monolayer 2H-MoS$_2$/Au(111) Mo $3d_{5/2}$ stereographic XPD map at $130\text{ eV}$ (`src/pykkr/_data/experiments/mos2_bana2018.npz`).
+- [@Liang2018] — IGOR Pro XPD processing tool and Ag $3d_{5/2}$ stereographic benchmark on Ag(001) at $1118.7\text{ eV}$ (`src/pykkr/_data/experiments/ag001_liang2018.npz`).
+- [@Hochhaus2025] — Sn $4d$ full-azimuth stereographic XPD study of the $\text{Au}_2\text{Sn}$/Au(111) surface alloy at $211.7\text{ eV}$ (`src/pykkr/_data/experiments/au2sn_hochhaus2025.npz`).
 - [@Hochhaus2025_data] — Companion CC-BY-4.0 open TUDOdata repository record containing the published experimental XPD dataset for [@Hochhaus2025].
 
 :::{warning} Dataset attribution notes
-- **`Cruguel1997`** includes all seven authors verified in Crossref (`H. Cruguel, B. Lépine, S. Ababou, F. Solal, G. Jézéquel, C. R. Natoli, and R. Belkhou`), matching `src/pyms/_data/experiments/MANIFEST.json`.
+- **`Cruguel1997`** includes all seven authors verified in Crossref (`H. Cruguel, B. Lépine, S. Ababou, F. Solal, G. Jézéquel, C. R. Natoli, and R. Belkhou`), matching `src/pykkr/_data/experiments/MANIFEST.json`.
 - **`Osterwalder1995`** is the general angle-scanned PED method paper, while **`Auwaerter1999`** and **`Muntwiler2017`** are the dedicated h-BN/Ni(111) XPD/PhD papers.
 - **`Hochhaus2025`** cites the *Scientific Reports* journal article, whereas **`Hochhaus2025_data`** cites the separate CC-BY-4.0 TUDOdata archive DOI.
 - **`Tanuma1994`** is part V of the Tanuma–Powell–Penn IMFP series, which presents the TPP-2M predictive formula.

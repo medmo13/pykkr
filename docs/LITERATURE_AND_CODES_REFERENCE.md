@@ -61,9 +61,9 @@ Do not confuse `Hochhaus2025` with the separate later paper by J. A. Hochhaus et
 All photoelectron diffraction (PED) codes solve variations of one physical problem.
 A core electron leaves an emitter atom, scatters elastically off neighbor atoms, loses coherence to inelastic damping and thermal motion, and interferes at the detector.
 
-The table compares the four classic community packages with `korringa` (benchmarked in `PED_BENCH_SUMMARY.md`) and `pyms` (the educational package in this repository).
+The table compares the four classic community packages with `korringa` (benchmarked in `PED_BENCH_SUMMARY.md`) and `pykkr` (the educational package in this repository).
 
-| Feature | MsSpec (`MsSpec-1.0`) | EDAC | MSCD (v1.37) | FEFF10 | `korringa` (PED-Bench v1.0) | `pyms` (this book) |
+| Feature | MsSpec (`MsSpec-1.0`) | EDAC | MSCD (v1.37) | FEFF10 | `korringa` (PED-Bench v1.0) | `pykkr` (this book) |
 |---|---|---|---|---|---|---|
 | **Primary scope** | PED, AED, LEED, XAS/EXAFS, APECS | PED, XPD, LEED, CDAD | PED, XPD, built-in structure fitting | XAS, XANES, EELS, RIXS (no PED angular output) | PED, XPD, PhD, CDAD, HAXPES | Educational PED from `v0.1.0` to `v1.0.0` |
 | **Core equation** | KKR Dyson $(\mathbf{I}-\mathbf{T}\mathbf{G}_0)\mathbf{X}=\mathbf{B}$ (MI) or path sum (SE) | Atom-centered $\mathbf{n}_a = \mathbf{T}_a\sum_{b\neq a}\mathbf{G}_0^{ab}\mathbf{n}_b + \mathbf{o}_a$ | Backward pair-state sum in Rehr–Albers basis | KKR FMS $(\mathbf{I}-\mathbf{G}\mathbf{T})^{-1}$ or path sum | KKR Dyson $(\mathbf{I}-\mathbf{T}\mathbf{G}_0)\mathbf{X}=\mathbf{B}$ | KKR Dyson $(\mathbf{I}-\mathbf{T}\mathbf{G}_0)\mathbf{X}=\mathbf{B}$ (planned Ch. 5; `v0.1.0` is single-atom) |
@@ -75,7 +75,7 @@ The table compares the four classic community packages with `korringa` (benchmar
 | **Known limits** | Compile-time array limits; `SE` diverges if $\rho \ge 1$; no CDAD in Python API; 4 finite-$T$ `phd_se` NaN runs | Hand-written `gaussj` took 99.43% of exact runtime; `wf_far` takes 81% of recursion runtime; slow at $N \ge 113$ exact | Lacks Ag/Mg built-in phases; real $\delta_\ell$ only (no $\operatorname{Im}\delta_\ell$); hard cap $N=300$ | No preconditioner; restarts from $\mathbf{x}=0$ at each energy; no PED output | Still a benchmark codebase, not a student textbook package | Currently `v0.1.0` (single atom only); Ch. 2–10 are planned |
 | **PED-Bench v1.0 highlights** | `MI` and `SE averaged_tl` clean; `SE` hits `>180 s` at $N \ge 113$; 4 `phd_se` finite-$T$ NaN runs | MT import into `korringa`: $R_P = 1.89\times 10^{-10}$ to $7.97\times 10^{-9}$; `exact` hits `>180 s` at $N \ge 113$; `rec.` hits `>180 s` at $N=1{,}182$ | `shared_korringa` fixes missing Ag/Mg phases; hard cap $N=300$ | Not in `PED_BENCH_SUMMARY.md` | `Cu113`: PairRTR `0.117 s` (621.4× vs CPU LU, 28 MiB VRAM); FP16 IR `2.52 s` ($R_P=2.08\times 10^{-28}$); $N=10{,}564$ FMM `82.77 s` (626 MiB VRAM, $R_P=2.18\times 10^{-12}$) | Not in `PED_BENCH_SUMMARY.md` |
 
-> **Roadmap sync note for `pyms`:** `ROADMAP.md` lists Rehr–Albers factorization for Chapter 7 (`v0.7`), while `book/intro.md` lists exact axial `R-T-R` propagators for Chapter 7. Align those two descriptions before Chapter 7 starts. In `docs/ARCHITECTURE_CONTRACT.md`, both `rtr.py` and `rehr_albers.py` are now included.
+> **Roadmap sync note for `pykkr`:** `ROADMAP.md` lists Rehr–Albers factorization for Chapter 7 (`v0.7`), while `book/intro.md` lists exact axial `R-T-R` propagators for Chapter 7. Align those two descriptions before Chapter 7 starts. In `docs/ARCHITECTURE_CONTRACT.md`, both `rtr.py` and `rehr_albers.py` are now included.
 
 ### 2.1 Verified Benchmark Conditions (`PED_BENCH_SUMMARY.md`)
 
@@ -98,7 +98,7 @@ When you speed up the linear solver, secondary steps immediately become the bott
 
 1. In `EDAC`, profiling found that `gaussj` took 99.43% of `exact` runtime, and `wf_far` projection took 81% of `recursion` runtime.
 2. In `MsSpec`, fast GPU solvers shifted wall time onto `PHAGEN` and far-field `Y_lm` projection.
-3. In `pyms`, keep the four-verb workflow (`prepare`, `dipole_sources`, `solve`, `observe`) separated so students can profile each stage clearly.
+3. In `pykkr`, keep the four-verb workflow (`prepare`, `dipole_sources`, `solve`, `observe`) separated so students can profile each stage clearly.
 
 ---
 

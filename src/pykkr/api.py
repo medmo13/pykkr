@@ -1,4 +1,4 @@
-"""Four-verb high-level workflow for pyms: prepare -> dipole_sources -> solve -> observe."""
+"""Four-verb high-level workflow for pykkr: prepare -> dipole_sources -> solve -> observe."""
 
 from __future__ import annotations
 
@@ -562,7 +562,7 @@ def observe(
         ph_flat = ph_b.ravel()
 
         if refract and system.v_con_ev != 0.0:
-            # In pyms k^2 = E - V_con, so attractive inner potential has V_con < 0 and V_0 = -V_con > 0.
+            # In pykkr k^2 = E - V_con, so attractive inner potential has V_con < 0 and V_0 = -V_con > 0.
             th_eff = np.asarray(refract_angles(th_flat, system.energy_ev, -system.v_con_ev), dtype=float)
         else:
             th_eff = th_flat

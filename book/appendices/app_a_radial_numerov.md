@@ -11,15 +11,15 @@ numbering:
   <span class="badge-beginner">Appendix A · Derivations · Chapter 1</span>
 </div>
 
-This appendix fills in every algebraic step behind the Chapter 1 single-atom physics and numerical code. You can read each section on its own whenever you want to verify a sign, a factor of $2$, a series coefficient, or a truncation-error exponent in `src/pyms/`.
+This appendix fills in every algebraic step behind the Chapter 1 single-atom physics and numerical code. You can read each section on its own whenever you want to verify a sign, a factor of $2$, a series coefficient, or a truncation-error exponent in `src/pykkr/`.
 
 :::{note} How to Read This Appendix
 Every derivation matches the exact conventions and variable names in the repository:
 
-- Units and constants: `src/pyms/conventions.py`
-- Radial ODE solvers: `src/pyms/atoms/radial.py`
-- Phase shifts, $t$-matrices, and dipole integrals: `src/pyms/potential/phases.py`
-- Analytic atomic potentials: `src/pyms/potential/models.py`
+- Units and constants: `src/pykkr/conventions.py`
+- Radial ODE solvers: `src/pykkr/atoms/radial.py`
+- Phase shifts, $t$-matrices, and dipole integrals: `src/pykkr/potential/phases.py`
+- Analytic atomic potentials: `src/pykkr/potential/models.py`
 
 We follow the standard textbook conventions of low-energy electron diffraction and photoelectron diffraction [@Pendry1974; @Sebilleau2018]. Each section ends with the exact formula that appears in Python.
 :::
@@ -171,13 +171,13 @@ In addition, the radial probability density is $P(r) \, dr = |R_\ell(r)|^2 r^2 \
 
 ## Rydberg Atomic Units
 
-SI constants like $\hbar$, $m_e$, $e$, and $\varepsilon_0$ clutter scattering formulas without adding physical insight. Throughout `pyms`, we work in **Rydberg atomic units**, defined by three exact unit choices:
+SI constants like $\hbar$, $m_e$, $e$, and $\varepsilon_0$ clutter scattering formulas without adding physical insight. Throughout `pykkr`, we work in **Rydberg atomic units**, defined by three exact unit choices:
 
 $$
 \hbar = 1, \qquad 2 m_e = 1 \quad \left(\text{so } m_e = \frac{1}{2}\right), \qquad \frac{e^2}{4\pi\varepsilon_0} = 2.
 $$ (eq-app-a-ry-def)
 
-:::{important} Frozen Unit Convention in `pyms`
+:::{important} Frozen Unit Convention in `pykkr`
 Rydberg atomic units are **not** the same as Hartree atomic units (where $m_e = 1$ and $e^2/(4\pi\varepsilon_0) = 1$). Every factor of $2$ in a Coulomb potential or speed of light comes directly from $2 m_e = 1$ and $e^2/(4\pi\varepsilon_0) = 2$.
 :::
 
@@ -201,7 +201,7 @@ $$
 a_0 = 0.529177210903\,\text{\AA}.
 $$ (eq-app-a-bohr-ang)
 
-This is the exact constant `BOHR_TO_ANG = 0.529177210903` (and `ANG_TO_BOHR = 1.0 / BOHR_TO_ANG`) defined in `src/pyms/conventions.py`.
+This is the exact constant `BOHR_TO_ANG = 0.529177210903` (and `ANG_TO_BOHR = 1.0 / BOHR_TO_ANG`) defined in `src/pykkr/conventions.py`.
 
 ### Deriving the Unit of Energy (Rydberg, $\text{Ry}$)
 
@@ -225,7 +225,7 @@ $$
 1\,\text{Ry} = 13.605693122994\,\text{eV}.
 $$ (eq-app-a-ry-ev)
 
-This matches `RY_TO_EV = 13.605693122994` (and `EV_TO_RY = 1.0 / RY_TO_EV`) in `src/pyms/conventions.py`.
+This matches `RY_TO_EV = 13.605693122994` (and `EV_TO_RY = 1.0 / RY_TO_EV`) in `src/pykkr/conventions.py`.
 
 ### Checking Every Operator and Dispersion Relation
 
@@ -239,7 +239,7 @@ Let us verify how the fundamental equations look once we measure lengths in $a_0
    = -\frac{2 Z}{r}.
    $$ (eq-app-a-coulomb-ry)
 
-   In `src/pyms/potential/models.py`, this is why `screened_coulomb_potential` returns `r * V(r) = -2.0 * z_eff * exp(-alpha * r)`.
+   In `src/pykkr/potential/models.py`, this is why `screened_coulomb_potential` returns `r * V(r) = -2.0 * z_eff * exp(-alpha * r)`.
 
 2. **Radial Schrödinger ODE:**
    Setting $2 m_e / \hbar^2 = 1$ in {eq}`eq-app-a-u-ode-si` yields
@@ -248,7 +248,7 @@ Let us verify how the fundamental equations look once we measure lengths in $a_0
    u''_\ell(r) = \left[ \frac{\ell(\ell + 1)}{r^2} + V(r) - E \right] u_\ell(r) \equiv f(r) \, u_\ell(r).
    $$ (eq-app-a-u-ode-ry)
 
-   This matches line 45 of `src/pyms/atoms/radial.py` verbatim.
+   This matches line 45 of `src/pykkr/atoms/radial.py` verbatim.
 
 3. **Free-electron dispersion relation inside the interstitial potential $V_{\text{con}}$:**
    In the constant region between muffin-tin spheres, $V(\mathbf{r}) = V_{\text{con}}$. A plane wave $e^{i\mathbf{k}\cdot\mathbf{r}}$ satisfies $(-\nabla^2 + V_{\text{con}}) e^{i\mathbf{k}\cdot\mathbf{r}} = E e^{i\mathbf{k}\cdot\mathbf{r}}$, so
@@ -259,7 +259,7 @@ Let us verify how the fundamental equations look once we measure lengths in $a_0
 
    When $E$ and $V_{\text{con}}$ are given in eV, `ev_to_k` computes `k = sqrt((E_eV - V_con_eV) * EV_TO_RY + 0j)`. The `+ 0j` ensures that if $V_{\text{con}}$ is complex (an absorptive optical potential) or if $E < V_{\text{con}}$, Python returns the principal complex square root with $\operatorname{Im} k \ge 0$ (exponentially damped waves).
 
-| Quantity | SI expression | Hartree units | Rydberg units (`pyms`) |
+| Quantity | SI expression | Hartree units | Rydberg units (`pykkr`) |
 | --- | --- | --- | --- |
 | Reduced Planck constant | $\hbar$ | $1$ | $1$ |
 | Electron mass | $m_e$ | $1$ | $1/2$ ($2 m_e = 1$) |
@@ -358,7 +358,7 @@ $$
 - \frac{h^6}{240} u^{(6)}_j + O(h^8).
 $$ (eq-app-a-numerov-final)
 
-Dropping the local truncation error $\tau_j = -\frac{h^6}{240} u^{(6)}_j + O(h^8)$ gives the explicit three-term recurrence implemented in `src/pyms/atoms/radial.py` (lines 57–62):
+Dropping the local truncation error $\tau_j = -\frac{h^6}{240} u^{(6)}_j + O(h^8)$ gives the explicit three-term recurrence implemented in `src/pykkr/atoms/radial.py` (lines 57–62):
 
 $$
 u_{j+1} = \frac{2 \left( 1 + \frac{5 h^2}{12} f_j \right) u_j - \left( 1 - \frac{h^2}{12} f_{j-1} \right) u_{j-1}}{1 - \frac{h^2}{12} f_{j+1}}.
@@ -388,7 +388,7 @@ $$ (eq-app-a-err-sum2)
 
 Thus halving the step size $h$ reduces the global error by a factor of $2^4 = 16$ (until floating-point roundoff or the accuracy of the starting values takes over).
 
-:::{note} Why `pyms` Rescales When $|u_{j+1}| > 10^{100}$
+:::{note} Why `pykkr` Rescales When $|u_{j+1}| > 10^{100}$
 For high angular momentum $\ell$ at small $r$, the centrifugal barrier $\ell(\ell+1)/r^2$ is huge, so $u_\ell(r)$ grows exponentially across the classically forbidden region before oscillating. Multiplying the entire array `u[:j+2]` by $10^{-100}$ prevents IEEE-754 overflow (`1.8e308`). Because {eq}`eq-app-a-u-ode-ry` is linear and homogeneous, and because the phase-shift matching formula depends only on the logarithmic derivative $u'/u$, this constant rescaling leaves $\delta_\ell$ completely unchanged.
 :::
 
@@ -412,7 +412,7 @@ $$
 v_0 = \lim_{r \to 0} \left( V(r) + \frac{2 Z}{r} \right) = \lim_{r \to 0} \frac{r V(r) + 2 Z}{r}.
 $$ (eq-app-a-v0-limit)
 
-In `src/pyms/atoms/radial.py` (line 49), the code approximates this limit at the first nonzero grid point $r_1 = h$ using the callable `rv_func(r) = r * V(r)`:
+In `src/pykkr/atoms/radial.py` (line 49), the code approximates this limit at the first nonzero grid point $r_1 = h$ using the callable `rv_func(r) = r * V(r)`:
 
 ```python
 v0 = (rv_pos[0] + 2.0 * float(z_nuc)) / r_pos[0]
@@ -488,7 +488,7 @@ Equate each power of $r$ between {eq}`eq-app-a-frob-derivs` and {eq}`eq-app-a-fr
    a_2 = \frac{-2 Z a_1 + v_0 - E}{4\ell + 6}.
    $$ (eq-app-a-a2)
 
-Both {eq}`eq-app-a-a1` and {eq}`eq-app-a-a2` match lines 48–50 of `src/pyms/atoms/radial.py` exactly!
+Both {eq}`eq-app-a-a1` and {eq}`eq-app-a-a2` match lines 48–50 of `src/pykkr/atoms/radial.py` exactly!
 
 :::{tip} Check Two Special Cases
 - **Pure Coulomb ($v_0 = 0$, $Z = 1$, $E = -1\,\text{Ry}$, $\ell = 0$):**
@@ -499,7 +499,7 @@ Both {eq}`eq-app-a-a1` and {eq}`eq-app-a-a2` match lines 48–50 of `src/pyms/at
   Check the small-$x$ expansion of the spherical Bessel function: $j_\ell(\kappa r) \propto (\kappa r)^\ell \bigl[ 1 - \frac{(\kappa r)^2}{2(2\ell+3)} + \cdots \bigr]$. Since $2(2\ell+3) = 4\ell + 6$, it matches identically!
 :::
 
-For the adaptive reference solver `solve_radial_ivp` (lines 92–94 of `src/pyms/atoms/radial.py`), the code starts at $r_0 = 10^{-5}\,\text{bohr}$ using the first two terms $u_0 = r_0^{\ell+1}(1 + a_1 r_0)$ and its exact derivative:
+For the adaptive reference solver `solve_radial_ivp` (lines 92–94 of `src/pykkr/atoms/radial.py`), the code starts at $r_0 = 10^{-5}\,\text{bohr}$ using the first two terms $u_0 = r_0^{\ell+1}(1 + a_1 r_0)$ and its exact derivative:
 
 $$
 u'_0 = (\ell + 1) r_0^\ell + (\ell + 2) a_1 r_0^{\ell + 1} = (\ell + 1) r_0^\ell \left( 1 + a_1 r_0 \frac{\ell + 2}{\ell + 1} \right).
@@ -598,7 +598,7 @@ u'(r_{\mathrm{MT}}) = \frac{25 u_N - 48 u_{N-1} + 36 u_{N-2} - 16 u_{N-3} + 3 u_
 + \frac{h^4}{5} u^{(5)}(r_{\mathrm{MT}}) + O(h^5).
 $$ (eq-app-a-stencil-final)
 
-This matches lines 67–70 of `src/pyms/atoms/radial.py` verbatim.
+This matches lines 67–70 of `src/pykkr/atoms/radial.py` verbatim.
 
 ---
 
@@ -621,7 +621,7 @@ j_\ell(kr) \xrightarrow{kr \to \infty} \frac{1}{kr} \sin\!\left( kr - \frac{\ell
 y_\ell(kr) \xrightarrow{kr \to \infty} -\frac{1}{kr} \cos\!\left( kr - \frac{\ell \pi}{2} \right).
 $$ (eq-app-a-jy-asymp)
 
-In `src/pyms/potential/phases.py` (line 105), the exterior continuum radial wavefunction is written as
+In `src/pykkr/potential/phases.py` (line 105), the exterior continuum radial wavefunction is written as
 
 $$
 R_{k\ell}(r) = \cos\delta_\ell \, j_\ell(kr) - \sin\delta_\ell \, y_\ell(kr) \qquad (r \ge r_{\mathrm{MT}}).
@@ -655,7 +655,7 @@ j'_\ell(kr) \equiv \frac{d}{dr} j_\ell(kr) = k \left. \frac{d j_\ell(x)}{dx} \ri
 y'_\ell(kr) \equiv \frac{d}{dr} y_\ell(kr) = k \left. \frac{d y_\ell(x)}{dx} \right|_{x = kr}.
 $$ (eq-app-a-jpyp-chain)
 
-This explains why `src/pyms/potential/phases.py` multiplies SciPy's derivative argument `spherical_jn(l, x, True)` by `k_val`.
+This explains why `src/pykkr/potential/phases.py` multiplies SciPy's derivative argument `spherical_jn(l, x, True)` by `k_val`.
 
 To eliminate the unknown amplitude $C$ **without** dividing by $R_{\text{in}}$ or $u$ (which vanish whenever a radial node sits at $r_{\mathrm{MT}}$), cross-multiply {eq}`eq-app-a-match-val` by $R'_{\text{in}}$ and {eq}`eq-app-a-match-der` by $R_{\text{in}}$, then subtract:
 
@@ -685,7 +685,7 @@ R_{\text{in}} j'_\ell - R'_{\text{in}} j_\ell
 = \frac{1}{r} \left[ u \left( j'_\ell + \frac{j_\ell}{r} \right) - u' j_\ell \right].
 $$ (eq-app-a-wronskian-u)
 
-The exact same algebra holds for $y_\ell$ in the denominator, and the common factor $1 / r_{\mathrm{MT}}$ cancels! We obtain the node-safe formula implemented in `src/pyms/potential/phases.py` (lines 56–60):
+The exact same algebra holds for $y_\ell$ in the denominator, and the common factor $1 / r_{\mathrm{MT}}$ cancels! We obtain the node-safe formula implemented in `src/pykkr/potential/phases.py` (lines 56–60):
 
 $$
 \tan\delta_\ell = \frac{u(r_{\mathrm{MT}}) \bigl[ j'_\ell(k r_{\mathrm{MT}}) + j_\ell(k r_{\mathrm{MT}}) / r_{\mathrm{MT}} \bigr] - u'(r_{\mathrm{MT}}) j_\ell(k r_{\mathrm{MT}})}{u(r_{\mathrm{MT}}) \bigl[ y'_\ell(k r_{\mathrm{MT}}) + y_\ell(k r_{\mathrm{MT}}) / r_{\mathrm{MT}} \bigr] - u'(r_{\mathrm{MT}}) y_\ell(k r_{\mathrm{MT}})}.
@@ -723,7 +723,7 @@ $$
 R_{\text{in}}(r) = j_\ell(\kappa r), \qquad R'_{\text{in}}(r) = \kappa \left. \frac{d j_\ell(x)}{dx} \right|_{x = \kappa r}.
 $$ (eq-app-a-sqwell-in)
 
-Substituting {eq}`eq-app-a-sqwell-in` straight into {eq}`eq-app-a-tandelta-R` gives the exact analytical phase shift implemented in `square_well_exact_phase_shift` (`src/pyms/potential/phases.py`, lines 179–198):
+Substituting {eq}`eq-app-a-sqwell-in` straight into {eq}`eq-app-a-tandelta-R` gives the exact analytical phase shift implemented in `square_well_exact_phase_shift` (`src/pykkr/potential/phases.py`, lines 179–198):
 
 $$
 \tan\delta_\ell = \frac{j_\ell(\kappa r_{\mathrm{MT}}) j'_\ell(k r_{\mathrm{MT}}) - j'_\ell(\kappa r_{\mathrm{MT}}) j_\ell(k r_{\mathrm{MT}})}{j_\ell(\kappa r_{\mathrm{MT}}) y'_\ell(k r_{\mathrm{MT}}) - j'_\ell(\kappa r_{\mathrm{MT}}) y_\ell(k r_{\mathrm{MT}})}.
@@ -789,7 +789,7 @@ $$
 S_\ell = 1 + 2 i t_\ell = e^{2i\delta_\ell}.
 $$ (eq-app-a-Sl-def)
 
-For any **real** (elastic, flux-conserving) potential, $\delta_\ell \in \mathbb{R}$, so probability-current conservation immediately gives the unitarity law checked by `assert_t_unitarity` in `src/pyms/conventions.py` (lines 54–63):
+For any **real** (elastic, flux-conserving) potential, $\delta_\ell \in \mathbb{R}$, so probability-current conservation immediately gives the unitarity law checked by `assert_t_unitarity` in `src/pykkr/conventions.py` (lines 54–63):
 
 $$
 |1 + 2 i t_\ell| = |e^{2i\delta_\ell}| = 1.
@@ -838,7 +838,7 @@ $$
 f(\theta) = \frac{1}{k} \sum_{\ell = 0}^{\infty} (2\ell + 1) t_\ell \, P_\ell(\cos\theta).
 $$ (eq-app-a-f-theta)
 
-This matches `scattering_amplitude` in `src/pyms/potential/phases.py` (lines 162–169) verbatim.
+This matches `scattering_amplitude` in `src/pykkr/potential/phases.py` (lines 162–169) verbatim.
 
 The differential elastic cross section is $\frac{d\sigma}{d\Omega} = |f(\theta)|^2$. Integrate over the full solid angle $d\Omega = \sin\theta \, d\theta \, d\phi = 2\pi \, dx$ (with $x = \cos\theta \in [-1, 1]$ after integrating over $\phi \in [0, 2\pi)$):
 
@@ -864,7 +864,7 @@ $$
 = \frac{4\pi}{k^2} \sum_{\ell=0}^{\infty} (2\ell + 1) \sin^2\delta_\ell.
 $$ (eq-app-a-sigma-tot)
 
-This matches `total_cross_section` in `src/pyms/potential/phases.py` (lines 172–176).
+This matches `total_cross_section` in `src/pykkr/potential/phases.py` (lines 172–176).
 
 Finally, evaluate the forward scattering amplitude $f(0)$ using $P_\ell(\cos 0) = P_\ell(1) = 1$, and take its imaginary part using {eq}`eq-app-a-im-tl` ($\operatorname{Im} t_\ell = \sin^2\delta_\ell$):
 
@@ -988,7 +988,7 @@ $$ (eq-app-a-laplace-F)
    = \frac{16 Z^{5/2} k}{(Z^2 + k^2)^3}.
    $$ (eq-app-a-dipole-final)
 
-This matches `hydrogenic_1s_to_kp_exact` in `src/pyms/potential/phases.py` (lines 207–212) exactly.
+This matches `hydrogenic_1s_to_kp_exact` in `src/pykkr/potential/phases.py` (lines 207–212) exactly.
 
 **Dimensional check:** Both $Z$ (inverse Bohr radius) and $k$ (wavenumber) have units of $\text{bohr}^{-1}$. Thus $[I(k, Z)] = \text{bohr}^{-5/2} \cdot \text{bohr}^{-1} / \text{bohr}^{-6} = \text{bohr}^{5/2}$, which matches $[R_{1s} r^3 \, dr] = \text{bohr}^{-3/2} \cdot \text{bohr}^3 \cdot \text{bohr} = \text{bohr}^{5/2}$.
 
@@ -1047,7 +1047,7 @@ With the Rydberg energy-normalization factor $\sqrt{k/\pi}$ on $R_{Ep}(r) = \sqr
 
 ## Summary of Exact Formula-to-Code Mappings
 
-| Result | Equation | Implementation in `src/pyms/` |
+| Result | Equation | Implementation in `src/pykkr/` |
 | --- | --- | --- |
 | Rydberg energy & length constants | {eq}`eq-app-a-bohr-ang`, {eq}`eq-app-a-ry-ev` | `conventions.py` (`BOHR_TO_ANG`, `RY_TO_EV`) |
 | Complex wavenumber $k = \sqrt{E - V_{\text{con}}}$ | {eq}`eq-app-a-k-ry` | `conventions.py` (`ev_to_k`) |

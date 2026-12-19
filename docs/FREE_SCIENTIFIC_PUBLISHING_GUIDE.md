@@ -1,6 +1,6 @@
 # Free Scientific Publishing Guide
 
-**Target Work:** *Multiple Scattering from Scratch* (`v1.1.0`) — 3 executable Jupyter Book chapters, 3 derivation appendices, 43 verified BibTeX references, a 181-page PDF (11.05 MB), and a companion Python package (currently named `pyms`).
+**Target Work:** *Multiple Scattering from Scratch* (`v1.3.0`) — 3 executable Jupyter Book chapters, 3 derivation appendices, 43 verified BibTeX references, a 186-page PDF (~11.15 MB), and the companion Python package `pykkr`.
 
 **Verification Date:** December 2026. Always check each venue page before submission because fees and index rules can change.
 
@@ -276,7 +276,7 @@ Reject any publisher that triggers **two or more** items on this list.
 2. Add dual licensing (`LICENSE` for code + text), `AUTHORS`, and `CITATION.cff`.
 3. Verify third-party dataset redistribution rights in `data/experiments/MANIFEST.json`.
 4. Enable GitHub Pages with a GitHub Actions workflow that builds `book/` via `mystmd build --html`.
-5. Push clean tag `v1.2.0` (or final renamed release tag) to GitHub.
+5. Push clean tag `v1.3.0` to GitHub.
 
 ### Week 1 — Permanent Archival & Preprint ($0)
 
@@ -304,15 +304,15 @@ Reject any publisher that triggers **two or more** items on this list.
 
 Audit verified against `/home/mohammed/Desktop/My_Books/multiple-scattering-from-scratch` at tag `v1.1.0`.
 
-### 11.1 Package Naming Conflict (`pyms` -> Rename Before PyPI)
+### 11.1 Package Naming Conflict (`pyms` -> Completed: `pykkr`)
 
-- [ ] **Rename `pyms` in `pyproject.toml` (line 6), `src/pyms/`, `tests/`, `book/`, and `README.md`.**
-  * **Verified collisions:**
+- [x] **Completed (`v1.3.0`):** Renamed `pyms` to **`pykkr`** across `pyproject.toml`, `src/pykkr/`, `tests/`, `book/`, `docs/`, `LICENSE`, `CITATION.cff`, and `README.md`.
+  * **Verified availability:** Both `pykkr` and `py-kkr` return `404` (free) on PyPI.
+  * **Prior collisions resolved:**
     1. `py-ms` already exists on PyPI (`pip install py-ms`, microservices) and uses `import pyms`.
     2. `py_multislice` (`https://github.com/HamishGBrown/py_multislice`) is a GPU-accelerated PyTorch multiple-scattering electron-microscopy package that **also** imports as `pyms`.
     3. `pymassspec` historically used `pyms` for mass spectrometry.
-  * **Action:** Pick a unique, unambiguous physics name (for example, `pyped-ms`, `pedms`, `mspec-py`, or `scattpy` — check PyPI availability first).
-  * **Note:** Verify `pip install -e .`, `pytest`, and all 3 chapter notebooks execute cleanly after the rename.
+  * **Note:** Verified `pip install -e .`, `pytest`, standalone wheel import, and all 3 chapter notebooks execute cleanly under `pykkr`.
 
 ### 11.2 Licensing, Authorship, and Citation Files (Currently Missing)
 

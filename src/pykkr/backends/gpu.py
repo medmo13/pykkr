@@ -389,7 +389,7 @@ class TorchRTROperator:
         dtype: str = "complex128",
         device: str = "cuda",
     ) -> "TorchRTROperator":
-        """Build a TorchRTROperator directly from a CPU pyms.operator.rtr.RTROperator."""
+        """Build a TorchRTROperator directly from a CPU pykkr.operator.rtr.RTROperator."""
         tables = {
             "lmax": op.lmax,
             "W0": op.W0,

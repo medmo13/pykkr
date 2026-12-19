@@ -11,7 +11,7 @@ from typing import Any, Callable
 
 import numpy as np
 
-from pyms.backends import get_backend
+from pykkr.backends import get_backend
 
 
 @dataclass

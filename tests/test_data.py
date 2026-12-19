@@ -1,4 +1,4 @@
-"""Tests for curated experimental datasets, MANIFEST.json integrity, and pyms.data loaders."""
+"""Tests for curated experimental datasets, MANIFEST.json integrity, and pykkr.data loaders."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from pyms import data as pyms_data
+from pykkr import data as pykkr_data
 
 
 def _sha256(path: Path) -> str:
@@ -20,11 +20,11 @@ def _sha256(path: Path) -> str:
 
 
 def test_manifest_integrity_and_size_budget() -> None:
-    manifest = pyms_data.load_manifest()
-    assert manifest["schema"] == "pyms-experiments-manifest/1.0"
+    manifest = pykkr_data.load_manifest()
+    assert manifest["schema"] == "pykkr-experiments-manifest/1.0"
     assert manifest["total_bytes"] < 15 * 1024 * 1024
 
-    ids = pyms_data.list_datasets()
+    ids = pykkr_data.list_datasets()
     expected_ids = {
         "ag001_liang2018",
         "au2sn_hochhaus2025",
@@ -39,7 +39,7 @@ def test_manifest_integrity_and_size_budget() -> None:
     total = 0
     for ds_id in ids:
         entry = manifest["datasets"][ds_id]
-        path = pyms_data.dataset_path(ds_id)
+        path = pykkr_data.dataset_path(ds_id)
         assert path.is_file(), f"Missing file for {ds_id}: {path}"
         assert path.stat().st_size == entry["size_bytes"]
         assert _sha256(path) == entry["sha256"]
@@ -63,7 +63,7 @@ def test_manifest_integrity_and_size_budget() -> None:
 
 
 def test_load_co_adachi2012() -> None:
-    full = pyms_data.load_co_adachi2012()
+    full = pykkr_data.load_co_adachi2012()
     assert full["theta_grid_deg"].shape == (181,)
     assert np.all(np.isfinite(full["theta_grid_deg"]))
     assert np.allclose(full["energies_ev"], [50, 60, 75, 90, 120, 150])
@@ -71,21 +71,21 @@ def test_load_co_adachi2012() -> None:
     for k, arr in full.items():
         assert np.all(np.isfinite(arr)), f"Non-finite values in co_adachi2012:{k}"
 
-    sub = pyms_data.load_co_adachi2012(energy_ev=50, geometry="par")
+    sub = pykkr_data.load_co_adachi2012(energy_ev=50, geometry="par")
     assert sub["phi_exp_deg"].shape == (36,)
     assert sub["i_exp"].shape == (36,)
     assert sub["sigma_exp"].shape == (36,)
     assert sub["afp_gs"].shape == (181,)
 
-    perp = pyms_data.load_co_adachi2012(energy_ev=150, geometry="perp")
+    perp = pykkr_data.load_co_adachi2012(energy_ev=150, geometry="perp")
     assert perp["i_exp"].shape == (36,)
 
     with pytest.raises(ValueError):
-        pyms_data.load_co_adachi2012(energy_ev=999, geometry="par")
+        pykkr_data.load_co_adachi2012(energy_ev=999, geometry="par")
 
 
 def test_load_sbag111() -> None:
-    full = pyms_data.load_sbag111()
+    full = pykkr_data.load_sbag111()
     assert full["phi_exp_deg"].shape == (81,)
     assert full["i80_exp"].shape == (81,)
     assert full["i90_exp"].shape == (81,)
@@ -93,7 +93,7 @@ def test_load_sbag111() -> None:
     for k, arr in full.items():
         assert np.all(np.isfinite(arr)), f"Non-finite values in sbag111:{k}"
 
-    h80 = pyms_data.load_sbag111(hv_ev=80)
+    h80 = pykkr_data.load_sbag111(hv_ev=80)
     assert h80["i_exp"].shape == (81,)
     assert h80["gpu"].shape == (81,)
     assert h80["se_n1"].shape == (81,)
@@ -102,15 +102,15 @@ def test_load_sbag111() -> None:
     assert float(h80["i_exp"].max()) <= 1.0 + 1e-12
 
     with pytest.raises(ValueError):
-        pyms_data.load_sbag111(hv_ev=100)
+        pykkr_data.load_sbag111(hv_ev=100)
 
 
 def test_load_phd_benchmark() -> None:
-    full = pyms_data.load_phd_benchmark()
+    full = pykkr_data.load_phd_benchmark()
     for k, arr in full.items():
         assert np.all(np.isfinite(arr)), f"Non-finite values in phd:{k}"
 
-    co = pyms_data.load_phd_benchmark("co_ni100")
+    co = pykkr_data.load_phd_benchmark("co_ni100")
     assert co["energy_ev"].shape == (23,)
     assert co["chi_exp"].shape == (23,)
     assert co["energy_21_ev"].shape == (21,)
@@ -118,7 +118,7 @@ def test_load_phd_benchmark() -> None:
     assert float(co["energy_ev"][0]) == pytest.approx(70.0)
     assert float(co["energy_ev"][-1]) == pytest.approx(158.0)
 
-    hbn = pyms_data.load_phd_benchmark("hbn_ni111")
+    hbn = pykkr_data.load_phd_benchmark("hbn_ni111")
     assert hbn["energy_ev"].shape == (31,)
     assert hbn["chi_exp"].shape == (31,)
     assert hbn["chi_afp_scf"].shape == (31,)
@@ -128,11 +128,11 @@ def test_load_phd_benchmark() -> None:
     assert float(hbn["energy_ev"][-1]) == pytest.approx(119.0)
 
     with pytest.raises(ValueError):
-        pyms_data.load_phd_benchmark("unknown")
+        pykkr_data.load_phd_benchmark("unknown")
 
 
 def test_load_mos2_bana2018() -> None:
-    d = pyms_data.load_mos2_bana2018()
+    d = pykkr_data.load_mos2_bana2018()
     assert d["theta_deg"].shape == (38999,)
     assert d["phi_deg"].shape == (38999,)
     assert d["chi_exp"].shape == (38999,)
@@ -154,7 +154,7 @@ def test_load_mos2_bana2018() -> None:
 
 
 def test_load_ag001_liang2018() -> None:
-    d = pyms_data.load_ag001_liang2018()
+    d = pykkr_data.load_ag001_liang2018()
     assert d["theta_deg"].shape == (2050,)
     assert d["phi_deg"].shape == (2050,)
     assert d["i_exp"].shape == (2050,)
@@ -166,7 +166,7 @@ def test_load_ag001_liang2018() -> None:
 
 
 def test_load_au2sn_hochhaus2025() -> None:
-    d = pyms_data.load_au2sn_hochhaus2025()
+    d = pykkr_data.load_au2sn_hochhaus2025()
     assert d["theta_deg"].shape == (71,)
     assert d["phi_deg"].shape == (360,)
     assert d["chi_exp"].shape == (71, 360)
@@ -178,8 +178,8 @@ def test_load_au2sn_hochhaus2025() -> None:
 
 
 def test_load_community_benchmarks() -> None:
-    cb = pyms_data.load_community_benchmarks()
-    assert cb["schema"] == "pyms-community-benchmarks/1.0"
+    cb = pykkr_data.load_community_benchmarks()
+    assert cb["schema"] == "pykkr-community-benchmarks/1.0"
     assert set(cb["ped_bench_v1"]["codes"]) == {"korringa", "MsSpec", "EDAC", "MSCD"}
     assert "full_potential_suite1" in cb
     assert "full_potential_suite2" in cb
@@ -196,10 +196,10 @@ def test_load_community_benchmarks() -> None:
 
 def test_dataset_path_unknown_raises() -> None:
     with pytest.raises(KeyError):
-        pyms_data.dataset_path("does_not_exist")
+        pykkr_data.dataset_path("does_not_exist")
 
 
 def test_data_dir_is_bundled_inside_package() -> None:
-    assert pyms_data.DATA_DIR.is_dir()
-    assert pyms_data.DATA_DIR.parts[-3:] == ("pyms", "_data", "experiments")
-    assert (pyms_data.DATA_DIR / "MANIFEST.json").is_file()
+    assert pykkr_data.DATA_DIR.is_dir()
+    assert pykkr_data.DATA_DIR.parts[-3:] == ("pykkr", "_data", "experiments")
+    assert (pykkr_data.DATA_DIR / "MANIFEST.json").is_file()

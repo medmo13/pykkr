@@ -2,8 +2,8 @@ version: 1
 project:
   id: multiple-scattering-from-scratch
   title: "Multiple Scattering from Scratch"
-  subtitle: "Photoelectron Diffraction in Python from v0.1 to v1.2.0"
-  description: "An executable textbook and unified Python package (pyms) teaching multiple-scattering photoelectron diffraction (PED/XPD/PhD) from first principles with VESTA-grade 3D visuals, CPU/GPU plugins, Mathematical Appendices, and verified experimental benchmarks."
+  subtitle: "Photoelectron Diffraction in Python from v0.1 to v1.3.0"
+  description: "An executable textbook and unified Python package (pykkr) teaching multiple-scattering photoelectron diffraction (PED/XPD/PhD) from first principles with VESTA-grade 3D visuals, CPU/GPU plugins, Mathematical Appendices, and verified experimental benchmarks."
   authors:
     - name:
         literal: "Mohammed"

@@ -1,4 +1,4 @@
-"""Outside-judge verification tests for pyms.operator (v0.2 and v0.7).
+"""Outside-judge verification tests for pykkr.operator (v0.2 and v0.7).
 
 Verifies:
 1. Spherical harmonics: Y_00 = 1/sqrt(4*pi), Condon-Shortley conjugation, Gauss orthonormality.
@@ -23,7 +23,7 @@ import numpy as np
 import pytest
 from scipy.special import spherical_jn, spherical_yn
 
-from pyms.operator import (
+from pykkr.operator import (
     RTROperator,
     RehrAlbersOperator,
     axial_table,

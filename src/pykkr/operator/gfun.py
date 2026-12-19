@@ -1,6 +1,6 @@
 """Special functions and exact Gaunt coefficients for multiple-scattering theory.
 
-All conventions follow :mod:`pyms.conventions` and ``docs/ARCHITECTURE_CONTRACT.md``:
+All conventions follow :mod:`pykkr.conventions` and ``docs/ARCHITECTURE_CONTRACT.md``:
 
 * 0-based angular-momentum index ``L = l * (l + 1) + m`` for ``0 <= L < (lmax + 1)**2``.
 * Complex spherical harmonics ``Y_{l, m}`` with the Condon-Shortley phase:

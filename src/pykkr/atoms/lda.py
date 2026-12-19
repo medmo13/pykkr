@@ -7,7 +7,7 @@ NIST SRD 141 atomic reference database (Kotochigova et al., 1997).
 
 Unit boundary
 -------------
-All scattering modules in ``pyms`` (``pyms.potential``, ``pyms.atoms.dirac``)
+All scattering modules in ``pykkr`` (``pykkr.potential``, ``pykkr.atoms.dirac``)
 use **Rydberg atomic units** (hbar = 1, 2m = 1, ``1 Ha = 2 Ry``). Use
 ``result.potential_ry`` or multiply energies/potentials by ``2.0`` whenever
 passing LDA outputs to the scattering layer.

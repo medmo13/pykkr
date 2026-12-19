@@ -6,7 +6,7 @@ import time
 import numpy as np
 import pytest
 
-from pyms.backends import (
+from pykkr.backends import (
     Backend,
     NumPyBackend,
     TorchGPUBackend,
@@ -17,7 +17,7 @@ from pyms.backends import (
     rtr_matvec_cpu,
     rtr_matvec_gpu,
 )
-from pyms.solver import (
+from pykkr.solver import (
     SolveInfo,
     estimate_spectral_radius,
     relative_residual,
@@ -349,12 +349,12 @@ def test_gpu_cpu_parity_rtr_matvec_synthetic():
 
 @pytest.mark.skipif(not HAS_CUDA, reason="CUDA GPU not available")
 def test_gpu_cpu_parity_real_rtr_operator():
-    """If pyms.operator.rtr is present, check TorchRTROperator against exact RTROperator."""
+    """If pykkr.operator.rtr is present, check TorchRTROperator against exact RTROperator."""
     try:
-        from pyms.operator.dense import build_A
-        from pyms.operator.rtr import RTROperator
+        from pykkr.operator.dense import build_A
+        from pykkr.operator.rtr import RTROperator
     except ImportError:
-        pytest.skip("pyms.operator not yet available")
+        pytest.skip("pykkr.operator not yet available")
 
     rng = np.random.default_rng(21)
     pos = np.array([

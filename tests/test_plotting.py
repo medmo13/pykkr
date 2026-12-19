@@ -1,4 +1,4 @@
-"""Tests for pyms.plotting textbook schematics, VESTA ray-caster, stereograms, and figures."""
+"""Tests for pykkr.plotting textbook schematics, VESTA ray-caster, stereograms, and figures."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 
-from pyms.plotting import (
+from pykkr.plotting import (
     PALETTE,
     VESTAColorMap,
     VESTA_COLORS,
@@ -232,7 +232,7 @@ def test_plot_cluster_3d():
     returned = plot_cluster_3d(ax, positions, species=species, emitter_idx=0, title="Cluster", show_labels=True, width_px=240, height_px=200)
     fig.canvas.draw()
     assert returned is ax
-    assert any(c.get_gid() == "_pyms_vesta_overlay" for c in ax.child_axes)
+    assert any(c.get_gid() == "_pykkr_vesta_overlay" for c in ax.child_axes)
 
     # Regular 2D Axes direct rendering
     fig2, ax2d = plt.subplots(figsize=(6.0, 5.0))

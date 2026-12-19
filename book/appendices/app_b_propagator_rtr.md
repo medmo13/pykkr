@@ -11,9 +11,9 @@ numbering:
   <span class="badge-advanced">Appendix B · Derivations · Chapters 2–3</span>
 </div>
 
-This appendix collects the complete, step-by-step derivations behind the multiple-scattering engine in `pyms`: the free-space Green's function and its two-center angular-momentum expansion, the Dyson/KKR master equation and emitter-column locality, iterative Krylov convergence, the exact $O(\ell_{\max}^3)$ axial rotation–translation (`R-T-R`) factorization, the separable Rehr–Albers propagator, and the far-field photoemission limit with inner-potential refraction. Every sign, phase, normalization, and index convention matches the frozen contract in `docs/ARCHITECTURE_CONTRACT.md` and the reference implementations in `src/pyms/operator/{gfun,dense,rtr,rehr_albers}.py`, `src/pyms/solver/solvers.py`, `src/pyms/backends/{cpu,gpu}.py`, and `src/pyms/observables/ped.py`.
+This appendix collects the complete, step-by-step derivations behind the multiple-scattering engine in `pykkr`: the free-space Green's function and its two-center angular-momentum expansion, the Dyson/KKR master equation and emitter-column locality, iterative Krylov convergence, the exact $O(\ell_{\max}^3)$ axial rotation–translation (`R-T-R`) factorization, the separable Rehr–Albers propagator, and the far-field photoemission limit with inner-potential refraction. Every sign, phase, normalization, and index convention matches the frozen contract in `docs/ARCHITECTURE_CONTRACT.md` and the reference implementations in `src/pykkr/operator/{gfun,dense,rtr,rehr_albers}.py`, `src/pykkr/solver/solvers.py`, `src/pykkr/backends/{cpu,gpu}.py`, and `src/pykkr/observables/ped.py`.
 
-:::{important} Frozen `pyms` conventions used throughout this appendix
+:::{important} Frozen `pykkr` conventions used throughout this appendix
 - **Units:** Rydberg atomic units ($\hbar = 1$, $2m_e = 1$, lengths in bohr $a_0$, energies and potentials in Ry, with $k = \sqrt{(E - V_{\text{con}}) + i\gamma}$ and $\operatorname{Im} k \ge 0$).
 - **Composite index:** 0-based $L = \ell(\ell + 1) + m$, for $0 \le L < n_L = (\ell_{\max} + 1)^2$ and $-\ell \le m \le \ell$.
 - **Spherical harmonics:** Complex Condon–Shortley convention $Y_{\ell m}(\hat{\mathbf{r}})$ with $Y_{00} = 1/\sqrt{4\pi}$ and $Y_{\ell, -m}(\hat{\mathbf{r}}) = (-1)^m Y_{\ell m}^*(\hat{\mathbf{r}})$.
@@ -78,8 +78,8 @@ $$ (eq-app-b-g0-exact)
 
 where we used $h_0^{(1)}(z) = -i e^{iz}/z$. Notice that for complex wavenumber $k = \operatorname{Re} k + i\gamma$ with $\gamma > 0$, the pole already sits safely in the upper half-plane and the wave decays exponentially as $e^{-\gamma r}/r$.
 
-:::{note} Outgoing spherical Hankel recurrence in `pyms`
-All higher-order outgoing Hankel functions follow the exact upward recurrence implemented in `pyms.operator.gfun.hankel1`:
+:::{note} Outgoing spherical Hankel recurrence in `pykkr`
+All higher-order outgoing Hankel functions follow the exact upward recurrence implemented in `pykkr.operator.gfun.hankel1`:
 $$
 h_0^{(1)}(z) = -i\frac{e^{iz}}{z},
 \qquad
@@ -125,7 +125,7 @@ $$
 \end{aligned}
 $$ (eq-app-b-gaunt)
 
-Here the Wigner $3j$ symbol is computed in **exact rational arithmetic** in `pyms.operator.gfun._w3j_exact` using Racah's finite sum [@Edmonds1957]:
+Here the Wigner $3j$ symbol is computed in **exact rational arithmetic** in `pykkr.operator.gfun._w3j_exact` using Racah's finite sum [@Edmonds1957]:
 
 $$
 \begin{pmatrix} j_1 & j_2 & j_3 \\ m_1 & m_2 & m_3 \end{pmatrix}
@@ -159,7 +159,7 @@ $$
 \qquad m'' = m' - m.
 $$ (eq-app-b-gaunt-conj)
 
-Note that since $m'' = m' - m$, the sign factor satisfies $(-1)^{m + m''} = (-1)^{m'}$. Equation {eq}`eq-app-b-gaunt-conj` matches line 220 of `src/pyms/operator/gfun.py` exactly.
+Note that since $m'' = m' - m$, the sign factor satisfies $(-1)^{m + m''} = (-1)^{m'}$. Equation {eq}`eq-app-b-gaunt-conj` matches line 220 of `src/pykkr/operator/gfun.py` exactly.
 
 ### Two-Center Expansion of $G_0^+(\mathbf{R} + \mathbf{r}_i - \mathbf{r}_j)$
 
@@ -219,7 +219,7 @@ G_{iL, jL'}(\mathbf{R})\,
 \big[(-i)^{\ell'} j_{\ell'}(kr_j)\, Y_{L'}^*(\hat{\mathbf{r}}_j)\big],
 $$ (eq-app-b-twocenter-final)
 
-where the dimensionless **`pyms` free-electron propagator block** is
+where the dimensionless **`pykkr` free-electron propagator block** is
 
 $$
 \begin{aligned}
@@ -239,7 +239,7 @@ $$ (eq-app-b-G-block)
    $$
    Evaluating Eq. {eq}`eq-app-b-twocenter-final` at $\mathbf{r}_i = \mathbf{r}_j = \mathbf{0}$ recovers $-k \cdot \frac{1}{\sqrt{4\pi}} \cdot \frac{e^{ikr}}{kr} \cdot \frac{1}{\sqrt{4\pi}} = -\frac{e^{ikr}}{4\pi r} = G_0^+(\mathbf{R})$.
 2. **Comparison to the standard KKR convention:** Some textbooks leave the $i^{\ell - \ell'}$ phase inside the propagator, defining $\tilde{G}_{L, L'}(\mathbf{R}) = i^{\ell - \ell'} G_{L, L'}(\mathbf{R})$. Absorbing $i^\ell$ into the basis $J_L(\mathbf{r}) = i^\ell j_\ell(kr) Y_L(\hat{\mathbf{r}})$ removes $i^{\ell - \ell'}$ from both $G(\mathbf{R})$ and the far-field sum (see the last section of this appendix).
-3. **Damping modes in `pyms.operator.dense.g_blocks`:** Mode `"complex"` evaluates $h_{\ell''}^{(1)}(kr)$ directly at complex $k = \operatorname{Re} k + i\gamma$ (exact). Mode `"msspec"` evaluates $h_{\ell''}^{(1)}((\operatorname{Re} k)\, r)\, e^{-\gamma r}$ to match the MsSpec reference convention [@Sebilleau2011].
+3. **Damping modes in `pykkr.operator.dense.g_blocks`:** Mode `"complex"` evaluates $h_{\ell''}^{(1)}(kr)$ directly at complex $k = \operatorname{Re} k + i\gamma$ (exact). Mode `"msspec"` evaluates $h_{\ell''}^{(1)}((\operatorname{Re} k)\, r)\, e^{-\gamma r}$ to match the MsSpec reference convention [@Sebilleau2011].
 :::
 
 ---
@@ -312,7 +312,7 @@ The equality $(I - TG)^{-1} T = T(I - GT)^{-1}$ is the matrix **push-through ide
    (I - TG)^{-1} T = T(I - GT)^{-1}.
    $$ (eq-app-b-pushthrough)
 
-Notice also the alternative **KKR matrix form** used when $T$ is nonsingular: multiplying $(I - TG)\tau = T$ on the left by $T^{-1}$ gives $(T^{-1} - G)\tau = I$, or $\tau = (T^{-1} - G)^{-1}$. In `pyms`, we solve $(I - TG)X = E_{\text{emit}}$ directly rather than forming $T^{-1} - G$, because:
+Notice also the alternative **KKR matrix form** used when $T$ is nonsingular: multiplying $(I - TG)\tau = T$ on the left by $T^{-1}$ gives $(T^{-1} - G)\tau = I$, or $\tau = (T^{-1} - G)^{-1}$. In `pykkr`, we solve $(I - TG)X = E_{\text{emit}}$ directly rather than forming $T^{-1} - G$, because:
 
 - $T^{-1}$ blows up whenever a phase shift vanishes ($\delta_\ell \to 0 \implies t_\ell \to 0$, which always happens at high $\ell$ or low energy at the Ramsauer–Townsend minimum!).
 - The matrix $A = I - TG$ stays bounded, approaches the identity $I$ as scattering weakens, and is naturally well-conditioned for both direct LU and iterative Krylov solvers!
@@ -330,7 +330,7 @@ In core-level photoelectron diffraction, however, the photoelectron is created *
   $$ (eq-app-b-qcount)
   Specifically: $p$ core ($\ell_c = 1$) has $q = 1 + 5 = 6$; $d$ core ($\ell_c = 2$) has $q = 3 + 7 = 10$; $f$ core ($\ell_c = 3$) has $q = 5 + 9 = 14$. If $\ell_{\max} < \ell_c + 1$, the upper channel is truncated and $q$ is smaller.
 
-Let $E_{\text{emit}} \in \mathbb{C}^{N n_L \times q}$ be the sparse matrix whose $c$-th column is the unit vector $\mathbf{e}_{(i_{\text{em}}, L_{F,c})}$. Define the **emitter-column wavefield matrix** $X \in \mathbb{C}^{N n_L \times q}$ as the solution of the `pyms` master equation:
+Let $E_{\text{emit}} \in \mathbb{C}^{N n_L \times q}$ be the sparse matrix whose $c$-th column is the unit vector $\mathbf{e}_{(i_{\text{em}}, L_{F,c})}$. Define the **emitter-column wavefield matrix** $X \in \mathbb{C}^{N n_L \times q}$ as the solution of the `pykkr` master equation:
 
 $$
 (I - TG)\, X = E_{\text{emit}}.
@@ -344,7 +344,7 @@ $$
 = X_{jL,\, L_F}\, t_{\ell_f}^{(i_{\text{em}})}.
 $$ (eq-app-b-tau-emit-col)
 
-That is **exactly** why `pyms.observables.ped.amplitudes_to_intensity` multiplies `X_atoms` by `t0_lf` right before projecting to the detector direction! Instead of solving $N n_L = 12{,}100$ right-hand sides, we solve only $q = 3$–$14$ columns — a speedup of **$1{,}000\times$ or more** with **zero approximation**.
+That is **exactly** why `pykkr.observables.ped.amplitudes_to_intensity` multiplies `X_atoms` by `t0_lf` right before projecting to the detector direction! Instead of solving $N n_L = 12{,}100$ right-hand sides, we solve only $q = 3$–$14$ columns — a speedup of **$1{,}000\times$ or more** with **zero approximation**.
 
 :::{tip} Reusing $X$ across detector grids and polarizations
 Because $E_{\text{emit}}$ does not depend on the photon polarization vector $\boldsymbol{\varepsilon}$, the light incidence angle, or the detector direction $\hat{\mathbf{k}}$, the master solve $(I - TG)X = E_{\text{emit}}$ runs **only once** per `(cluster geometry, energy, potential)`. Changing polarization (linear, unpolarized, circular $\pm$ for CDAD) or evaluating a 20,000-pixel stereogram only re-contracts $X$ with cheap source weights $S(m_i, L_F, \boldsymbol{\varepsilon})$ and spherical harmonics $Y_L(\hat{\mathbf{k}})$!
@@ -352,7 +352,7 @@ Because $E_{\text{emit}}$ does not depend on the photon polarization vector $\bo
 
 ### Proof of Parity and Reciprocity Symmetries of $G(\mathbf{R})$
 
-The `pyms` propagator block {eq}`eq-app-b-G-block` obeys three exact discrete symmetries, all verified to machine precision ($\le 1.2 \times 10^{-16}$) against `pyms.operator.dense.g_blocks`. Let $\bar{L} \equiv (\ell, -m)$.
+The `pykkr` propagator block {eq}`eq-app-b-G-block` obeys three exact discrete symmetries, all verified to machine precision ($\le 1.2 \times 10^{-16}$) against `pykkr.operator.dense.g_blocks`. Let $\bar{L} \equiv (\ell, -m)$.
 
 **1. Parity (bond inversion $\mathbf{R} \to -\mathbf{R}$):**
 Under inversion, $Y_{\ell'' m''}(-\hat{\mathbf{R}}) = (-1)^{\ell''} Y_{\ell'' m''}(\hat{\mathbf{R}})$, while $r = |-\mathbf{R}| = |\mathbf{R}|$ is unchanged. Because the Gaunt integral vanishes unless $\ell + \ell' + \ell''$ is even, we have $(-1)^{\ell''} = (-1)^{\ell + \ell'}$ for every nonzero term in Eq. {eq}`eq-app-b-G-block`. Pulling $(-1)^{\ell + \ell'}$ outside the sum yields:
@@ -392,7 +392,7 @@ Note that for an axial bond $\mathbf{R} = r\hat{\mathbf{z}}$, $m = m'$ forces $(
 
 ## Spectral Radius $\rho(TG)$ and Iterative Krylov Convergence
 
-To solve the master equation $(I - TG)X = E_{\text{emit}}$, `pyms.solver.solvers` provides three complementary strategies: the truncated Born/Neumann series (`solve_series`), direct LU factorization (`solve_dense_lu`), and restarted Arnoldi GMRES (`solve_gmres`). Understanding when the path series converges — and when it diverges — is central to photoelectron diffraction [@NatoliBenfatto1986; @Sebilleau2018].
+To solve the master equation $(I - TG)X = E_{\text{emit}}$, `pykkr.solver.solvers` provides three complementary strategies: the truncated Born/Neumann series (`solve_series`), direct LU factorization (`solve_dense_lu`), and restarted Arnoldi GMRES (`solve_gmres`). Understanding when the path series converges — and when it diverges — is central to photoelectron diffraction [@NatoliBenfatto1986; @Sebilleau2018].
 
 ### Banach Fixed-Point / Neumann Series Convergence Theorem
 
@@ -421,7 +421,7 @@ where $m = 0$ is direct emission ($X_0 = B$), $m = 1$ is single scattering ($X_1
   Equivalently, the map $\Phi(X) = B + TG X$ is a strict contraction under $\|\cdot\|_*$, so Banach's fixed-point theorem guarantees a unique fixed point $X = \lim_{K \to \infty} X_K$ satisfying $(I - TG)X = B$. (The finite-sum telescoping identity $(I - M)\sum_{m=0}^K M^m = I - M^{K+1}$ confirms the limit is $(I - M)^{-1}$ because $M^{K+1} \to 0$.)
 - **($\Rightarrow$) Necessity:** Suppose $\sum_{m=0}^\infty M^m$ converges. Then its general term must vanish: $M^m \to 0$ as $m \to \infty$. If $M$ had any eigenvalue $\lambda$ with eigenvector $\mathbf{v} \ne \mathbf{0}$ and $|\lambda| \ge 1$, then $\|M^m \mathbf{v}\|_2 = |\lambda|^m \|\mathbf{v}\|_2 \ge \|\mathbf{v}\|_2 > 0$, contradicting $M^m \to 0$. Hence $|\lambda| < 1$ for every eigenvalue, so $\rho(TG) < 1$. $\square$
 
-In `pyms.solver.solvers.estimate_spectral_radius`, $\rho(TG)$ is estimated matrix-free by deterministic complex power iteration: $\mathbf{w}_t = TG\mathbf{v}_t$, tracking the maximum of the Rayleigh-quotient modulus $|\mathbf{v}_t^\dagger \mathbf{w}_t|$ and final operator growth norm $\|\mathbf{w}_t\|_2$ (guarding against complex conjugate eigenvalue cancellation).
+In `pykkr.solver.solvers.estimate_spectral_radius`, $\rho(TG)$ is estimated matrix-free by deterministic complex power iteration: $\mathbf{w}_t = TG\mathbf{v}_t$, tracking the maximum of the Rayleigh-quotient modulus $|\mathbf{v}_t^\dagger \mathbf{w}_t|$ and final operator growth norm $\|\mathbf{w}_t\|_2$ (guarding against complex conjugate eigenvalue cancellation).
 
 ### Why Strong Low-Energy Scattering Violates $\rho(TG) < 1$
 
@@ -454,7 +454,7 @@ Set $\beta = \|\mathbf{r}_0\|_2$ and $\mathbf{v}_1 = \mathbf{r}_0/\beta$. For $j
    \qquad \mathbf{H}_{1:j,\, j} \leftarrow \mathbf{h}^{(1)},
    \qquad \mathbf{w} \leftarrow \mathbf{w} - V_j \mathbf{h}^{(1)}.
    $$
-3. Pass 2 (selective Daniel–Gragg–Kaufman–Stewart / `MGS2` re-orthogonalization, matching `src/pyms/backends/cpu.py` line 114 and `gpu.py` line 171): if cancellation shrinks $\|\mathbf{w}\|_2 < \frac{1}{2}\|\mathbf{w}\|_0$, perform one correction pass:
+3. Pass 2 (selective Daniel–Gragg–Kaufman–Stewart / `MGS2` re-orthogonalization, matching `src/pykkr/backends/cpu.py` line 114 and `gpu.py` line 171): if cancellation shrinks $\|\mathbf{w}\|_2 < \frac{1}{2}\|\mathbf{w}\|_0$, perform one correction pass:
    $$
    \mathbf{h}^{(2)} = V_j^\dagger \mathbf{w},
    \qquad \mathbf{H}_{1:j,\, j} \leftarrow \mathbf{H}_{1:j,\, j} + \mathbf{h}^{(2)},
@@ -488,7 +488,7 @@ $$
 \qquad c_i \in \mathbb{R}, \quad s_i \in \mathbb{C}, \quad c_i^2 + |s_i|^2 = 1.
 $$ (eq-app-b-givens-mat)
 
-First apply all previous rotations $\Omega_1, \dots, \Omega_{j-1}$ to the new column $\bar{\mathbf{h}}_j$. Then choose $(c_j, s_j)$ to annihilate the subdiagonal entry $b = \bar{H}_{j+1, j}$ against $a = \bar{H}_{j, j}$ (exact formula from `_generate_givens` in `src/pyms/backends/cpu.py`):
+First apply all previous rotations $\Omega_1, \dots, \Omega_{j-1}$ to the new column $\bar{\mathbf{h}}_j$. Then choose $(c_j, s_j)$ to annihilate the subdiagonal entry $b = \bar{H}_{j+1, j}$ against $a = \bar{H}_{j, j}$ (exact formula from `_generate_givens` in `src/pykkr/backends/cpu.py`):
 
 $$
 \begin{aligned}
@@ -533,7 +533,7 @@ $$ (eq-app-b-wigner-def)
 
 The matrices $W^{(\ell)}(\mathbf{Q})$ are unitary representations of $SO(3)$ (Wigner $D$-matrices in the active rotation convention [@Edmonds1957]) and satisfy the group homomorphism $W(\mathbf{Q}_1 \mathbf{Q}_2) = W(\mathbf{Q}_1) W(\mathbf{Q}_2)$.
 
-In `pyms.operator.rtr.wigner_quad`, $W^{(\ell)}(\mathbf{Q})$ is evaluated to machine precision by tensor-product **Gauss–Legendre ($\cos\theta$) and uniform trapezoidal ($\phi$)** quadrature with $n = 2\ell_{\max} + 2$ polar nodes and $2n$ azimuthal nodes. Because the integrand $Y_{\ell m}^* Y_{\ell m'}$ is a polynomial of degree at most $2\ell_{\max}$ in $\cos\theta$ and trigonometric degree at most $2\ell_{\max}$ in $\phi$, this quadrature is **mathematically exact** up to rounding error.
+In `pykkr.operator.rtr.wigner_quad`, $W^{(\ell)}(\mathbf{Q})$ is evaluated to machine precision by tensor-product **Gauss–Legendre ($\cos\theta$) and uniform trapezoidal ($\phi$)** quadrature with $n = 2\ell_{\max} + 2$ polar nodes and $2n$ azimuthal nodes. Because the integrand $Y_{\ell m}^* Y_{\ell m'}$ is a polynomial of degree at most $2\ell_{\max}$ in $\cos\theta$ and trigonometric degree at most $2\ell_{\max}$ in $\phi$, this quadrature is **mathematically exact** up to rounding error.
 
 Substituting Eq. {eq}`eq-app-b-wigner-def` into the propagator block {eq}`eq-app-b-G-block` and changing the Gaunt integration variable to $\hat{\mathbf{u}}' = \mathbf{Q}\hat{\mathbf{u}}$ (using rotational invariance of $d\Omega$) yields the exact **rotational equivariance law**:
 
@@ -577,7 +577,7 @@ A_{\ell m,\, \ell' m'}(r) = \delta_{m m'}\, A_{\ell \ell'}^m(r),
 A_{\ell \ell'}^m(r) = \sum_{\ell'' = |\ell - \ell'|}^{\ell + \ell'} C_{\ell \ell' \ell''}^m\, h_{\ell''}^{(1)}(kr),
 $$ (eq-app-b-axial-block)
 
-where the geometry-independent coupling table (`pyms.operator.rtr.axial_table`) is:
+where the geometry-independent coupling table (`pykkr.operator.rtr.axial_table`) is:
 
 $$
 C_{\ell \ell' \ell''}^m = 4\pi i\, i^{\ell''}\, \sqrt{\frac{2\ell''+1}{4\pi}}\, (-1)^m\, \mathcal{G}(\ell', m;\, \ell, -m;\, \ell'', 0).
@@ -603,7 +603,7 @@ C_{\ell \ell' \ell''}^{-m}
 = C_{\ell \ell' \ell''}^m.
 $$ (eq-app-b-Am-sym)
 
-Hence $A_{\ell \ell'}^{-m}(r) = A_{\ell \ell'}^m(r)$ identically for every $\ell, \ell', m, r, k$! Storing and applying only $m \ge 0$ (folding $+m$ and $-m$ together into the same batched `einsum`/`torch.bmm` call, as in `src/pyms/operator/rtr.py` lines 346–354 and `gpu.py` lines 315–317) **halves** both memory and axial translation FLOPs.
+Hence $A_{\ell \ell'}^{-m}(r) = A_{\ell \ell'}^m(r)$ identically for every $\ell, \ell', m, r, k$! Storing and applying only $m \ge 0$ (folding $+m$ and $-m$ together into the same batched `einsum`/`torch.bmm` call, as in `src/pykkr/operator/rtr.py` lines 346–354 and `gpu.py` lines 315–317) **halves** both memory and axial translation FLOPs.
 
 ### Operation-Count Reduction: $O(\ell_{\max}^5) \to O(\ell_{\max}^3)$
 
@@ -623,7 +623,7 @@ Thus `R-T-R` lowers the per-pair matvec complexity from $O(\ell_{\max}^4)$ (and 
 
 In spherical coordinates, the azimuth $\alpha = \operatorname{atan2}(R_y, R_x)$ becomes singular whenever a bond vector points along the $\pm z$ axis ($R_x = R_y = 0$, $\beta = 0$ or $\pi$) — which happens constantly in real crystals (e.g., interlayer bonds in fcc(001), hcp, CO adsorbates, and vertical chains!). While $\alpha$ is undefined at $\beta = 0$ and $\pi$, numerical rounding of $R_x, R_y \sim 10^{-16}$ can introduce arbitrary phase jumps or `NaN` gradients in automatic differentiation.
 
-The fix in `pyms.operator.rtr` is mathematically effortless. Choose a single fixed generic orthogonal matrix $\mathbf{Q} \in SO(3)$ whose poles do not align with any high-symmetry crystallographic axis:
+The fix in `pykkr.operator.rtr` is mathematically effortless. Choose a single fixed generic orthogonal matrix $\mathbf{Q} \in SO(3)$ whose poles do not align with any high-symmetry crystallographic axis:
 
 $$
 \mathbf{Q} = R_z(0.4123)\, R_x(0.7311)\, R_z(1.1291).
@@ -673,7 +673,7 @@ $$ (eq-app-b-bessel-poly)
   $$
   Simplifying the bracket: $4k\ell + 2k + \ell^2 - 2k\ell + k^2 + \ell - k = (\ell + k)^2 + (\ell + k) = (\ell + k)(\ell + k + 1)$, which yields $\frac{(\ell + 1 + k)!}{k!\,(\ell + 1 - k)!\,2^k}$, matching $c_{\ell+1}(z)$ identically. $\square$
 
-The first few polynomials (`pyms.operator.rehr_albers.ra_bessel_poly`) are $c_0(z) = 1$, $c_1(z) = 1 + z$, $c_2(z) = 1 + 3z + 3z^2$, and $c_3(z) = 1 + 6z + 15z^2 + 15z^3$.
+The first few polynomials (`pykkr.operator.rehr_albers.ra_bessel_poly`) are $c_0(z) = 1$, $c_1(z) = 1 + z$, $c_2(z) = 1 + 3z + 3z^2$, and $c_3(z) = 1 + 6z + 15z^2 + 15z^3$.
 
 ### Exact Closed-Form $m = 0$ Identity
 
@@ -719,7 +719,7 @@ $$ (eq-app-b-ra-m0)
    $$ (eq-app-b-ra-chu)
 6. Setting $f = P_\ell(1+u)$ and $g = P_{\ell'}(1+u)$ (whose Laplace transforms are $c_\ell(z)$ and $c_{\ell'}(z)$) immediately yields Eq. {eq}`eq-app-b-ra-m0`! Notice the sum terminates automatically at $\nu = \min(\ell, \ell')$ because $c_\ell(z)$ has degree $\ell$. $\square$
 
-In `src/pyms/operator/rehr_albers.py`, `ra_m0_gamma(l, nu, z)` implements the exact polynomial sum $\gamma_{\ell,\nu}^0(z) = \sum_{k=\nu}^\ell \binom{k}{\nu} \frac{(\ell+k)!}{k!(\ell-k)!2^k} z^k$, matching `axial_table` to $5.5 \times 10^{-16}$.
+In `src/pykkr/operator/rehr_albers.py`, `ra_m0_gamma(l, nu, z)` implements the exact polynomial sum $\gamma_{\ell,\nu}^0(z) = \sum_{k=\nu}^\ell \binom{k}{\nu} \frac{(\ell+k)!}{k!(\ell-k)!2^k} z^k$, matching `axial_table` to $5.5 \times 10^{-16}$.
 
 ### Triangular $(m, \nu)$ Mode Count and $O((kr)^{-N_{\text{RA}}})$ Truncation Scaling
 
@@ -763,9 +763,9 @@ $$ (eq-app-b-ra-Q)
 | $5$ | $(0, 2),\, (\pm 2, 1),\, (\pm 4, 0)$ | $15$ | $O((kr)^{-5})$ |
 | $6$ | $(\pm 1, 2),\, (\pm 3, 1),\, (\pm 5, 0)$ | $21$ | $O((kr)^{-6})$ |
 
-In `pyms.operator.rehr_albers._truncate_axial_blocks`, for general $m \ge 0$ and complex $k$, each axial subblock $A^{m}[m:, m:]$ is truncated to its leading $K_m$ singular modes via SVD — achieving the optimal low-rank approximation at the exact triangular rank $Q(N_{\text{RA}})$ and becoming exact to machine precision once $N_{\text{RA}} \ge 2\ell_{\max} + 1$.
+In `pykkr.operator.rehr_albers._truncate_axial_blocks`, for general $m \ge 0$ and complex $k$, each axial subblock $A^{m}[m:, m:]$ is truncated to its leading $K_m$ singular modes via SVD — achieving the optimal low-rank approximation at the exact triangular rank $Q(N_{\text{RA}})$ and becoming exact to machine precision once $N_{\text{RA}} \ge 2\ell_{\max} + 1$.
 
-:::{note} Verified convergence scaling in `pyms`
+:::{note} Verified convergence scaling in `pykkr`
 Evaluating `rehr_albers_block` against `g_blocks` for bond $\mathbf{R} = (2.2, 1.5, 3.1)\text{ bohr}$ at $\ell_{\max} = 4$ demonstrates the exact $(kr)^{-N_{\text{RA}}}$ slope when $|kr|$ doubles from $12$ to $24$:
 
 | $|kr|$ | $N_{\text{RA}}=1$ | $N_{\text{RA}}=2$ | $N_{\text{RA}}=3$ | $N_{\text{RA}}=4$ | $N_{\text{RA}}=5$ |
@@ -802,14 +802,14 @@ h_\ell^{(1)}(k|\mathbf{r} - \mathbf{R}_j|)
 \xrightarrow{r \to \infty} (-i)^{\ell+1}\, \frac{e^{ikr}}{kr}\, e^{-ik\,\hat{\mathbf{k}}\cdot\mathbf{R}_j}.
 $$ (eq-app-b-hankel-far)
 
-In the $i^\ell$-absorbed basis of `pyms`, each outgoing partial wave leaving atom $j$ carries the factor $i^{\ell+1} h_\ell^{(1)}(k|\mathbf{r} - \mathbf{R}_j|) Y_L(\widehat{\mathbf{r} - \mathbf{R}_j})$. Multiplying by Eq. {eq}`eq-app-b-hankel-far` cancels the phase factors $i^{\ell+1}(-i)^{\ell+1} = +1$ identically:
+In the $i^\ell$-absorbed basis of `pykkr`, each outgoing partial wave leaving atom $j$ carries the factor $i^{\ell+1} h_\ell^{(1)}(k|\mathbf{r} - \mathbf{R}_j|) Y_L(\widehat{\mathbf{r} - \mathbf{R}_j})$. Multiplying by Eq. {eq}`eq-app-b-hankel-far` cancels the phase factors $i^{\ell+1}(-i)^{\ell+1} = +1$ identically:
 
 $$
 i^{\ell+1}\, h_\ell^{(1)}(k|\mathbf{r} - \mathbf{R}_j|)\, Y_L(\widehat{\mathbf{r} - \mathbf{R}_j})
 \xrightarrow{r \to \infty} \frac{e^{ikr}}{kr}\, e^{-ik\,\hat{\mathbf{k}}\cdot\mathbf{R}_j}\, Y_L(\hat{\mathbf{k}}).
 $$ (eq-app-b-wave-far)
 
-Summing coherently over all atoms $j$, all scattered angular momenta $L$, and all dipole-allowed emitter channels $L_F$ (using $\tau_{jL,\, i_{\text{em}} L_F} = X_{jL, L_F} t_{\ell_f}^{(i_{\text{em}})}$ from Eq. {eq}`eq-app-b-tau-emit-col`), and stripping the common spherical detector factor $e^{ikr}/(kr)$, we obtain the exact coherent **photoelectron diffraction amplitude** implemented in `pyms.observables.ped.amplitudes_to_intensity`:
+Summing coherently over all atoms $j$, all scattered angular momenta $L$, and all dipole-allowed emitter channels $L_F$ (using $\tau_{jL,\, i_{\text{em}} L_F} = X_{jL, L_F} t_{\ell_f}^{(i_{\text{em}})}$ from Eq. {eq}`eq-app-b-tau-emit-col`), and stripping the common spherical detector factor $e^{ikr}/(kr)$, we obtain the exact coherent **photoelectron diffraction amplitude** implemented in `pykkr.observables.ped.amplitudes_to_intensity`:
 
 $$
 f(m_i, \boldsymbol{\varepsilon}, \hat{\mathbf{k}})
@@ -846,7 +846,7 @@ $$
 = \frac{4\pi}{3} \sum_{M=-1}^{1} Y_{1, M}(\hat{\mathbf{r}})\, \tilde{Y}_{1, M}(\boldsymbol{\varepsilon}),
 $$ (eq-app-b-dipole-exp)
 
-where the **linear** spherical polarization components (`_spherical_dipole_components` in `src/pyms/observables/ped.py`) are:
+where the **linear** spherical polarization components (`_spherical_dipole_components` in `src/pykkr/observables/ped.py`) are:
 
 $$
 \tilde{Y}_{1, -1}(\boldsymbol{\varepsilon}) = \sqrt{\frac{3}{8\pi}}\,(\varepsilon_x + i\varepsilon_y),
@@ -860,7 +860,7 @@ $$ (eq-app-b-ytilde)
 For **real** linear polarization vectors $\boldsymbol{\varepsilon} \in \mathbb{R}^3$, $\tilde{Y}_{1, M}(\boldsymbol{\varepsilon}) = Y_{1, M}^*(\boldsymbol{\varepsilon})$ identically. However, for **circular** polarization $\boldsymbol{\varepsilon}_\pm = (\mathbf{e}_1 \pm i\mathbf{e}_2)/\sqrt{2}$ (used in circular dichroism, CDAD), the dipole operator $\boldsymbol{\varepsilon}\cdot\mathbf{r}$ is **linear** (not antilinear) in $\boldsymbol{\varepsilon}$! Applying complex conjugation would swap the helicity of the $y$-component ($\varepsilon_y^* = -\varepsilon_y$) and invert the sign of the CDAD asymmetry. Defining $\tilde{Y}_{1, M}(\boldsymbol{\varepsilon})$ explicitly via Eq. {eq}`eq-app-b-ytilde` keeps Eq. {eq}`eq-app-b-dipole-exp` exact for both real and complex polarizations!
 :::
 
-Evaluating the angular integral with the Condon–Shortley conversion $Y_{\ell_f m_f}^* = (-1)^{m_f} Y_{\ell_f, -m_f}$ and dropping the overall $4\pi/3$ constant yields the exact `pyms` dipole source weights (`source_weights` in `src/pyms/observables/ped.py`):
+Evaluating the angular integral with the Condon–Shortley conversion $Y_{\ell_f m_f}^* = (-1)^{m_f} Y_{\ell_f, -m_f}$ and dropping the overall $4\pi/3$ constant yields the exact `pykkr` dipole source weights (`source_weights` in `src/pykkr/observables/ped.py`):
 
 $$
 S(m_i, L_F, \boldsymbol{\varepsilon})
@@ -897,6 +897,6 @@ $$
 = \sin\theta_{\text{ext}}\, \sqrt{\frac{E_{\text{ext}}}{E_{\text{ext}} + V_0}},
 $$ (eq-app-b-snell)
 
-which matches `pyms.observables.ped.refract_angles` identically (with any unit ratio $E_{\text{ext}}/(E_{\text{ext}} + V_0)$ invariant between Ry and eV).
+which matches `pykkr.observables.ped.refract_angles` identically (with any unit ratio $E_{\text{ext}}/(E_{\text{ext}} + V_0)$ invariant between Ry and eV).
 
 Since $V_0 > 0$, we have $\sqrt{E_{\text{ext}}/(E_{\text{ext}} + V_0)} < 1$, so $\theta_{\text{int}} < \theta_{\text{ext}}$: electrons bend *away* from the normal as they exit the crystal (equivalently, when tracing a detector direction $\theta_{\text{ext}}$ back into the solid, $\theta_{\text{int}}$ tilts closer to the surface normal). Conversely, electrons emerging inside the solid at polar angles beyond the critical angle $\theta_c = \arcsin\!\sqrt{E_{\text{ext}}/(E_{\text{ext}} + V_0)}$ undergo total internal reflection and cannot escape into vacuum.

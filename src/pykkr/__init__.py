@@ -1,4 +1,4 @@
-"""pyms: Multiple scattering photoelectron diffraction from scratch."""
+"""pykkr: Multiple scattering photoelectron diffraction from scratch."""
 
 from .api import (
     Cluster,
@@ -43,7 +43,7 @@ from .potential.phases import (
     total_cross_section,
 )
 
-__version__ = "1.2.0"
+__version__ = "1.3.0"
 
 __all__ = [
     "__version__",

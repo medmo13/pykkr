@@ -1,9 +1,9 @@
 """Dense reference construction of the free propagator ``G(R)`` and master matrix ``A = I - T G``.
 
 This module is intentionally direct and readable: it evaluates the exact Gaunt-sum
-propagator directly from :mod:`pyms.operator.gfun` and serves as the gold-standard
-outside judge for matrix-free operators (:mod:`pyms.operator.rtr`,
-:mod:`pyms.operator.rehr_albers`) and GPU backends.
+propagator directly from :mod:`pykkr.operator.gfun` and serves as the gold-standard
+outside judge for matrix-free operators (:mod:`pykkr.operator.rtr`,
+:mod:`pykkr.operator.rehr_albers`) and GPU backends.
 """
 
 from __future__ import annotations

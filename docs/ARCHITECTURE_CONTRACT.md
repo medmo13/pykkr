@@ -1,7 +1,7 @@
-# `pyms` Architecture Contract (v0.1.0 → v1.0.0)
+# `pykkr` Architecture Contract (v0.1.0 → v1.0.0)
 
 **Status:** Frozen  
-**Applies to:** All modules under `src/pyms/`, tests under `tests/`, and executable notebooks under `book/`.  
+**Applies to:** All modules under `src/pykkr/`, tests under `tests/`, and executable notebooks under `book/`.  
 **Design principle:** Separate the problem along the three physical reasons to recompute — **prepare** a cluster scattering system once at fixed `(geometry, energy, potential)`, **solve** the linear system for dipole-allowed emitter source columns, and **observe** the resulting wavefield across arbitrary detector grids and polarization weights.
 
 Every module must be student-readable, strictly adhere to the frozen conventions below, and produce identical results (within dtype precision) across CPU (`numpy`/`scipy`) and GPU (`torch` CUDA).
@@ -10,7 +10,7 @@ Every module must be student-readable, strictly adhere to the frozen conventions
 
 ## 1. Frozen Physical Units, Indexing, and Sign Conventions
 
-Source of truth: [`src/pyms/conventions.py`](../src/pyms/conventions.py).
+Source of truth: [`src/pykkr/conventions.py`](../src/pykkr/conventions.py).
 
 | Quantity | Convention | Notes |
 |---|---|---|
@@ -29,14 +29,14 @@ Source of truth: [`src/pyms/conventions.py`](../src/pyms/conventions.py).
 | Flat vector layout | `v` of shape `[N * nL]` or `[N * nL, nrhs]` | Atom-major, then 0-based `L = l*(l+1) + m`. Index for atom `i`, channel `L` is `i * nL + L`. |
 | Padded RTR layout | `x` of shape `[N, lmax + 1, 2 * lmax + 1]` | `x[i, l, m + lmax]`, zero for $\|m\| > \ell$. Used internally by `RTROperator` and `rtr_matvec`. |
 
-> **Unit warning (LDA vs. scattering):** `src/pyms/atoms/lda.py` solves the bound-atom Kohn–Sham equation internally in **Hartree** atomic units (matching NIST SRD 141 total energies directly, where $1\text{ Ha} = 2\text{ Ry} = 27.211386245988\text{ eV}$). Every potential returned to `pyms.potential` or `pyms.atoms.dirac` must be converted to **Rydberg** ($V_{\text{Ry}} = 2 V_{\text{Ha}}$) and explicitly documented in docstrings.
+> **Unit warning (LDA vs. scattering):** `src/pykkr/atoms/lda.py` solves the bound-atom Kohn–Sham equation internally in **Hartree** atomic units (matching NIST SRD 141 total energies directly, where $1\text{ Ha} = 2\text{ Ry} = 27.211386245988\text{ eV}$). Every potential returned to `pykkr.potential` or `pykkr.atoms.dirac` must be converted to **Rydberg** ($V_{\text{Ry}} = 2 V_{\text{Ha}}$) and explicitly documented in docstrings.
 
 ---
 
 ## 2. Module Layout & Ownership Map
 
 ```text
-src/pyms/
+src/pykkr/
 ├── __init__.py          # Top-level re-exports (v0.1.0 preserved)
 ├── conventions.py       # Frozen units, channel indexing, assert_t_unitarity  [v0.1.0]
 ├── atoms/
@@ -91,17 +91,17 @@ data, plotting  (standalone leaf modules; may import conventions only)
 
 ## 3. Existing v0.1.0 Contract (Do Not Break)
 
-- `pyms.conventions`: `RY_TO_EV`, `EV_TO_RY`, `BOHR_TO_ANG`, `ANG_TO_BOHR`, `ev_to_ry`, `ry_to_ev`, `ev_to_k`, `channel_index`, `channel_count`, `assert_t_unitarity`.
-- `pyms.atoms.radial`: `solve_radial_numerov`, `solve_radial_ivp`.
-- `pyms.potential.models`: `zero_potential`, `square_well_potential`, `screened_coulomb_potential`, `hydrogenic_1s_radial`.
-- `pyms.potential.phases`: `phase_shift`, `phase_shifts`, `solve_continuum_wave`, `tl_from_delta`, `scattering_amplitude`, `total_cross_section`, `square_well_exact_phase_shift`, `radial_dipole_integral`, `hydrogenic_1s_to_kp_exact`.
-- `pyms.backends`: `Backend`, `NumPyBackend`, `TorchGPUBackend`, `available_backends`, `get_backend`, `backend_info`.
+- `pykkr.conventions`: `RY_TO_EV`, `EV_TO_RY`, `BOHR_TO_ANG`, `ANG_TO_BOHR`, `ev_to_ry`, `ry_to_ev`, `ev_to_k`, `channel_index`, `channel_count`, `assert_t_unitarity`.
+- `pykkr.atoms.radial`: `solve_radial_numerov`, `solve_radial_ivp`.
+- `pykkr.potential.models`: `zero_potential`, `square_well_potential`, `screened_coulomb_potential`, `hydrogenic_1s_radial`.
+- `pykkr.potential.phases`: `phase_shift`, `phase_shifts`, `solve_continuum_wave`, `tl_from_delta`, `scattering_amplitude`, `total_cross_section`, `square_well_exact_phase_shift`, `radial_dipole_integral`, `hydrogenic_1s_to_kp_exact`.
+- `pykkr.backends`: `Backend`, `NumPyBackend`, `TorchGPUBackend`, `available_backends`, `get_backend`, `backend_info`.
 
 ---
 
 ## 4. Detailed Module Contracts
 
-### 4.1 `src/pyms/atoms/lda.py`
+### 4.1 `src/pykkr/atoms/lda.py`
 
 Non-spin-polarized spherical Kohn–Sham LDA solver on a logarithmic radial grid $x = \ln r$, supporting `Z = 1..86` with VWN5 (or PZ81) correlation. Internally **Hartree atomic units**; outputs explicitly labelled.
 
@@ -166,7 +166,7 @@ def solve_atom(
 
 ---
 
-### 4.2 `src/pyms/atoms/dirac.py`
+### 4.2 `src/pykkr/atoms/dirac.py`
 
 Relativistic Dirac radial equation solver in **Rydberg atomic units** (`hbar = 1`, `2m = 1`).
 For relativistic quantum number $\kappa$:
@@ -243,11 +243,11 @@ def spin_averaged_tl(t_plus: np.ndarray, t_minus: np.ndarray) -> np.ndarray:
     """Compute ((l+1)*t_plus[l] + l*t_minus[l]) / (2*l + 1) for l = 0..lmax."""
 ```
 
-**Guaranteed invariant:** As `c_au -> infinity` (e.g. `c_au = 1e4 * C_RY_DEFAULT`), `delta_plus[l]`, `delta_minus[l]`, and `t_avg[l]` converge to non-relativistic `pyms.potential.phases.phase_shift` and `tl_from_delta`.
+**Guaranteed invariant:** As `c_au -> infinity` (e.g. `c_au = 1e4 * C_RY_DEFAULT`), `delta_plus[l]`, `delta_minus[l]`, and `t_avg[l]` converge to non-relativistic `pykkr.potential.phases.phase_shift` and `tl_from_delta`.
 
 ---
 
-### 4.3 `src/pyms/potential/xc.py`
+### 4.3 `src/pykkr/potential/xc.py`
 
 Energy-dependent optical potential (Hedin–Lundqvist self-energy) and electron inelastic mean free path (IMFP) in Rydberg atomic units.
 
@@ -298,7 +298,7 @@ class SigmaTable:
 
 ---
 
-### 4.4 `src/pyms/potential/cluster.py`
+### 4.4 `src/pykkr/potential/cluster.py`
 
 Mattheiss superposition muffin-tin potential builder (converting LDA Hartree Coulomb potentials to Rydberg internally).
 
@@ -352,7 +352,7 @@ class MTCluster:
         shift_interstitial: bool = True,
         xalpha: float = 0.0,
     ) -> Callable[[float | np.ndarray], float | np.ndarray]:
-        """Return r * (V_i(r) - V_con) callable suitable for pyms.potential.phases."""
+        """Return r * (V_i(r) - V_con) callable suitable for pykkr.potential.phases."""
 
 def build_muffin_tin_cluster(
     pos_bohr: np.ndarray,
@@ -397,7 +397,7 @@ def compute_cluster_scattering(
 
 ---
 
-### 4.5 `src/pyms/operator/gfun.py`
+### 4.5 `src/pykkr/operator/gfun.py`
 
 Special functions and exact Gaunt coefficients (pure NumPy/stdlib; no JAX or PyTorch dependency).
 
@@ -430,7 +430,7 @@ def propagator_gaunt_table(lmax: int) -> tuple[np.ndarray, np.ndarray, np.ndarra
 
 ---
 
-### 4.6 `src/pyms/operator/dense.py`
+### 4.6 `src/pykkr/operator/dense.py`
 
 Dense reference propagator and matrix builder.
 
@@ -460,9 +460,9 @@ def build_A(
 
 ---
 
-### 4.7 `src/pyms/operator/rtr.py`
+### 4.7 `src/pykkr/operator/rtr.py`
 
-Exact Axial Rotation–Translation (`R-T-R`) matrix-free operator in $O(\ell_{\max}^3)$ per pair (pure NumPy CPU reference; exposes cached arrays so `pyms.backends.gpu` can mirror the exact same factorization on CUDA with zero recomputation of Wigner/Gaunt tables!).
+Exact Axial Rotation–Translation (`R-T-R`) matrix-free operator in $O(\ell_{\max}^3)$ per pair (pure NumPy CPU reference; exposes cached arrays so `pykkr.backends.gpu` can mirror the exact same factorization on CUDA with zero recomputation of Wigner/Gaunt tables!).
 
 ```python
 FRAME_Q: np.ndarray   # Fixed generic 3x3 orthogonal matrix avoiding ±z pole singularities
@@ -522,7 +522,7 @@ class RTROperator:
 
 ---
 
-### 4.8 `src/pyms/operator/rehr_albers.py`
+### 4.8 `src/pykkr/operator/rehr_albers.py`
 
 Separable Rehr–Albers propagator factorization for high kinetic energies and comparison against exact `R-T-R` across truncation orders `order = 1..6`.
 
@@ -567,7 +567,7 @@ class RehrAlbersOperator:
 
 ---
 
-### 4.9 `src/pyms/backends/` (`__init__.py`, `cpu.py`, `gpu.py`)
+### 4.9 `src/pykkr/backends/` (`__init__.py`, `cpu.py`, `gpu.py`)
 
 Backward-compatible plugin layer preserving all v0.1.0 symbols (`Backend`, `NumPyBackend`, `TorchGPUBackend`, `available_backends`, `get_backend`, `backend_info`).
 
@@ -643,7 +643,7 @@ class Backend:
         """
 ```
 
-**Additional standalone helper in `src/pyms/backends/gpu.py`:**
+**Additional standalone helper in `src/pykkr/backends/gpu.py`:**
 - `rtr_matvec_gpu(x, geo, pairs, n_atoms, tl, tables, dtype="complex128")`: callable PyTorch CUDA implementation supporting `complex128` and `complex64`.
 - `class TorchRTROperator`: optional stateful CUDA wrapper holding device tensors (`W0`, `W0h`, `WQ`, `WQh`, `A`, `ea`, `eb`, `tl`, `i_idx`, `j_idx`) so GMRES iterations incur zero host-to-device copies!
 
@@ -651,7 +651,7 @@ class Backend:
 
 ---
 
-### 4.10 `src/pyms/solver/solvers.py`
+### 4.10 `src/pykkr/solver/solvers.py`
 
 Pure numerical linear solvers for $(I - T G) X = B$. Zero dependency on orbitals, polarization, files, or plotting.
 
@@ -723,7 +723,7 @@ def solve_gmres(
 
 ---
 
-### 4.11 `src/pyms/observables/` (`ped.py`, `phd.py`, `thermal.py`, `metrics.py`)
+### 4.11 `src/pykkr/observables/` (`ped.py`, `phd.py`, `thermal.py`, `metrics.py`)
 
 #### `ped.py`
 ```python
@@ -906,7 +906,7 @@ def pearson_r(sim: np.ndarray, exp: np.ndarray) -> float:
 
 ---
 
-### 4.12 `src/pyms/api.py` (Four-Verb Public Workflow)
+### 4.12 `src/pykkr/api.py` (Four-Verb Public Workflow)
 
 Matches `book/intro.md`:
 ```python
@@ -998,7 +998,7 @@ def prepare(
 ) -> PreparedSystem:
     """Prepare a multiple-scattering system once at fixed (cluster, energy, potential).
     If tl is None, computes muffin-tin scattering phase shifts and t_l automatically.
-    If imfp_bohr is None, estimates IMFP from pyms.potential.xc.imfp_bohr(energy_ev).
+    If imfp_bohr is None, estimates IMFP from pykkr.potential.xc.imfp_bohr(energy_ev).
     """
 
 def dipole_sources(
@@ -1036,7 +1036,7 @@ def observe(
 
 ---
 
-### 4.13 `src/pyms/data.py` (Curated Real Experimental Data)
+### 4.13 `src/pykkr/data.py` (Curated Real Experimental Data)
 
 Pure leaf module loading verified files under `data/experiments/`. Exact availability recorded in `data/experiments/MANIFEST.json`.
 
@@ -1056,7 +1056,7 @@ def load_community_benchmarks() -> dict[str, Any]: ...
 
 ---
 
-### 4.14 `src/pyms/plotting.py` (Textbook Visual Identity)
+### 4.14 `src/pykkr/plotting.py` (Textbook Visual Identity)
 
 ```python
 PALETTE: dict[str, str]   # deep navy #1B365D, crimson #C0392B, teal #0E7C7B,

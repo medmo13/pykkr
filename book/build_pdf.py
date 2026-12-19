@@ -122,7 +122,7 @@ PREAMBLE = r"""\documentclass[a4paper,11pt,oneside]{book}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 
-% Textbook color palette matching pyms.plotting.PALETTE and book/custom.css
+% Textbook color palette matching pykkr.plotting.PALETTE and book/custom.css
 \definecolor{msnavy}{HTML}{1B365D}
 \definecolor{msteal}{HTML}{0E7C7B}
 \definecolor{mstealbg}{HTML}{F0F9F9}
@@ -141,7 +141,7 @@ PREAMBLE = r"""\documentclass[a4paper,11pt,oneside]{book}
   urlcolor=msplum,
   pdftitle={Multiple Scattering from Scratch},
   pdfauthor={Mohammed},
-  pdfsubject={Photoelectron Diffraction in Python from v0.1 to v1.2.0},
+  pdfsubject={Photoelectron Diffraction in Python from v0.1 to v1.3.0},
   pdfkeywords={photoelectron diffraction, multiple scattering, XPD, PhD, KKR, Python, GPU},
   bookmarksnumbered=true,
   bookmarksopen=false
@@ -298,7 +298,7 @@ PREAMBLE = r"""\documentclass[a4paper,11pt,oneside]{book}
   {\color{msteal}\rule{\linewidth}{2.2pt}}\\[1.0cm]
   {\sffamily\bfseries\fontsize{30}{36}\selectfont\color{msnavy} Multiple Scattering\\[4pt] from Scratch\par}
   \vspace{0.45cm}
-  {\sffamily\Large\color{msslatesub} Photoelectron Diffraction in Python\\[3pt] from \texttt{v0.1} to \texttt{v1.2.0}\par}
+  {\sffamily\Large\color{msslatesub} Photoelectron Diffraction in Python\\[3pt] from \texttt{v0.1} to \texttt{v1.3.0}\par}
   \vspace{0.5cm}
   {\sffamily\large\bfseries\color{msnavy} Mohammed\par}
   \vspace{0.65cm}
@@ -310,15 +310,15 @@ PREAMBLE = r"""\documentclass[a4paper,11pt,oneside]{book}
   \vfill
   \begin{tcolorbox}[enhanced, colback=mssoft, colframe=msborder, boxrule=0.6pt, arc=3pt, left=14pt, right=14pt, top=10pt, bottom=10pt]
     \sffamily\small
-    \textbf{\color{msnavy}Inside This Edition (\texttt{v1.2.0})}\\[5pt]
-    \textcolor{msteal}{\textbf{Chapter 0 (\texttt{v1.2.0}, Setup):}} Cross-platform Python environment, CUDA GPU guide, Colab, and 5-line smoke test.\\
+    \textbf{\color{msnavy}Inside This Edition (\texttt{v1.3.0})}\\[5pt]
+    \textcolor{msteal}{\textbf{Chapter 0 (\texttt{v1.3.0}, Setup):}} Cross-platform Python environment, CUDA GPU guide, Colab, and 5-line smoke test.\\
     \textcolor{msteal}{\textbf{Chapter 1 (\texttt{v0.1}, Beginner):}} Single-atom radial solver, 3D clusters, stereograms, and CO \texttt{C 1s} experiment.\\
     \textcolor{msnavy}{\textbf{Chapter 2 (\texttt{v0.2}, Intermediate):}} Kohn--Sham LDA, muffin-tin potentials, GMRES, thermal damping, Sb/Ag(111) \& PhD.\\
     \textcolor{msplum}{\textbf{Chapter 3 (\texttt{v1.0.0}, Advanced):}} Exact axial \texttt{R-T-R}, RTX A500 GPU plugins, Dirac/CDAD, MoS$_2$, Ag(001), Au$_2$Sn.\\
     \textcolor{msslatesub}{\textbf{Appendices A--C \& Bibliography:}} Complete line-by-line derivations and 43 verified references.
   \end{tcolorbox}
   \vspace{0.6cm}
-  {\sffamily\footnotesize\color{msslatesub} Built with MyST Book (\texttt{mystmd}), \texttt{pyms v1.2.0}, and pdfLaTeX \hfill December 2026}
+  {\sffamily\footnotesize\color{msslatesub} Built with MyST Book (\texttt{mystmd}), \texttt{pykkr v1.3.0}, and pdfLaTeX \hfill December 2026}
 \end{titlepage}
 
 \frontmatter
@@ -590,9 +590,9 @@ def _choose_column_widths(body: str, ncols: int) -> list[float] | None:
     """Assign custom proportional widths for known wide tables to avoid overprints."""
     if ncols == 5 and "load\\_co\\_adachi2012" in body:
         return [0.16, 0.19, 0.21, 0.25, 0.19]  # Ch. 1 Roadmap
-    if ncols == 4 and "pyms.observables." in body:
+    if ncols == 4 and "pykkr.observables." in body:
         return [0.17, 0.19, 0.34, 0.30]  # Ch. 2 Upgrade table
-    if ncols == 5 and "src/pyms/atoms/lda.py" in body:
+    if ncols == 5 and "src/pykkr/atoms/lda.py" in body:
         return [0.27, 0.12, 0.24, 0.19, 0.18]  # App. C Unit Boundary table
     if ncols >= 5 and ("MsSpec" in body or "EDAC" in body or "FEFF" in body):
         if ncols == 6:
@@ -743,7 +743,7 @@ def transform_book() -> None:
         if m_ch0:
             header_block = (
                 "\n\\markboth{Chapter 0}{Chapter 0}\n"
-                "\\chapterbadge{msteal}{Chapter 0 · Setup · v1.2.0}\n"
+                "\\chapterbadge{msteal}{Chapter 0 · Setup · v1.3.0}\n"
             )
             ch00_tex = ch00_tex[: m_ch0.end()] + header_block + ch00_tex[m_ch0.end() :]
         ch00_tex = _postprocess_common(ch00_tex)

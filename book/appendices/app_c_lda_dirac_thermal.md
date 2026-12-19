@@ -11,24 +11,24 @@ numbering:
   <span class="badge-advanced">Appendix C · Real-Atom Theory &amp; Metrics · Chapters 2–3</span>
 </div>
 
-This appendix derives every equation used in the real-atom, relativistic, thermal, and data-comparison modules of `pyms`. Each derivation follows the exact signs, factors of two, unit boundaries, and discretization rules implemented in `src/pyms/atoms/lda.py`, `src/pyms/potential/xc.py`, `src/pyms/potential/cluster.py`, `src/pyms/atoms/dirac.py`, `src/pyms/observables/thermal.py`, `src/pyms/observables/metrics.py`, and `src/pyms/observables/phd.py`.
+This appendix derives every equation used in the real-atom, relativistic, thermal, and data-comparison modules of `pykkr`. Each derivation follows the exact signs, factors of two, unit boundaries, and discretization rules implemented in `src/pykkr/atoms/lda.py`, `src/pykkr/potential/xc.py`, `src/pykkr/potential/cluster.py`, `src/pykkr/atoms/dirac.py`, `src/pykkr/observables/thermal.py`, `src/pykkr/observables/metrics.py`, and `src/pykkr/observables/phd.py`.
 
 :::{important} Unit Boundary Between Bound-Atom LDA and Scattering
-`pyms` uses two atomic unit systems with a single explicit boundary:
+`pykkr` uses two atomic unit systems with a single explicit boundary:
 
 | Module group | Unit system | Defining constants | Energy unit | Speed of light $c$ |
 |---|---|---|---|---|
 | `atoms/lda.py` | **Hartree** a.u. | $\hbar = m_e = e^2 / (4\pi\varepsilon_0) = 1$ | $1\text{ Ha} = 2\text{ Ry} = 27.211386\text{ eV}$ | $c_{\mathrm{Ha}} = 1/\alpha \approx 137.036$ |
 | `cluster.py`, `xc.py`, `dirac.py`, `operator/`, `observables/` | **Rydberg** a.u. | $\hbar = 1,\; 2m_e = 1,\; e^2 / (4\pi\varepsilon_0) = 2$ | $1\text{ Ry} = 13.605693\text{ eV}$ | $c_{\mathrm{Ry}} = 2/\alpha \approx 274.072$ |
 
-`lda.py` works in Hartree units so eigenvalues and total energies compare directly with the NIST SRD 141 atomic database [@Kotochigova1997]. Whenever LDA outputs enter the scattering layer (`result.potential_ry` or `cluster.py`), `pyms` multiplies energies and potentials by `HA_TO_RY = 2.0`. Distances remain in bohr ($a_0 = 0.529177210903\text{ \AA}$) on both sides of the boundary.
+`lda.py` works in Hartree units so eigenvalues and total energies compare directly with the NIST SRD 141 atomic database [@Kotochigova1997]. Whenever LDA outputs enter the scattering layer (`result.potential_ry` or `cluster.py`), `pykkr` multiplies energies and potentials by `HA_TO_RY = 2.0`. Distances remain in bohr ($a_0 = 0.529177210903\text{ \AA}$) on both sides of the boundary.
 :::
 
 ---
 
 ## Radial Kohn–Sham LDA on a Logarithmic Grid
 
-To compute realistic scattering potentials for any element ($Z = 1$ to $86$), `src/pyms/atoms/lda.py` solves the spherical, non-spin-polarized Kohn–Sham equations [@KohnSham1965] for an isolated neutral atom. The self-consistent potential contains the nuclear Coulomb attraction, the classical Hartree repulsion, and a local-density approximation (LDA) exchange–correlation potential.
+To compute realistic scattering potentials for any element ($Z = 1$ to $86$), `src/pykkr/atoms/lda.py` solves the spherical, non-spin-polarized Kohn–Sham equations [@KohnSham1965] for an isolated neutral atom. The self-consistent potential contains the nuclear Coulomb attraction, the classical Hartree repulsion, and a local-density approximation (LDA) exchange–correlation potential.
 
 ### Coordinate Transformation Removing the First Derivative
 
@@ -112,7 +112,7 @@ $$
 = \varepsilon w_i.
 $$ (eq-app-c-tridiag)
 
-The diagonal entries $d_i$ and off-diagonal entries $e_i$ match lines 381–382 of `src/pyms/atoms/lda.py` verbatim.
+The diagonal entries $d_i$ and off-diagonal entries $e_i$ match lines 381–382 of `src/pykkr/atoms/lda.py` verbatim.
 
 The eigensolver returns Euclidean-normalized eigenvectors $\mathbf{z}$ satisfying $\sum_i z_i^2 = 1$. Meanwhile, the radial normalization condition is:
 
@@ -283,7 +283,7 @@ and $v_c^{\mathrm{VWN5}}$ follows directly from equation {eq}`eq-app-c-vc-x`.
   = \varepsilon_c\,\frac{1 + \frac{7}{6}\beta_1\sqrt{r_s} + \frac{4}{3}\beta_2 r_s}{1 + \beta_1\sqrt{r_s} + \beta_2 r_s}.
   $$ (eq-app-c-pz-lo-vc)
 
-Both parametrizations match `lda_xc()` in `src/pyms/atoms/lda.py` lines 223–271 exactly.
+Both parametrizations match `lda_xc()` in `src/pykkr/atoms/lda.py` lines 223–271 exactly.
 
 ### Total Energy Functional and the Virial Relation
 
@@ -395,13 +395,13 @@ $$
 R^{(4)} = \frac{16 R_2 - R_1}{15} = Q(0) + O(h^6).
 $$ (eq-app-c-rich-4)
 
-This exact formula is implemented in `richardson()` (`src/pyms/atoms/lda.py` lines 512–521) and routinely yields sub-$\mu\mathrm{Ha}$ agreement with NIST SRD 141 [@Kotochigova1997].
+This exact formula is implemented in `richardson()` (`src/pykkr/atoms/lda.py` lines 512–521) and routinely yields sub-$\mu\mathrm{Ha}$ agreement with NIST SRD 141 [@Kotochigova1997].
 
 ---
 
 ## Mattheiss Muffin-Tin Superposition and Hedin–Lundqvist Optical Potential
 
-An atom embedded in a solid does not see an isolated atomic tail. Its electron density and Coulomb potential overlap with neighboring atoms. `src/pyms/potential/cluster.py` builds this crystal potential with the Mattheiss superposition construction [@Mattheiss1964] and pairs it with the energy-dependent Hedin–Lundqvist self-energy [@HedinLundqvist1971] in `src/pyms/potential/xc.py`. All quantities in this section are in **Rydberg atomic units** ($V_{C,\mathrm{Ry}} = 2 V_{C,\mathrm{Ha}}$).
+An atom embedded in a solid does not see an isolated atomic tail. Its electron density and Coulomb potential overlap with neighboring atoms. `src/pykkr/potential/cluster.py` builds this crystal potential with the Mattheiss superposition construction [@Mattheiss1964] and pairs it with the energy-dependent Hedin–Lundqvist self-energy [@HedinLundqvist1971] in `src/pykkr/potential/xc.py`. All quantities in this section are in **Rydberg atomic units** ($V_{C,\mathrm{Ry}} = 2 V_{C,\mathrm{Ha}}$).
 
 ### Löwdin $\alpha$-Expansion Spherical Averaging
 
@@ -489,7 +489,7 @@ E_F^{\mathrm{free}} = k_F^2,
 \alpha_{\mathrm{HL}} = \left(\frac{4}{9\pi}\right)^{1/3} \approx 0.52106.
 $$ (eq-app-c-kf)
 
-`fermi_level()` in `src/pyms/potential/xc.py` adds the exchange–correlation shift at the Fermi surface to the interstitial baseline $V_{0,\mathrm{int}} = \bar{V}_{C,\mathrm{int}} - 6\alpha_{X\alpha}\langle(3\rho/8\pi)^{1/3}\rangle_{\mathrm{int}}$:
+`fermi_level()` in `src/pykkr/potential/xc.py` adds the exchange–correlation shift at the Fermi surface to the interstitial baseline $V_{0,\mathrm{int}} = \bar{V}_{C,\mathrm{int}} - 6\alpha_{X\alpha}\langle(3\rho/8\pi)^{1/3}\rangle_{\mathrm{int}}$:
 
 $$
 E_F = V_{0,\mathrm{int}} + k_F\left(k_F - \frac{2.16}{\pi}\right).
@@ -605,7 +605,7 @@ $$ (eq-app-c-imfp-exact)
 
 matching `imfp_bohr(..., model="hl")` (`xc.py` lines 240–241) with no weak-damping approximation required.
 
-For quick estimates or materials without an explicit $r_s$, `pyms` provides the empirical Seah–Dench universal curve for elements [@SeahDench1979] (and compares closely with TPP-2M calculations [@Tanuma1994]):
+For quick estimates or materials without an explicit $r_s$, `pykkr` provides the empirical Seah–Dench universal curve for elements [@SeahDench1979] (and compares closely with TPP-2M calculations [@Tanuma1994]):
 
 $$
 \lambda_{\mathrm{nm}}(E) = \frac{143}{E^2} + 0.054\sqrt{E}
@@ -629,7 +629,7 @@ This universal minimum of roughly $2$–$3$ atomic layers explains why photoemis
 
 ## Coupled Radial Dirac Equation and Non-Relativistic Limit
 
-For heavy elements such as Ag ($Z = 47$), Sn ($Z = 50$), W ($Z = 74$), or Au ($Z = 79$), core-region electron velocities become a significant fraction of $c$, producing spin-orbit splitting between $j = \ell + 1/2$ and $j = \ell - 1/2$ channels [@Rose1961; @Strange1998]. `src/pyms/atoms/dirac.py` solves the radial Dirac equation directly in **Rydberg atomic units**.
+For heavy elements such as Ag ($Z = 47$), Sn ($Z = 50$), W ($Z = 74$), or Au ($Z = 79$), core-region electron velocities become a significant fraction of $c$, producing spin-orbit splitting between $j = \ell + 1/2$ and $j = \ell - 1/2$ channels [@Rose1961; @Strange1998]. `src/pykkr/atoms/dirac.py` solves the radial Dirac equation directly in **Rydberg atomic units**.
 
 ### Dirac Hamiltonian and Spin-Orbit Quantum Number $\kappa$
 
@@ -696,7 +696,7 @@ Insert equations {eq}`eq-app-c-sigmap-g` and {eq}`eq-app-c-sigmap-f` into $H_D\P
 - Upper component: $-c\left(\frac{df}{dr} - \frac{\kappa}{r} f\right) + [V(r) - E] g = 0$.
 - Lower component: $c\left(\frac{dg}{dr} + \frac{\kappa}{r} g\right) - [c^2 + E - V(r)] f = 0$.
 
-Rearranging gives the exact coupled radial Dirac equations solved in `src/pyms/atoms/dirac.py`:
+Rearranging gives the exact coupled radial Dirac equations solved in `src/pykkr/atoms/dirac.py`:
 
 $$
 \frac{dg}{dr} + \frac{\kappa}{r} g = c\left[1 + \frac{E - V(r)}{c^2}\right] f,
@@ -887,7 +887,7 @@ $$
 = \frac{3\hbar^2}{M k_B \Theta_D}\left[\frac{1}{4} + \left(\frac{T}{\Theta_D}\right)^2 \int_0^{\Theta_D/T} \frac{x}{e^x - 1}\,dx\right].
 $$ (eq-app-c-debye-msd)
 
-Equation {eq}`eq-app-c-debye-msd` matches `debye_waller_msd()` in `src/pyms/observables/thermal.py` verbatim. Check both limits:
+Equation {eq}`eq-app-c-debye-msd` matches `debye_waller_msd()` in `src/pykkr/observables/thermal.py` verbatim. Check both limits:
 
 - **Zero-temperature limit ($T = 0\text{ K}$):** the integral vanishes and $\langle u_x^2(0)\rangle = \frac{3\hbar^2}{4 M k_B \Theta_D} > 0$, capturing quantum zero-point motion.
 - **High-temperature classical limit ($T \gg \Theta_D$):** expanding $\frac{x}{e^x - 1} \approx 1 - \frac{x}{2}$ gives $\int_0^{x_D}(1 - x/2)\,dx = x_D - x_D^2/4$. The $-1/4$ cancels the zero-point $+1/4$, leaving:
@@ -962,7 +962,7 @@ Because thermal averaging drops coherent amplitude into phonon sidebands, the da
 
 ## Quantitative Reliability Factors ($R_a$, $R_\chi$, and Pendry's $R_P$)
 
-Visual comparison of simulated and experimental PED/PhD curves cannot objectively determine atomic positions to $0.02\text{ \AA}$. Structure determination requires quantitative reliability factors ($R$-factors) implemented in `src/pyms/observables/metrics.py` and `src/pyms/observables/phd.py`.
+Visual comparison of simulated and experimental PED/PhD curves cannot objectively determine atomic positions to $0.02\text{ \AA}$. Structure determination requires quantitative reliability factors ($R$-factors) implemented in `src/pykkr/observables/metrics.py` and `src/pykkr/observables/phd.py`.
 
 ### Optimal-Scale Minimization and $R_a$
 
@@ -1082,12 +1082,12 @@ $$ (eq-app-c-L-ps)
 
 This function is **smooth and pole-free** across the entire spectrum, preserves the exact sign of $\chi'(E)$, vanishes cleanly at every true peak and trough, and reproduces the true intensity logarithmic derivative $I'(E)/I(E)$ up to the slowly varying background term $I_0'(E)/I_0(E)$. $\blacksquare$
 
-:::{note} Connection to `pyms` Code
+:::{note} Connection to `pykkr` Code
 Verify every equation in this appendix directly in the package source:
-- **Radial LDA, VWN5/PZ81, Anderson mixing, Richardson:** [`src/pyms/atoms/lda.py`](../../src/pyms/atoms/lda.py)
-- **Hedin–Lundqvist self-energy, IMFP, Seah–Dench:** [`src/pyms/potential/xc.py`](../../src/pyms/potential/xc.py)
-- **Mattheiss superposition, Norman/MT radii, $V_{\text{con}}$:** [`src/pyms/potential/cluster.py`](../../src/pyms/potential/cluster.py)
-- **Coupled radial Dirac equation, cusp $\gamma$, spin-averaged $t_\ell$:** [`src/pyms/atoms/dirac.py`](../../src/pyms/atoms/dirac.py)
-- **Debye–Waller MSD, correlated pairs, damped $t_\ell(T)$:** [`src/pyms/observables/thermal.py`](../../src/pyms/observables/thermal.py)
-- **$R_a$, $R_\chi$, Pendry $R_P$, and $1 + \chi(E)$:** [`src/pyms/observables/metrics.py`](../../src/pyms/observables/metrics.py), [`src/pyms/observables/phd.py`](../../src/pyms/observables/phd.py)
+- **Radial LDA, VWN5/PZ81, Anderson mixing, Richardson:** [`src/pykkr/atoms/lda.py`](../../src/pykkr/atoms/lda.py)
+- **Hedin–Lundqvist self-energy, IMFP, Seah–Dench:** [`src/pykkr/potential/xc.py`](../../src/pykkr/potential/xc.py)
+- **Mattheiss superposition, Norman/MT radii, $V_{\text{con}}$:** [`src/pykkr/potential/cluster.py`](../../src/pykkr/potential/cluster.py)
+- **Coupled radial Dirac equation, cusp $\gamma$, spin-averaged $t_\ell$:** [`src/pykkr/atoms/dirac.py`](../../src/pykkr/atoms/dirac.py)
+- **Debye–Waller MSD, correlated pairs, damped $t_\ell(T)$:** [`src/pykkr/observables/thermal.py`](../../src/pykkr/observables/thermal.py)
+- **$R_a$, $R_\chi$, Pendry $R_P$, and $1 + \chi(E)$:** [`src/pykkr/observables/metrics.py`](../../src/pykkr/observables/metrics.py), [`src/pykkr/observables/phd.py`](../../src/pykkr/observables/phd.py)
 :::

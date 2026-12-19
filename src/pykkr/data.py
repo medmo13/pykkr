@@ -1,6 +1,6 @@
 """Loaders for curated real experimental PED/XPD/LEPD/PhD datasets.
 
-All files live inside the package under ``pyms/_data/experiments/`` and are
+All files live inside the package under ``pykkr/_data/experiments/`` and are
 catalogued with full bibliographic provenance, source paths, SHA-256
 checksums, array shapes, dtypes, and physical units in ``MANIFEST.json``.
 """
@@ -14,7 +14,7 @@ from typing import Any
 
 import numpy as np
 
-_DATA_RES = files("pyms").joinpath("_data", "experiments")
+_DATA_RES = files("pykkr").joinpath("_data", "experiments")
 DATA_DIR: Path = Path(str(_DATA_RES))
 
 

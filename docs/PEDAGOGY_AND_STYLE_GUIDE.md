@@ -15,11 +15,11 @@ Every chapter notebook (`.ipynb`) must contain these eight sections in exact ord
 1. **Level Badge and Learning Objectives**
    - Display one HTML level badge at the top (`.badge-beginner`, `.badge-intermediate`, or `.badge-advanced`).
    - Add a `:::{note} Learning Objectives` box with 3–5 concrete, testable outcomes.
-   - List the exact `pyms` version tag, prerequisites, and estimated study time.
+   - List the exact `pykkr` version tag, prerequisites, and estimated study time.
 
 2. **Physical Picture and Color Schematic**
    - Explain the physical idea in plain words before you show any equation.
-   - Include at least one color schematic or diagram from `pyms.plotting` (`draw_photoemission_schematic`, `draw_phase_shift_schematic`, `draw_scattering_orders_schematic`, or `draw_refraction_schematic`, or a custom figure using `PALETTE`).
+   - Include at least one color schematic or diagram from `pykkr.plotting` (`draw_photoemission_schematic`, `draw_phase_shift_schematic`, `draw_scattering_orders_schematic`, or `draw_refraction_schematic`, or a custom figure using `PALETTE`).
    - Give every figure a self-contained caption that explains what each color means.
 
 3. **Slow Step-by-Step Math Derivation Defining Every Symbol**
@@ -28,7 +28,7 @@ Every chapter notebook (`.ipynb`) must contain these eight sections in exact ord
    - Keep the frozen contract consistent: $\hbar = 1$, $2m = 1$, bohr, Ry, $k^2 = E - V_{\text{con}}$, $L = \ell(\ell+1)+m$, and $t_\ell = \sin\delta_\ell e^{i\delta_\ell}$.
 
 4. **Line-by-Line Code Walkthrough**
-   - Connect every line of `pyms` Python code back to the exact equation it computes.
+   - Connect every line of `pykkr` Python code back to the exact equation it computes.
    - Add short inline comments only for units, array shapes, or non-obvious sign conventions.
    - Keep each code cell focused on one task (10–35 lines).
 
@@ -59,12 +59,12 @@ Every chapter notebook (`.ipynb`) must contain these eight sections in exact ord
 | Chapter | Notebook & Version | Badge Class | Math Depth & Tone | Code & Verification Focus |
 |---------|--------------------|-------------|-------------------|---------------------------|
 | **Chapter 1: Beginner** | `book/ch01_beginner.ipynb` (`v0.1`) | `.badge-beginner` | Slow, warm, and encouraging. Define every new math symbol, unit, and Python shape on first use. Use concrete numbers before general symbols. Include frequent analogy boxes (`:::{tip}`). | Single-atom radial solver, phase shifts, dipole integral, first 3D cluster, and first single-scattering stereogram. Verify against square wells, zero potentials, and unitarity. |
-| **Chapter 2: Intermediate** | `book/ch02_intermediate.ipynb` (`v0.2`) | `.badge-intermediate` | Clear, steady textbook pace. Connect atomic physics (LDA, muffin-tin, Gaunt coefficients) to linear algebra ($(I - TG)X = E_{\text{emit}}$). Highlight common sign and unit traps (`:::{warning}`). | Modular `pyms` API (`prepare`, `dipole_sources`, `solve`, `observe`), Krylov convergence plots, Debye-Waller thermal damping, and energy-scan $\chi(k)$ curves. |
+| **Chapter 2: Intermediate** | `book/ch02_intermediate.ipynb` (`v0.2`) | `.badge-intermediate` | Clear, steady textbook pace. Connect atomic physics (LDA, muffin-tin, Gaunt coefficients) to linear algebra ($(I - TG)X = E_{\text{emit}}$). Highlight common sign and unit traps (`:::{warning}`). | Modular `pykkr` API (`prepare`, `dipole_sources`, `solve`, `observe`), Krylov convergence plots, Debye-Waller thermal damping, and energy-scan $\chi(k)$ curves. |
 | **Chapter 3: Advanced** | `book/ch03_advanced.ipynb` (`v1.0.0`) | `.badge-advanced` | Crisp research-grade rigor while staying completely self-contained. Show complexity scaling ($O(N^2 \ell_{\max}^3)$), memory budgets, relativistic limits, and experimental error metrics. | Axial `R-T-R`, Rehr-Albers factorization, CPU vs CUDA GPU parity tables, Dirac spin-orbit splitting, and real experimental `R_a` and Pendry `R_p` benchmarks. |
 
 ---
 
-## 3. Unified Color Palette (`pyms.plotting.PALETTE`)
+## 3. Unified Color Palette (`pykkr.plotting.PALETTE`)
 
 Use the same color for the same physical concept in every chapter:
 
@@ -83,7 +83,7 @@ Always pair color with line style (`-`, `--`, `-.`, `:`) or marker shape in mult
 
 ---
 
-## 4. `pyms.plotting` Quick Reference for Authors
+## 4. `pykkr.plotting` Quick Reference for Authors
 
 Call `apply_book_style()` once in the setup cell of every notebook.
 

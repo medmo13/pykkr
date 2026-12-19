@@ -1,4 +1,4 @@
-"""Automated physics and numerical tests for pyms single-atom scattering (Chapter 1)."""
+"""Automated physics and numerical tests for pykkr single-atom scattering (Chapter 1)."""
 
 from __future__ import annotations
 
@@ -8,9 +8,9 @@ import math
 import numpy as np
 import pytest
 
-import pyms
-from pyms.backends import available_backends, backend_info, get_backend
-from pyms.conventions import (
+import pykkr
+from pykkr.backends import available_backends, backend_info, get_backend
+from pykkr.conventions import (
     BOHR_TO_ANG,
     RY_TO_EV,
     assert_t_unitarity,
@@ -20,7 +20,7 @@ from pyms.conventions import (
     ev_to_ry,
     ry_to_ev,
 )
-from pyms.potential import (
+from pykkr.potential import (
     hydrogenic_1s_radial,
     hydrogenic_1s_to_kp_exact,
     phase_shift,
@@ -115,7 +115,7 @@ def test_radial_dipole_integral_matches_hydrogenic_exact() -> None:
 
 def test_conventions_and_backends() -> None:
     """Check frozen units, L indexing, and CPU/GPU backend selection."""
-    assert pyms.__version__ == importlib.metadata.version("pyms")
+    assert pykkr.__version__ == importlib.metadata.version("pykkr")
     assert abs(ry_to_ev(ev_to_ry(100.0)) - 100.0) < 1e-12
     assert abs(ev_to_k(RY_TO_EV).real - 1.0) < 1e-12
     assert BOHR_TO_ANG > 0.52 and BOHR_TO_ANG < 0.53

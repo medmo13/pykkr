@@ -1,15 +1,15 @@
 # Multiple Scattering from Scratch
 
-**Photoelectron Diffraction (PED / XPD / PhD) in Python — Textbook Edition `v1.2.0` (`v0.1` → `v0.2` → `v1.0.0` → `v1.1.0` → `v1.2.0`).**
+**Photoelectron Diffraction (PED / XPD / PhD) in Python — Textbook Edition `v1.3.0` (`v0.1` → `v0.2` → `v1.0.0` → `v1.1.0` → `v1.2.0` → `v1.3.0`).**
 
-An executable Jupyter Book (`mystmd`) and unified Python package (`pyms`) that builds a complete multiple-scattering photoelectron diffraction solver from first principles. The textbook pairs **Chapter 0 (Setup & Installation)**, **3 numbered chapters**, **3 self-contained Mathematical Appendices**, **43 verified BibTeX references** (Crossref/DataCite checked), and **VESTA-grade 3D crystal & real-life Figure 1 visuals** with automated physics-law checks, CPU/GPU parity tests, and published experimental benchmarks.
+An executable Jupyter Book (`mystmd`) and unified Python package (`pykkr`) that builds a complete multiple-scattering photoelectron diffraction solver from first principles. The textbook pairs **Chapter 0 (Setup & Installation)**, **3 numbered chapters**, **3 self-contained Mathematical Appendices**, **43 verified BibTeX references** (Crossref/DataCite checked), and **VESTA-grade 3D crystal & real-life Figure 1 visuals** with automated physics-law checks, CPU/GPU parity tests, and published experimental benchmarks.
 
 ## Textbook Structure (Setup, Chapters, Appendices & Bibliography)
 
 | Page | Role / Release | Level | Topics | Real Experimental Benchmarks |
 |------|----------------|-------|--------|------------------------------|
 | [`book/intro.md`](book/intro.md) | Preface | All | Overview, frozen contract, four-verb workflow, CPU/GPU guide, unified color key | — |
-| [`book/ch00_setup.md`](book/ch00_setup.md) | Ch. 0 (`v1.2.0`) | Setup | Linux/macOS/Windows (`venv`/`uv`), optional CUDA, VS Code/JupyterLab/Colab, 5-line smoke test, top 5 fixes | Environment verification |
+| [`book/ch00_setup.md`](book/ch00_setup.md) | Ch. 0 (`v1.3.0`) | Setup | Linux/macOS/Windows (`venv`/`uv`), optional CUDA, VS Code/JupyterLab/Colab, 5-line smoke test, top 5 fixes | Environment verification |
 | [`book/ch01_beginner.ipynb`](book/ch01_beginner.ipynb) | Ch. 1 (`v0.1`) | Beginner | Real-life fcc Cu(001) Figure 1, Numerov radial solver, phase shifts, $t_\ell$, $1s \to kp$ dipole integral, propagator $G$, refraction, low-order scattering | CO C 1s MFPAD (Adachi et al., 2012) |
 | [`book/ch02_intermediate.ipynb`](book/ch02_intermediate.ipynb) | Ch. 2 (`v0.2`) | Intermediate | Kohn-Sham LDA atoms, Mattheiss muffin-tin clusters, Hedin-Lundqvist self-energy & IMFP, `s/p/d/f` core shells, LU & GMRES, Debye-Waller damping, PhD $\chi(k)$, VESTA `Cu(111)`/`Au13`/`CO/Ni(100)` clusters | Sb/Ag(111) LEPD (Cruguel et al., 1997); CO/Ni(100) (Hoeft et al., 2003) & h-BN/Ni(111) PhD (Auwärter et al., 1999; Muntwiler et al., 2017) |
 | [`book/ch03_advanced.ipynb`](book/ch03_advanced.ipynb) | Ch. 3 (`v1.0.0`) | Advanced | Exact axial `R-T-R` ($O(\ell_{\max}^3)$), Rehr-Albers factorization, CPU/GPU plugin parity, Dirac spin-orbit & CDAD, community-code comparison | 2H-MoS$_2$/Au(111) (Bana et al., 2018), Ag(001) (Liang et al., 2018), Au$_2$Sn/Au(111) (Hochhaus et al., 2025) |
@@ -31,14 +31,14 @@ python -m venv .venv
 .venv/bin/pip install -e ".[gpu]"
 ```
 
-*(Note: `pyms` is an internal editable package name; it will be renamed before any future PyPI publication to avoid collision with `py-ms`.)*
+*(The finalized PyPI-ready package name is `pykkr`, verified free on PyPI; install it locally from this repository with `pip install -e ".[dev]"`.)*
 
 ## Quick Start (CPU or GPU)
 
-`pyms` exposes one consistent four-verb workflow across CPU (`numpy`/`scipy`) and GPU (`torch` CUDA):
+`pykkr` exposes one consistent four-verb workflow across CPU (`numpy`/`scipy`) and GPU (`torch` CUDA):
 
 ```python
-from pyms import Cluster, prepare, dipole_sources, solve, observe, backend_info
+from pykkr import Cluster, prepare, dipole_sources, solve, observe, backend_info
 
 print(backend_info())  # {'available': ['cpu', 'gpu'], 'default': 'gpu', ...}
 
@@ -75,8 +75,8 @@ cd book && npx --yes mystmd build --html
 
 ## Repository Layout
 
-- `src/pyms/` — unified package (`atoms`, `potential`, `operator`, `solver`, `backends`, `observables`, `api`, `data`, `plotting`, `conventions`).
-- `src/pyms/_data/experiments/` — curated experimental benchmark arrays bundled directly inside wheels, with full DOI provenance in `MANIFEST.json` (~2.7 MB total).
+- `src/pykkr/` — unified package (`atoms`, `potential`, `operator`, `solver`, `backends`, `observables`, `api`, `data`, `plotting`, `conventions`).
+- `src/pykkr/_data/experiments/` — curated experimental benchmark arrays bundled directly inside wheels, with full DOI provenance in `MANIFEST.json` (~2.7 MB total).
 - `book/` — MyST Book v2 configuration (`myst.yml` with chapter-scoped numbering & BibTeX, `custom.css`), preface (`intro.md`), setup guide (`ch00_setup.md`), 3 executable chapters, 3 Mathematical Appendices (`appendices/`), verified master bibliography (`bibliography.md`, `references.bib`), and PDF builder (`build_pdf.py`).
 - `docs/` — frozen architecture contract, verified literature reference, pedagogy/style guide, and [`FREE_SCIENTIFIC_PUBLISHING_GUIDE.md`](docs/FREE_SCIENTIFIC_PUBLISHING_GUIDE.md).
 - `tests/` — automated unit, physics-law, operator, solver, GPU parity, data, and plotting tests.
@@ -86,4 +86,4 @@ cd book && npx --yes mystmd build --html
 - **License**: [`LICENSE`](LICENSE) (MIT for code; CC-BY-4.0 for book text and figures, preserving upstream experimental dataset attributions).
 - **Citation**: [`CITATION.cff`](CITATION.cff) (software and textbook citation metadata).
 - **Publishing Guide**: [`docs/FREE_SCIENTIFIC_PUBLISHING_GUIDE.md`](docs/FREE_SCIENTIFIC_PUBLISHING_GUIDE.md).
-- **Release tag**: **`v1.2.0`**.
+- **Release tag**: **`v1.3.0`**.

@@ -1,7 +1,7 @@
 {
-  "schema": "pyms-experiments-manifest/1.0",
+  "schema": "pykkr-experiments-manifest/1.0",
   "description": "Curated real experimental PED/XPD/LEPD/PhD datasets and verified community code benchmarks for multiple-scattering-from-scratch.",
-  "total_bytes": 2714720,
+  "total_bytes": 2714721,
   "total_mib": 2.589,
   "datasets": {
     "co_adachi2012": {
@@ -1830,8 +1830,8 @@
       "id": "community_benchmarks",
       "title": "Community solver & experimental comparison metrics (MsSpec, EDAC, MSCD, korringa, FPMS, AFPMST, MT)",
       "file": "community_benchmarks.json",
-      "size_bytes": 34843,
-      "sha256": "33f42c340e50da26ab6ba9487b53b40b809ea3518d7e395d8ce75d5d9da6e6a3",
+      "size_bytes": 34844,
+      "sha256": "50188ba8050c95094d42a4fc0f9838034b24151cd405ef3e5a5684135886379f",
       "source_paths": [
         "/home/mohammed/Desktop/REAL-WORK/MY_OWN_PES_CODE/PED_BENCH_SUMMARY.md",
         "/home/mohammed/Desktop/REAL-WORK/FULL_POTENTIAL/benchmarks/EXPERIMENTAL_COMPARISON.md",

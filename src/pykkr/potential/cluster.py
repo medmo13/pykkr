@@ -12,7 +12,7 @@ Radii:
     2. Touching muffin-tin radius ``r_MT(i) = (1 + overlap) * d_nn * R_N(i) / (R_N(i) + R_N(nn))``.
 
 Unit boundary:
-    ``pyms.atoms.lda.solve_atom`` operates in Hartree atomic units. This module
+    ``pykkr.atoms.lda.solve_atom`` operates in Hartree atomic units. This module
     converts the atomic Coulomb potential to Rydberg (``vc = 2 * (-Z/r + V_H)``)
     so every potential, energy, and phase shift returned here is strictly Rydberg.
 """
@@ -175,7 +175,7 @@ class MTCluster:
         shift_interstitial: bool = True,
         xalpha: float = 0.0,
     ) -> Callable[[float | np.ndarray], float | np.ndarray]:
-        """Return ``r * (V_i(r) - V_con)`` callable suitable for ``pyms.potential.phases``."""
+        """Return ``r * (V_i(r) - V_con)`` callable suitable for ``pykkr.potential.phases``."""
         sig = sigma if sigma is not None else SigmaTable(energy_ry, self.e_fermi)
         v_con = 0.0
         if shift_interstitial:
