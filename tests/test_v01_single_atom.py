@@ -1,7 +1,8 @@
-"""Automated physics and numerical tests for pyms v0.1.0 (Chapter 1)."""
+"""Automated physics and numerical tests for pyms single-atom scattering (Chapter 1)."""
 
 from __future__ import annotations
 
+import importlib.metadata
 import math
 
 import numpy as np
@@ -114,7 +115,7 @@ def test_radial_dipole_integral_matches_hydrogenic_exact() -> None:
 
 def test_conventions_and_backends() -> None:
     """Check frozen units, L indexing, and CPU/GPU backend selection."""
-    assert pyms.__version__ == "1.1.0"
+    assert pyms.__version__ == importlib.metadata.version("pyms")
     assert abs(ry_to_ev(ev_to_ry(100.0)) - 100.0) < 1e-12
     assert abs(ev_to_k(RY_TO_EV).real - 1.0) < 1e-12
     assert BOHR_TO_ANG > 0.52 and BOHR_TO_ANG < 0.53
@@ -140,3 +141,20 @@ def test_conventions_and_backends() -> None:
         arr = np.array([1.0, 2.0, 3.0])
         roundtrip = gpu.to_numpy(gpu.to_device(arr))
         assert np.allclose(roundtrip, arr)
+
+
+def test_phase_helpers_edge_cases() -> None:
+    """Scalar delta and non-positive k must be handled cleanly."""
+    k = 2.0
+    delta0 = 0.35
+    sigma_scalar = total_cross_section(delta0, k)
+    sigma_array = total_cross_section(np.array([delta0]), k)
+    assert math.isclose(sigma_scalar, sigma_array, rel_tol=1e-14)
+    assert math.isclose(sigma_scalar, (4.0 * math.pi / (k * k)) * (math.sin(delta0) ** 2), rel_tol=1e-14)
+
+    with pytest.raises(ValueError, match="positive"):
+        total_cross_section(delta0, 0.0)
+    with pytest.raises(ValueError, match="positive"):
+        total_cross_section(delta0, -1.0)
+    with pytest.raises(ValueError, match="positive"):
+        scattering_amplitude(np.array([0.1 + 0.1j]), 0.0, np.array([0.0]))

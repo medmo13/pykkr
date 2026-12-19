@@ -1,5 +1,15 @@
+---
+numbering:
+  enumerator: "A.%s"
+  heading_1: false
+---
+
 (app-a-radial)=
 # Appendix A: Detailed Derivations for Chapter 1 — Radial Solver, Phase Shifts, and Dipole Integrals
+
+<div class="chapter-badges">
+  <span class="badge-beginner">Appendix A · Derivations · Chapter 1</span>
+</div>
 
 This appendix fills in every algebraic step behind the Chapter 1 single-atom physics and numerical code. You can read each section on its own whenever you want to verify a sign, a factor of $2$, a series coefficient, or a truncation-error exponent in `src/pyms/`.
 

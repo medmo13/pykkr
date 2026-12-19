@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import numpy as np
 
+_trapezoid = getattr(np, "trapezoid", None) or getattr(np, "trapz")
+
 
 def r_factor_ra(sim: np.ndarray, exp: np.ndarray) -> float:
     """Normalized absolute reliability factor R_a = sum|c * I_s - I_e| / sum|I_e|.
@@ -47,7 +49,7 @@ def _pendry_y(energy: np.ndarray, intensity: np.ndarray, vi_ev: float) -> np.nda
     dI = np.gradient(intensity, energy)
     # Handle zero/near-zero intensities without dividing by zero.
     floor = max(1e-30, 1e-12 * float(np.max(np.abs(intensity))))
-    safe_I = np.where(np.abs(intensity) > floor, intensity, np.sign(intensity + floor) * floor)
+    safe_I = np.where(np.abs(intensity) > floor, intensity, np.where(intensity >= 0.0, floor, -floor))
     L = dI / safe_I
     return L / (1.0 + (vi_ev ** 2) * (L ** 2))
 
@@ -80,8 +82,8 @@ def r_factor_pendry(
 
     y_sim = _pendry_y(E_s, s_s, float(vi_ev))
     y_exp = _pendry_y(E_s, e_s, float(vi_ev))
-    num = float(np.trapezoid((y_sim - y_exp) ** 2, E_s))
-    den = float(np.trapezoid(y_sim ** 2 + y_exp ** 2, E_s))
+    num = float(_trapezoid((y_sim - y_exp) ** 2, E_s))
+    den = float(_trapezoid(y_sim ** 2 + y_exp ** 2, E_s))
     if den == 0.0:
         return 0.0
     return float(num / den)

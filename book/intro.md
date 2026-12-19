@@ -1,12 +1,20 @@
+---
+numbering: false
+---
+
 # Welcome to Multiple Scattering from Scratch
 
-This interactive textbook teaches you how to build a complete photoelectron diffraction (PED) code in Python from scratch. One unified codebase, **`pyms`** (`v1.1.0`), grows cleanly across **3 deeply illustrated chapters** (`v0.1` to `v1.0.0`), backed by **3 self-contained Mathematical Appendices**, **43 verified BibTeX references**, and **VESTA-grade 3D crystal and real-life Figure 1 visuals**. You derive every equation step by step, run color-coded physics experiments, and verify every result against analytical laws, CPU-to-GPU parity checks, and published experimental spectra.
+This interactive textbook teaches you how to build a complete photoelectron diffraction (PED) code in Python from scratch. One unified codebase, **`pyms`** (`v1.2.0`; scheduled for a distinct package rename before future PyPI publication to avoid collision with `py-ms`), grows cleanly across a **Setup Guide (Chapter 0)** and **3 deeply illustrated chapters** (pedagogical milestones `v0.1` to `v1.0.0`, current release `v1.2.0`), backed by **3 self-contained Mathematical Appendices**, **43 verified BibTeX references**, and **VESTA-grade 3D crystal and real-life Figure 1 visuals**. You derive every equation step by step, run color-coded physics experiments, and verify every result against analytical laws, CPU-to-GPU parity checks, and published experimental spectra.
 
 :::{note} How This Book Is Organized
-Every chapter follows the same eight-part textbook anatomy: level badge and learning objectives, physical picture with color schematics, slow step-by-step derivations with symbol tables, line-by-line code walkthroughs, live color experiments, automated Outside-Judge checks, worked exercises with collapsible `:::{dropdown}` solutions, and a recap bridging to the next version. Complete line-by-line algebraic proofs live in the **Mathematical Appendices**, while every inline citation links automatically to **43 Crossref/DataCite-verified references** in `references.bib`.
+Start with [**Chapter 0: Setup & Installation**](ch00_setup.md) to configure Python, optional CUDA GPU acceleration, and your notebook kernel in five minutes. Every subsequent chapter follows the same eight-part textbook anatomy: level badge and learning objectives, physical picture with color schematics, slow step-by-step derivations with symbol tables, line-by-line code walkthroughs, live color experiments, automated Outside-Judge checks, worked exercises with collapsible dropdown solutions, and a recap bridging to the next version. Complete line-by-line algebraic proofs live in the **Mathematical Appendices**, while every inline citation links automatically to **43 Crossref/DataCite-verified references** in `references.bib`.
 :::
 
-## The Three-Chapter Journey (`v0.1` to `v1.0.0`)
+## The Book Roadmap (Chapter 0 + Three-Chapter Journey, `v0.1` to `v1.2.0`)
+
+<span class="badge-beginner">Chapter 0 · Setup · v1.2.0</span> **Zero-to-Running Environment Setup** ([`ch00_setup.md`](ch00_setup.md))
+
+Install Python and `pyms` on Linux, macOS, or Windows (PowerShell) with `venv` or `uv`, enable optional NVIDIA CUDA GPU acceleration, pick VS Code, JupyterLab, or Google Colab, verify your setup with a five-line smoke test, and solve the top five beginner setup errors.
 
 <span class="badge-beginner">Chapter 1 · Beginner · v0.1</span> **From One Atom to Your First Diffraction Pattern**
 
@@ -22,6 +30,7 @@ Scale to high energies, heavy elements, and real surface-science benchmarks. You
 
 | Chapter | Release | Audience | Core Physics & Code Additions | Experimental Benchmarks |
 |---------|---------|----------|-------------------------------|-------------------------|
+| **Ch. 0** | `v1.2.0` | <span class="badge-beginner">Setup</span> | Linux/macOS/Windows setup (`venv`/`uv`), optional CUDA, VS Code/JupyterLab/Colab, 5-line smoke test | Environment verification |
 | **Ch. 1** | `v0.1` | <span class="badge-beginner">Beginner</span> | Numerov radial solver, phase shifts, $t_\ell$, $Y_{\ell m}$, $h_\ell^{(1)}$, refraction, single & low-order scattering | CO C 1s MFPAD (50–150 eV) |
 | **Ch. 2** | `v0.2` | <span class="badge-intermediate">Intermediate</span> | Kohn-Sham LDA, muffin-tin clusters, Hedin-Lundqvist $\Sigma$, LU & GMRES, Debye-Waller, PhD $\chi(k)$ | Sb/Ag(111) LEPD; CO/Ni(100) & h-BN/Ni(111) PhD |
 | **Ch. 3** | `v1.0.0` | <span class="badge-advanced">Advanced</span> | Axial `R-T-R`, Rehr-Albers, CPU/GPU plugin layer, Dirac spin-orbit & CDAD, community Rosetta Stone | 2H-MoS$_2$/Au(111), Ag(001), Au$_2$Sn/Au(111) XPD |

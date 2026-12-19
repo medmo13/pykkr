@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use Multiple Scattering from Scratch or the pyms package in your research or teaching, please cite it as below."
+title: "Multiple Scattering from Scratch: Photoelectron Diffraction in Python (pyms)"
+type: software
+version: "1.2.0"
+date-released: "2026-12-19"
+license:
+  - MIT
+  - CC-BY-4.0
+authors:
+  - name: "Mohammed"
+abstract: >-
+  An executable textbook and modular Python package (pyms) for multiple-scattering
+  photoelectron diffraction (PED, XPD, LEPD, and energy-scanned PhD) built from
+  first principles with CPU/GPU matrix-free axial R-T-R and Rehr-Albers
+  propagators, Kohn-Sham LDA atomic potentials, Dirac spin-orbit scattering,
+  correlated Debye-Waller damping, full mathematical appendices, and verified
+  experimental benchmark datasets.
+keywords:
+  - photoelectron diffraction
+  - multiple scattering
+  - XPD
+  - PED
+  - PhD
+  - LEPD
+  - Rehr-Albers
+  - computational physics
+preferred-citation:
+  type: book
+  title: "Multiple Scattering from Scratch: Photoelectron Diffraction in Python"
+  authors:
+    - name: "Mohammed"
+  version: "1.2.0"
+  year: 2026
+  license: CC-BY-4.0

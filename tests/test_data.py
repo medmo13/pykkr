@@ -197,3 +197,9 @@ def test_load_community_benchmarks() -> None:
 def test_dataset_path_unknown_raises() -> None:
     with pytest.raises(KeyError):
         pyms_data.dataset_path("does_not_exist")
+
+
+def test_data_dir_is_bundled_inside_package() -> None:
+    assert pyms_data.DATA_DIR.is_dir()
+    assert pyms_data.DATA_DIR.parts[-3:] == ("pyms", "_data", "experiments")
+    assert (pyms_data.DATA_DIR / "MANIFEST.json").is_file()

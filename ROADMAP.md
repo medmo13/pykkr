@@ -4,7 +4,7 @@
 
 This project delivers an executable Jupyter Book and one unified Python package (`pyms`) that builds a complete photoelectron diffraction solver from scratch across three cohesive, level-targeted chapters progressing from `v0.1` to `v1.0.0`. Heavy calculations run through a selectable plugin layer for CPU (`numpy` and `scipy`) and GPU (`torch` CUDA). Every release proves correctness against physics laws, CPU-to-GPU parity checks, and published experimental photoelectron diffraction spectra.
 
-## Release Progression (`v0.1` -> `v0.2` -> `v1.0.0` -> `v1.1.0`)
+## Release Progression (`v0.1` -> `v0.2` -> `v1.0.0` -> `v1.1.0` -> `v1.2.0`)
 
 - [x] **Chapter 1 (`v0.1`) — Beginner: From One Atom to Your First Diffraction Pattern** (`book/ch01_beginner.ipynb`)
   - Numerov 1D radial Schrödinger solver, scattering phase shifts, single-site $t$-matrix, and $1s \to kp$ radial dipole integral.
@@ -29,16 +29,23 @@ This project delivers an executable Jupyter Book and one unified Python package 
   - Textbook auto-numbering enabled across headings, figures, equations, and tables (`book/myst.yml`) with zero manual numeric heading prefixes and zero build warnings.
   - Upgraded VESTA-grade 3D ray-shaded crystal/cluster visuals, metallic schematics, real-life fcc Cu(001) + glass dome + zoom Figure 1 in Chapter 1, and seamless polar stereograms across all chapters.
 
-## Automated Outside-Judge Checks (`v1.1.0` Status)
+- [x] **Publication-Ready Edition (`v1.2.0`) — Chapter 0 Setup, Wheel Data Bundling, Legal/Citation Hygiene & Print-Quality PDF**
+  - Added [`book/ch00_setup.md`](book/ch00_setup.md) zero-to-running setup guide (Linux, macOS, Windows PowerShell, `venv`/`uv`, CUDA, VS Code/JupyterLab/Colab, 5-line smoke test, top 5 errors table).
+  - Relocated curated experimental datasets to `src/pyms/_data/experiments/` and bundled them in wheels via `importlib.resources` + `package-data` in `pyproject.toml`, bumped `numpy>=2.0` with `trapezoid`/`trapz` compatibility, and fixed `P1` numerical edge cases.
+  - Added [`LICENSE`](LICENSE) (MIT code / CC-BY-4.0 book), [`CITATION.cff`](CITATION.cff), and [`docs/FREE_SCIENTIFIC_PUBLISHING_GUIDE.md`](docs/FREE_SCIENTIFIC_PUBLISHING_GUIDE.md).
+  - Enabled chapter-scoped numbering (`1.1`, `2.1`, `3.1`, `A.1`, `B.1`, `C.1`), added descriptive figure captions across Chapters 1–3, fixed polar `90°/90°` rim label collisions, and fixed all `P0`/`P1` LaTeX PDF layout/header/TOC/bookmark warnings via `.venv/bin/python book/build_pdf.py`.
 
-1. **Physics laws** — [x] Verified: $t$-matrix unitarity $|1 + 2i t_\ell| = 1$ (~$10^{-16}$), zero-potential phase shifts (~$10^{-11}$ rad), optical theorem, hydrogenic $1s \to kp$ dipole integral, 3D Euler rotational invariance (~$10^{-15}$), and Dirac non-relativistic limit.
+## Automated Outside-Judge Checks (`v1.2.0` Status)
+
+1. **Physics laws** — [x] Verified: $t$-matrix unitarity $|1 + 2i t_\ell| = 1$ (~$10^{-16}$), zero-potential phase shifts (~$10^{-11}$ rad), optical theorem, hydrogenic $1s \to kp$ dipole integral, 3D Euler rotational invariance (`4.658e-15`), and Dirac non-relativistic limit.
 2. **Solver agreement** — [x] Verified: exact axial `R-T-R` matches dense Gaunt below $10^{-14}$; Rehr-Albers error drops monotonically with order and $kr$; weak-scattering series and GMRES match dense LU.
 3. **CPU and GPU parity** — [x] Verified: PyTorch CUDA matches NumPy CPU within `< 1e-10` (`complex128`) and `< 1e-5` (`complex64`) with strong RTX A500 speedups on dense solves and `R-T-R` GMRES.
-4. **Experimental benchmarks** — [x] Verified across 7 published experimental systems (6 `.npz` arrays + `community_benchmarks.json`) curated in `data/experiments/MANIFEST.json`: CO, Sb/Ag(111), CO/Ni(100), h-BN/Ni(111), 2H-MoS$_2$/Au(111), Ag(001), and Au$_2$Sn/Au(111).
-5. **Reproducible book build** — [x] Completed for `v1.1.0`: all 8 pages (Preface, 3 Chapters, 3 Mathematical Appendices, Master Bibliography) build cleanly into static HTML via `mystmd v1.15.0` with auto-numbering, verified BibTeX citations, and custom textbook styling (`book/custom.css`).
+4. **Experimental benchmarks** — [x] Verified across 7 published experimental systems (6 `.npz` arrays + `community_benchmarks.json`) curated in `src/pyms/_data/experiments/MANIFEST.json`: CO, Sb/Ag(111), CO/Ni(100), h-BN/Ni(111), 2H-MoS$_2$/Au(111), Ag(001), and Au$_2$Sn/Au(111).
+5. **Reproducible book builds** — [x] Completed for `v1.2.0`: all 9 HTML pages (Preface, Chapter 0 Setup, Chapters 1–3, Appendices A–C, Master Bibliography) build cleanly via `mystmd build --html`, and the print-quality PDF builds cleanly via `.venv/bin/python book/build_pdf.py`.
 
 ## Release Status
 
 - `v0.1.0` — Tagged (single-atom foundation).
 - `v1.0.0` — Tagged (unified 3-chapter textbook, full `pyms` CPU/GPU package, curated experimental benchmarks, and verified test suite).
-- `v1.1.0` — **Complete** (Textbook Edition: 3 numbered Chapters, 3 Mathematical Appendices, 43 verified BibTeX references, auto-numbering, VESTA-grade 3D crystal & real-life Figure 1 visuals).
+- `v1.1.0` — Tagged (Textbook Edition: 3 numbered Chapters, 3 Mathematical Appendices, 43 verified BibTeX references, auto-numbering, VESTA-grade 3D crystal & real-life Figure 1 visuals).
+- `v1.2.0` — **Complete** (Publication-Ready Edition: Chapter 0 Setup, wheel-bundled `src/pyms/_data/experiments/`, `LICENSE` + `CITATION.cff` + publishing guide, chapter-scoped numbering, uniform figure captions, and clean 4-pass PDF build).

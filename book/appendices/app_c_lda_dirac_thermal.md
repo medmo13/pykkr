@@ -1,7 +1,15 @@
+---
+numbering:
+  enumerator: "C.%s"
+  heading_1: false
+---
+
 (app-c-atoms)=
 # Appendix C: Detailed Derivations for Real Atoms — Kohn–Sham LDA, Muffin-Tin, Dirac Equation, Thermal Damping, and R-Factors
 
-<span class="badge-advanced">Appendix C · Real-Atom Theory & Metrics · Chapters 2–3</span>
+<div class="chapter-badges">
+  <span class="badge-advanced">Appendix C · Real-Atom Theory &amp; Metrics · Chapters 2–3</span>
+</div>
 
 This appendix derives every equation used in the real-atom, relativistic, thermal, and data-comparison modules of `pyms`. Each derivation follows the exact signs, factors of two, unit boundaries, and discretization rules implemented in `src/pyms/atoms/lda.py`, `src/pyms/potential/xc.py`, `src/pyms/potential/cluster.py`, `src/pyms/atoms/dirac.py`, `src/pyms/observables/thermal.py`, `src/pyms/observables/metrics.py`, and `src/pyms/observables/phd.py`.
 
@@ -10,7 +18,7 @@ This appendix derives every equation used in the real-atom, relativistic, therma
 
 | Module group | Unit system | Defining constants | Energy unit | Speed of light $c$ |
 |---|---|---|---|---|
-| `src/pyms/atoms/lda.py` | **Hartree** a.u. | $\hbar = m_e = e^2 / (4\pi\varepsilon_0) = 1$ | $1\text{ Ha} = 2\text{ Ry} = 27.211386\text{ eV}$ | $c_{\mathrm{Ha}} = 1/\alpha \approx 137.036$ |
+| `atoms/lda.py` | **Hartree** a.u. | $\hbar = m_e = e^2 / (4\pi\varepsilon_0) = 1$ | $1\text{ Ha} = 2\text{ Ry} = 27.211386\text{ eV}$ | $c_{\mathrm{Ha}} = 1/\alpha \approx 137.036$ |
 | `cluster.py`, `xc.py`, `dirac.py`, `operator/`, `observables/` | **Rydberg** a.u. | $\hbar = 1,\; 2m_e = 1,\; e^2 / (4\pi\varepsilon_0) = 2$ | $1\text{ Ry} = 13.605693\text{ eV}$ | $c_{\mathrm{Ry}} = 2/\alpha \approx 274.072$ |
 
 `lda.py` works in Hartree units so eigenvalues and total energies compare directly with the NIST SRD 141 atomic database [@Kotochigova1997]. Whenever LDA outputs enter the scattering layer (`result.potential_ry` or `cluster.py`), `pyms` multiplies energies and potentials by `HA_TO_RY = 2.0`. Distances remain in bohr ($a_0 = 0.529177210903\text{ \AA}$) on both sides of the boundary.

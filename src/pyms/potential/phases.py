@@ -161,19 +161,25 @@ def tl_from_delta(delta: float | np.ndarray) -> complex | np.ndarray:
 
 def scattering_amplitude(tl: np.ndarray, k: float, theta_rad: float | np.ndarray) -> np.ndarray:
     """Compute the atomic scattering amplitude f(theta) from partial-wave t_l."""
+    k_val = float(k)
+    if k_val <= 0.0:
+        raise ValueError(f"Wavenumber k must be positive, got {k_val}.")
     tl_arr = np.asarray(tl, dtype=np.complex128)
     cos_t = np.cos(theta_rad)
     amp = np.zeros_like(cos_t, dtype=np.complex128)
     for l, t_val in enumerate(tl_arr):
         amp = amp + (2 * l + 1) * t_val * eval_legendre(l, cos_t)
-    return amp / float(k)
+    return amp / k_val
 
 
 def total_cross_section(delta: float | np.ndarray, k: float) -> float:
     """Compute total elastic scattering cross section sigma_tot in bohr^2."""
-    d_arr = np.asarray(delta, dtype=float)
-    ls = np.arange(len(d_arr), dtype=float)
-    return float((4.0 * math.pi / (float(k) ** 2)) * np.sum((2.0 * ls + 1.0) * (np.sin(d_arr) ** 2)))
+    k_val = float(k)
+    if k_val <= 0.0:
+        raise ValueError(f"Wavenumber k must be positive, got {k_val}.")
+    d_arr = np.atleast_1d(np.asarray(delta, dtype=float))
+    ls = np.arange(d_arr.size, dtype=float)
+    return float((4.0 * math.pi / (k_val ** 2)) * np.sum((2.0 * ls + 1.0) * (np.sin(d_arr) ** 2)))
 
 
 def square_well_exact_phase_shift(v0_ry: float, r_mt: float, energy_ry: float, l: int) -> float:

@@ -510,15 +510,25 @@ def solve_atom(
 
 
 def richardson(values: list[float]) -> float:
-    """Richardson extrapolation for errors in even powers of h (h, h/2[, h/4])."""
-    if len(values) == 1:
+    """Richardson extrapolation for errors in even powers of h (h, h/2, ...)."""
+    n = len(values)
+    if n == 0:
+        raise ValueError("richardson() requires at least one value.")
+    if n == 1:
         return float(values[0])
-    if len(values) == 2:
+    if n == 2:
         return float((4.0 * values[1] - values[0]) / 3.0)
-    a, b, c = values
-    r1 = (4.0 * b - a) / 3.0
-    r2 = (4.0 * c - b) / 3.0
-    return float((16.0 * r2 - r1) / 15.0)
+    if n == 3:
+        a, b, c = values
+        r1 = (4.0 * b - a) / 3.0
+        r2 = (4.0 * c - b) / 3.0
+        return float((16.0 * r2 - r1) / 15.0)
+    # General Neville-style Richardson tableau for even powers of h (step ratio 2).
+    row = [float(v) for v in values]
+    for p in range(1, n):
+        factor = float(4 ** p)
+        row = [(factor * row[i + 1] - row[i]) / (factor - 1.0) for i in range(n - p)]
+    return float(row[0])
 
 
 def solve_atom_extrapolated(

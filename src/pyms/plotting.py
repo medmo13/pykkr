@@ -2667,10 +2667,15 @@ def plot_stereogram(
             ring_vals = [r_lim]
         ax.set_axisbelow(False)
         ax.set_yticks(ring_vals)
-        ax.set_yticklabels([f"{int(round(r))}°" for r in ring_vals], color="white", fontsize=8.5, fontweight="bold")
+        if len(ring_vals) > 1:
+            ring_labels = ["" if abs(r - r_lim) < 1e-6 else f"{int(round(r))}°" for r in ring_vals]
+        else:
+            ring_labels = [f"{int(round(r))}°" for r in ring_vals]
+        ax.set_yticklabels(ring_labels, color="white", fontsize=8.5, fontweight="bold")
         for lbl in ax.get_yticklabels():
             lbl.set_path_effects([pe.withStroke(linewidth=2.2, foreground="#0F172A")])
-        ax.set_rlabel_position(67.5)
+        # Place polar angle labels midway between azimuthal 0° and 45° ticks to avoid rim collisions.
+        ax.set_rlabel_position(22.5)
         ax.grid(True, color="white", alpha=0.45, linestyle="--", linewidth=0.8)
     else:
         ax.set_yticks([])

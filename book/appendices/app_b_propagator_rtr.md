@@ -1,5 +1,15 @@
+---
+numbering:
+  enumerator: "B.%s"
+  heading_1: false
+---
+
 (app-b-propagator)=
-# Detailed Derivations for Multiple Scattering: Propagators, Dyson Equation, Axial R-T-R, and Rehr–Albers
+# Appendix B: Detailed Derivations for Multiple Scattering — Propagators, Dyson Equation, Axial R-T-R, and Rehr–Albers
+
+<div class="chapter-badges">
+  <span class="badge-advanced">Appendix B · Derivations · Chapters 2–3</span>
+</div>
 
 This appendix collects the complete, step-by-step derivations behind the multiple-scattering engine in `pyms`: the free-space Green's function and its two-center angular-momentum expansion, the Dyson/KKR master equation and emitter-column locality, iterative Krylov convergence, the exact $O(\ell_{\max}^3)$ axial rotation–translation (`R-T-R`) factorization, the separable Rehr–Albers propagator, and the far-field photoemission limit with inner-potential refraction. Every sign, phase, normalization, and index convention matches the frozen contract in `docs/ARCHITECTURE_CONTRACT.md` and the reference implementations in `src/pyms/operator/{gfun,dense,rtr,rehr_albers}.py`, `src/pyms/solver/solvers.py`, `src/pyms/backends/{cpu,gpu}.py`, and `src/pyms/observables/ped.py`.
 
@@ -106,11 +116,13 @@ $$ (eq-app-b-rayleigh-conj)
 Products of three spherical harmonics integrated over the unit sphere define the **Gaunt integral** [@Gaunt1929; @Edmonds1957]:
 
 $$
+\begin{aligned}
 \mathcal{G}(L_1, L_2, L_3)
-\equiv \int_{S^2} Y_{\ell_1 m_1}(\hat{\mathbf{u}})\, Y_{\ell_2 m_2}(\hat{\mathbf{u}})\, Y_{\ell_3 m_3}(\hat{\mathbf{u}})\, d\Omega
-= \sqrt{\frac{(2\ell_1+1)(2\ell_2+1)(2\ell_3+1)}{4\pi}}
+&\equiv \int_{S^2} Y_{\ell_1 m_1}(\hat{\mathbf{u}})\, Y_{\ell_2 m_2}(\hat{\mathbf{u}})\, Y_{\ell_3 m_3}(\hat{\mathbf{u}})\, d\Omega \\
+&= \sqrt{\frac{(2\ell_1+1)(2\ell_2+1)(2\ell_3+1)}{4\pi}}
 \begin{pmatrix} \ell_1 & \ell_2 & \ell_3 \\ 0 & 0 & 0 \end{pmatrix}
 \begin{pmatrix} \ell_1 & \ell_2 & \ell_3 \\ m_1 & m_2 & m_3 \end{pmatrix}.
+\end{aligned}
 $$ (eq-app-b-gaunt)
 
 Here the Wigner $3j$ symbol is computed in **exact rational arithmetic** in `pyms.operator.gfun._w3j_exact` using Racah's finite sum [@Edmonds1957]:
@@ -210,12 +222,14 @@ $$ (eq-app-b-twocenter-final)
 where the dimensionless **`pyms` free-electron propagator block** is
 
 $$
+\begin{aligned}
 G_{iL, jL'}(\mathbf{R})
-= 4\pi i \sum_{L''} i^{\ell''}\, h_{\ell''}^{(1)}(kr)\, Y_{L''}(\hat{\mathbf{R}})
-\int_{S^2} Y_{L'}\, Y_L^*\, Y_{L''}^*\, d\Omega,
-\qquad \mathbf{R} = \mathbf{R}_i - \mathbf{R}_j,
+&= 4\pi i \sum_{L''} i^{\ell''}\, h_{\ell''}^{(1)}(kr)\, Y_{L''}(\hat{\mathbf{R}})
+\int_{S^2} Y_{L'}\, Y_L^*\, Y_{L''}^*\, d\Omega, \\
+&\qquad \mathbf{R} = \mathbf{R}_i - \mathbf{R}_j,
 \quad r = |\mathbf{R}|,
 \quad m'' = m' - m.
+\end{aligned}
 $$ (eq-app-b-G-block)
 
 :::{tip} Instant sanity checks on Eq. {eq}`eq-app-b-G-block`
@@ -330,7 +344,7 @@ $$
 = X_{jL,\, L_F}\, t_{\ell_f}^{(i_{\text{em}})}.
 $$ (eq-app-b-tau-emit-col)
 
-That is **exactly** why `pyms.observables.ped.amplitudes_to_intensity` multiplies `X_atoms` by `t0_lf` right before projecting to the detector direction! Instead of solving $N n_L = 12{,}100$ right-hand sides, we solve only $q = 3\text{--}14$ columns — a speedup of **$1{,}000\times$ or more** with **zero approximation**.
+That is **exactly** why `pyms.observables.ped.amplitudes_to_intensity` multiplies `X_atoms` by `t0_lf` right before projecting to the detector direction! Instead of solving $N n_L = 12{,}100$ right-hand sides, we solve only $q = 3$–$14$ columns — a speedup of **$1{,}000\times$ or more** with **zero approximation**.
 
 :::{tip} Reusing $X$ across detector grids and polarizations
 Because $E_{\text{emit}}$ does not depend on the photon polarization vector $\boldsymbol{\varepsilon}$, the light incidence angle, or the detector direction $\hat{\mathbf{k}}$, the master solve $(I - TG)X = E_{\text{emit}}$ runs **only once** per `(cluster geometry, energy, potential)`. Changing polarization (linear, unpolarized, circular $\pm$ for CDAD) or evaluating a 20,000-pixel stereogram only re-contracts $X$ with cheap source weights $S(m_i, L_F, \boldsymbol{\varepsilon})$ and spherical harmonics $Y_L(\hat{\mathbf{k}})$!
@@ -411,11 +425,11 @@ In `pyms.solver.solvers.estimate_spectral_radius`, $\rho(TG)$ is estimated matri
 
 ### Why Strong Low-Energy Scattering Violates $\rho(TG) < 1$
 
-For a single scatterer, unitarity gives $|t_\ell| = |\sin\delta_\ell| \le 1$, reaching its maximum $|t_\ell| = 1$ at scattering resonances ($\delta_\ell = \pi/2$). Meanwhile, the propagator block scales roughly as $|G_{00,00}(R)| = e^{-\gamma R}/(kR)$. At **low kinetic energy** (typically $E \lesssim 100\text{--}200\text{ eV}$), three effects simultaneously inflate $\rho(TG)$:
+For a single scatterer, unitarity gives $|t_\ell| = |\sin\delta_\ell| \le 1$, reaching its maximum $|t_\ell| = 1$ at scattering resonances ($\delta_\ell = \pi/2$). Meanwhile, the propagator block scales roughly as $|G_{00,00}(R)| = e^{-\gamma R}/(kR)$. At **low kinetic energy** (typically $E \lesssim 100$–$200\text{ eV}$), three effects simultaneously inflate $\rho(TG)$:
 
-1. **Small $kR$:** The factor $1/(kR)$ is large (often $\sim 0.3\text{--}0.8$ for nearest neighbors at $E = 20\text{--}50\text{ eV}$).
+1. **Small $kR$:** The factor $1/(kR)$ is large (often $\sim 0.3$–$0.8$ for nearest neighbors at $E = 20$–$50\text{ eV}$).
 2. **Large inelastic mean free path $\lambda$:** Near the minimum of the universal curve ($E \approx 50\text{ eV}$), $\lambda$ is short, but below $\sim 30\text{ eV}$, $\lambda$ rises sharply so $e^{-\gamma R} \to 1$.
-3. **Constructive forward/back-scattering resonances and high coordination:** In a dense solid with $12$ nearest neighbors (fcc Cu/Ag/Au) or along close-packed atomic chains, cooperative multiple-scattering paths amplify the leading eigenvalue well past unity ($\rho(TG) \gtrsim 1\text{--}3$).
+3. **Constructive forward/back-scattering resonances and high coordination:** In a dense solid with $12$ nearest neighbors (fcc Cu/Ag/Au) or along close-packed atomic chains, cooperative multiple-scattering paths amplify the leading eigenvalue well past unity ($\rho(TG) \gtrsim 1$–$3$).
 
 When $\rho(TG) \ge 1$, adding more orders $m$ in the Born/Neumann series **makes the error exponentially worse** — a dramatic behavior observed directly in the Au$_2$Sn/Au(111) benchmark in Chapter 3. Direct LU handles this automatically via Gaussian elimination, while matrix-free large clusters rely on **GMRES**, which converges even when $\rho(TG) > 1$ as long as eigenvalues of $A = I - TG$ stay bounded away from $0$ [@SaadSchultz1986]!
 
@@ -477,10 +491,10 @@ $$ (eq-app-b-givens-mat)
 First apply all previous rotations $\Omega_1, \dots, \Omega_{j-1}$ to the new column $\bar{\mathbf{h}}_j$. Then choose $(c_j, s_j)$ to annihilate the subdiagonal entry $b = \bar{H}_{j+1, j}$ against $a = \bar{H}_{j, j}$ (exact formula from `_generate_givens` in `src/pyms/backends/cpu.py`):
 
 $$
-r = \sqrt{|a|^2 + |b|^2},
-\qquad c_j = \frac{|a|}{r},
-\qquad s_j = \frac{a}{|a|}\,\frac{b^*}{r}
-\qquad (\text{with } c_j = 1, s_j = 0 \text{ if } b = 0;\; c_j = 0, s_j = \tfrac{b^*}{|b|} \text{ if } a = 0).
+\begin{aligned}
+r &= \sqrt{|a|^2 + |b|^2}, \qquad c_j = \frac{|a|}{r}, \qquad s_j = \frac{a}{|a|}\,\frac{b^*}{r} \\
+  &\quad \Big(c_j = 1,\; s_j = 0 \text{ if } b = 0;\quad c_j = 0,\; s_j = \tfrac{b^*}{|b|} \text{ if } a = 0\Big).
+\end{aligned}
 $$ (eq-app-b-givens-cs)
 
 Direct multiplication verifies that the bottom entry cancels identically:
@@ -628,7 +642,7 @@ where $U_q = W(R_z(\alpha_q) R_y(\beta_q))$ uses the rotated bond's smooth angle
 
 ## Separable Rehr–Albers Propagator
 
-Even at $O(\ell_{\max}^3)$ per pair, exact `R-T-R` scales with $\ell_{\max}$ as the cube. At high kinetic energies ($E \gtrsim 500\text{--}1500\text{ eV}$), $\ell_{\max} \approx k R_{\text{MT}}$ grows to $15\text{--}30$, making exact path-by-path sums expensive. Rehr and Albers [@RehrAlbers1990; @RehrAlbers2000] observed that in the axial frame along $\mathbf{R} = r\hat{\mathbf{z}}$, the dimensionless parameter
+Even at $O(\ell_{\max}^3)$ per pair, exact `R-T-R` scales with $\ell_{\max}$ as the cube. At high kinetic energies ($E \gtrsim 500$–$1500\text{ eV}$), $\ell_{\max} \approx k R_{\text{MT}}$ grows to $15$–$30$, making exact path-by-path sums expensive. Rehr and Albers [@RehrAlbers1990; @RehrAlbers2000] observed that in the axial frame along $\mathbf{R} = r\hat{\mathbf{z}}$, the dimensionless parameter
 
 $$
 z \equiv \frac{i}{\rho} = \frac{i}{kr}
@@ -696,10 +710,12 @@ $$ (eq-app-b-ra-m0)
    $$
    Multiply and sum over $\nu \ge 0$, then apply the **Chu–Vandermonde identity** $\sum_{\nu=0}^{\min(a,b)} \binom{a}{\nu}\binom{b}{\nu} = \binom{a+b}{a}$:
    $$
+   \begin{aligned}
    \sum_{\nu=0}^{\infty} \left[\frac{z^\nu}{\nu!}\frac{d^\nu \tilde{f}}{dz^\nu}\right] \left[\frac{z^\nu}{\nu!}\frac{d^\nu \tilde{g}}{dz^\nu}\right]
-   = \sum_{a, b} f_a g_b\, z^{a+b}\, a!\, b!\, \binom{a+b}{a}
-   = \sum_{a, b} f_a g_b\, (a+b)!\, z^{a+b}
+   &= \sum_{a, b} f_a g_b\, z^{a+b}\, a!\, b!\, \binom{a+b}{a} \\
+   &= \sum_{a, b} f_a g_b\, (a+b)!\, z^{a+b}
    = \frac{1}{z} \int_0^\infty e^{-u/z}\, f(u)\, g(u)\, du.
+   \end{aligned}
    $$ (eq-app-b-ra-chu)
 6. Setting $f = P_\ell(1+u)$ and $g = P_{\ell'}(1+u)$ (whose Laplace transforms are $c_\ell(z)$ and $c_{\ell'}(z)$) immediately yields Eq. {eq}`eq-app-b-ra-m0`! Notice the sum terminates automatically at $\nu = \min(\ell, \ell')$ because $c_\ell(z)$ has degree $\ell$. $\square$
 
@@ -858,7 +874,7 @@ where $R_{\ell_f} = \int_0^\infty r^3 R_{k \ell_f}(r) R_{n_i \ell_i}(r)\, dr$ is
 
 ### Exact Snell's Law Refraction Across the Surface Inner Potential $V_0$
 
-As the photoelectron leaves the crystal into vacuum, it crosses an attractive surface potential step of height $V_0 > 0$ (typically $V_0 \approx 8\text{--}15\text{ eV}$ for metals, corresponding to $V_{\text{con}} = -V_0$ relative to the vacuum level). Assuming the surface is planar and translationally invariant in the $(x, y)$ plane (surface normal along $\hat{\mathbf{z}}$):
+As the photoelectron leaves the crystal into vacuum, it crosses an attractive surface potential step of height $V_0 > 0$ (typically $V_0 \approx 8$–$15\text{ eV}$ for metals, corresponding to $V_{\text{con}} = -V_0$ relative to the vacuum level). Assuming the surface is planar and translationally invariant in the $(x, y)$ plane (surface normal along $\hat{\mathbf{z}}$):
 
 **1. Conservation of parallel wavevector.** Because the potential step $V(z)$ depends only on $z$, Noether's theorem enforces exact conservation of the lateral momentum component $\mathbf{k}_\parallel = (k_x, k_y)$:
 

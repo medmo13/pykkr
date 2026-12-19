@@ -35,7 +35,7 @@ the exact triangular rank ``Q = order*(order+1)/2``, exhibits asymptotic error
 
 from __future__ import annotations
 
-from math import comb, factorial, sqrt
+from math import comb, factorial
 
 import numpy as np
 
@@ -45,11 +45,7 @@ from .rtr import (
     frame_matrix,
     lm_index,
     pair_list,
-    rot_x,
-    rot_z,
-    taper,
     w0_matrix,
-    wigner_quad,
     _eval_axial_blocks,
     _rot_single,
 )

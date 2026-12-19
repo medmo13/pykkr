@@ -1,38 +1,57 @@
 """Loaders for curated real experimental PED/XPD/LEPD/PhD datasets.
 
-All files live under ``data/experiments/`` and are catalogued with full
-bibliographic provenance, source paths, SHA-256 checksums, array shapes,
-dtypes, and physical units in ``data/experiments/MANIFEST.json``.
+All files live inside the package under ``pyms/_data/experiments/`` and are
+catalogued with full bibliographic provenance, source paths, SHA-256
+checksums, array shapes, dtypes, and physical units in ``MANIFEST.json``.
 """
 
 from __future__ import annotations
 
+from importlib.resources import as_file, files
 import json
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 
-DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "experiments"
+_DATA_RES = files("pyms").joinpath("_data", "experiments")
+DATA_DIR: Path = Path(str(_DATA_RES))
 
 
 def _resolve_dir(data_dir: str | Path | None = None) -> Path:
     return Path(data_dir) if data_dir is not None else DATA_DIR
 
 
-def _load_npz_dict(path: Path) -> dict[str, np.ndarray]:
-    if not path.is_file():
-        raise FileNotFoundError(f"Curated dataset file not found: {path}")
-    with np.load(path, allow_pickle=False) as archive:
-        return {key: np.array(archive[key], copy=True) for key in archive.files}
+def _load_npz_dict(filename: str, data_dir: str | Path | None = None) -> dict[str, np.ndarray]:
+    if data_dir is not None:
+        path = Path(data_dir) / filename
+        if not path.is_file():
+            raise FileNotFoundError(f"Curated dataset file not found: {path}")
+        with np.load(path, allow_pickle=False) as archive:
+            return {key: np.array(archive[key], copy=True) for key in archive.files}
+    res = _DATA_RES.joinpath(filename)
+    if not res.is_file():
+        raise FileNotFoundError(f"Curated dataset file not found: {DATA_DIR / filename}")
+    with as_file(res) as path:
+        with np.load(path, allow_pickle=False) as archive:
+            return {key: np.array(archive[key], copy=True) for key in archive.files}
+
+
+def _load_json(filename: str, data_dir: str | Path | None = None) -> dict[str, Any]:
+    if data_dir is not None:
+        path = Path(data_dir) / filename
+        if not path.is_file():
+            raise FileNotFoundError(f"Data file not found: {path}")
+        return json.loads(path.read_text(encoding="utf-8"))
+    res = _DATA_RES.joinpath(filename)
+    if not res.is_file():
+        raise FileNotFoundError(f"Data file not found: {DATA_DIR / filename}")
+    return json.loads(res.read_text(encoding="utf-8"))
 
 
 def load_manifest(data_dir: str | Path | None = None) -> dict[str, Any]:
-    """Load ``data/experiments/MANIFEST.json`` with full dataset provenance."""
-    manifest_path = _resolve_dir(data_dir) / "MANIFEST.json"
-    if not manifest_path.is_file():
-        raise FileNotFoundError(f"Manifest not found: {manifest_path}")
-    return json.loads(manifest_path.read_text(encoding="utf-8"))
+    """Load bundled ``MANIFEST.json`` with full dataset provenance."""
+    return _load_json("MANIFEST.json", data_dir)
 
 
 def list_datasets(data_dir: str | Path | None = None) -> list[str]:
@@ -68,7 +87,7 @@ def load_co_adachi2012(
     with keys ``theta_grid_deg``, ``phi_exp_deg``, ``i_exp``, ``sigma_exp``,
     ``afp_gs``, ``afp_ch``, ``afp_mat``, ``fpms``, and ``mt``.
     """
-    data = _load_npz_dict(_resolve_dir(data_dir) / "co_adachi2012.npz")
+    data = _load_npz_dict("co_adachi2012.npz", data_dir)
     if energy_ev is None:
         return data
 
@@ -100,7 +119,7 @@ def load_sbag111(
     If ``hv_ev`` is 80 or 90, returns a simplified dictionary for that photon energy
     (``phi_exp_deg``, ``i_exp``, ``theta_deg``, ``hv_ev``, ``gpu``, ``lu``, and ``se_n1..n8``).
     """
-    data = _load_npz_dict(_resolve_dir(data_dir) / "sbag111_cruguel1997.npz")
+    data = _load_npz_dict("sbag111_cruguel1997.npz", data_dir)
     if hv_ev is None:
         return data
     if hv_ev not in (80, 90):
@@ -143,7 +162,7 @@ def load_phd_benchmark(
     ``phd_hoeft2003_osterwalder1995.npz``. Otherwise returns only the selected
     system's arrays with the prefix stripped.
     """
-    data = _load_npz_dict(_resolve_dir(data_dir) / "phd_hoeft2003_osterwalder1995.npz")
+    data = _load_npz_dict("phd_hoeft2003_osterwalder1995.npz", data_dir)
     if system is None:
         return data
     norm = system.lower().strip()
@@ -163,7 +182,7 @@ def load_mos2_bana2018(data_dir: str | Path | None = None) -> dict[str, np.ndarr
     ``pred_fpms``, ``pred_mt``), regular simulation grids, and a binned
     experimental map (``chi_exp_binned`` with boolean mask ``chi_exp_binned_valid``).
     """
-    return _load_npz_dict(_resolve_dir(data_dir) / "mos2_bana2018.npz")
+    return _load_npz_dict("mos2_bana2018.npz", data_dir)
 
 
 def load_ag001_liang2018(data_dir: str | Path | None = None) -> dict[str, np.ndarray]:
@@ -175,7 +194,7 @@ def load_ag001_liang2018(data_dir: str | Path | None = None) -> dict[str, np.nda
     ``theta in [0, 70] deg`` and ``phi in [30, 127] deg``, plus radius-sweep
     reference simulations and fine anti-aliased 2D maps.
     """
-    return _load_npz_dict(_resolve_dir(data_dir) / "ag001_liang2018.npz")
+    return _load_npz_dict("ag001_liang2018.npz", data_dir)
 
 
 def load_au2sn_hochhaus2025(data_dir: str | Path | None = None) -> dict[str, np.ndarray]:
@@ -187,7 +206,7 @@ def load_au2sn_hochhaus2025(data_dir: str | Path | None = None) -> dict[str, np.
     Full 360 deg azimuthal scan on a ``(71, 360)`` grid (``theta in [2, 72] deg``)
     with EDAC, GPU GMRES, Dense LU, and series-expansion comparison maps.
     """
-    return _load_npz_dict(_resolve_dir(data_dir) / "au2sn_hochhaus2025.npz")
+    return _load_npz_dict("au2sn_hochhaus2025.npz", data_dir)
 
 
 def load_community_benchmarks(data_dir: str | Path | None = None) -> dict[str, Any]:
@@ -197,10 +216,7 @@ def load_community_benchmarks(data_dir: str | Path | None = None) -> dict[str, A
     ``AFPMST``, ``FPMS``, and ``MT`` from PED-Bench v1.0, Suite 1/2 full-potential
     experimental validations, and Conv_EYE experimental benchmarks.
     """
-    path = _resolve_dir(data_dir) / "community_benchmarks.json"
-    if not path.is_file():
-        raise FileNotFoundError(f"Community benchmarks file not found: {path}")
-    return json.loads(path.read_text(encoding="utf-8"))
+    return _load_json("community_benchmarks.json", data_dir)
 
 
 __all__ = [

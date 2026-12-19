@@ -7,7 +7,6 @@ import math
 import numpy as np
 import pytest
 
-from pyms.conventions import ANG_TO_BOHR
 from pyms.observables import (
     amplitudes_to_intensity,
     angle_grid_hemisphere,
@@ -27,7 +26,6 @@ from pyms.observables import (
     r_factor_ra,
     refract_angles,
     source_weights,
-    theta_scan_geometry,
 )
 from pyms.api import Cluster, dipole_sources, observe, prepare, solve
 
@@ -474,3 +472,36 @@ def test_api_muffin_tin_e_fermi_and_core_dipoles_regression():
     # Buried emitter (depth=5.0) at/below horizon attenuates strictly to 0
     assert np.allclose(i_tot, 0.0, atol=1e-30)
     assert np.allclose(i_dir, 0.0, atol=1e-30)
+
+
+def test_edge_cases_floor_and_zero_kdir() -> None:
+    """Regression tests for -floor division safety, scalar richardson, and zero kdir guard."""
+    from pyms.atoms.lda import richardson
+    from pyms.observables.metrics import _pendry_y
+
+    # _pendry_y must never emit NaN when intensity == -floor
+    energy = np.array([10.0, 12.0, 14.0])
+    intensity = np.array([1.0, -1e-12, 1.0])
+    y_val = _pendry_y(energy, intensity, 4.0)
+    assert np.all(np.isfinite(y_val))
+
+    # compute_chi must stay finite when smoothed background crosses -floor
+    chi_val = compute_chi(energy, np.array([1.0, -1.0, 1.0]), smooth_sigma=0.2, method="gaussian")
+    assert np.all(np.isfinite(chi_val))
+
+    # Zero-norm direction vector in observe() must raise ValueError instead of returning NaN
+    cl = Cluster(positions_ang=np.array([[0.0, 0.0, 0.0]]), species=["Cu"], emitter_idx=0)
+    tl_dummy = np.array([[0.2 + 0.1j, 0.1 + 0.05j, 0.05 + 0.01j]])
+    sys = prepare(cl, 100.0, lmax=2, tl=tl_dummy, backend="cpu", propagator="rtr")
+    src = dipole_sources(sys, core="1s", polarization="linear")
+    waves = solve(sys, src, method="dense_lu")
+    with pytest.raises(ValueError, match="strictly positive norm"):
+        observe(waves, np.array([[0.0, 0.0, 0.0]]))
+
+    # richardson() handles empty input and >3 levels cleanly
+    with pytest.raises(ValueError, match="at least one"):
+        richardson([])
+    # f(h) = 1 + 0.5*h^2 - 0.1*h^4 + 0.02*h^6 extrapolated to h -> 0
+    hs = [1.0, 0.5, 0.25, 0.125]
+    vals = [1.0 + 0.5 * h**2 - 0.1 * h**4 + 0.02 * h**6 for h in hs]
+    assert richardson(vals) == pytest.approx(1.0, abs=1e-12)

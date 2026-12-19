@@ -24,7 +24,6 @@ import pytest
 from scipy.special import spherical_jn, spherical_yn
 
 from pyms.operator import (
-    FRAME_Q,
     RTROperator,
     RehrAlbersOperator,
     axial_table,

@@ -77,14 +77,17 @@ class Cluster:
 
     @property
     def positions_bohr(self) -> np.ndarray:
+        """Atomic positions converted from Angstrom to Bohr radii."""
         return self.positions_ang * ANG_TO_BOHR
 
     @property
     def atomic_numbers(self) -> np.ndarray:
+        """Integer atomic numbers ``Z`` corresponding to ``species``."""
         return np.array([_species_to_z(s) for s in self.species], dtype=int)
 
     @property
     def depth_bohr(self) -> np.ndarray:
+        """Non-negative depth below the surface plane in Bohr radii."""
         z_surf_ang = float(np.max(self.positions_ang[:, 2])) if self.z_surf_ang is None else float(self.z_surf_ang)
         z_surf_bohr = z_surf_ang * ANG_TO_BOHR
         return np.maximum(z_surf_bohr - self.positions_bohr[:, 2], 0.0)
@@ -577,6 +580,8 @@ def observe(
         if kd.shape[-1] != 3:
             raise ValueError(f"angles must be (theta_deg, phi_deg) or array [nd, 3], got shape {kd.shape}.")
         norms = np.linalg.norm(kd, axis=-1, keepdims=True)
+        if np.any(norms <= 0.0):
+            raise ValueError("Direction vectors in angles must have strictly positive norm.")
         kdir_int = kd / norms
         th_eff = np.degrees(np.arccos(np.clip(kdir_int[:, 2], -1.0, 1.0)))
         ph_flat = np.degrees(np.arctan2(kdir_int[:, 1], kdir_int[:, 0])) % 360.0

@@ -61,7 +61,7 @@ def compute_chi(
         raise ValueError(f"Unknown background method {method!r}. Expected 'gaussian' or 'poly'.")
 
     floor = max(1e-30, 1e-12 * float(np.max(np.abs(I0))))
-    safe_I0 = np.where(np.abs(I0) > floor, I0, np.sign(I0 + floor) * floor)
+    safe_I0 = np.where(np.abs(I0) > floor, I0, np.where(I0 >= 0.0, floor, -floor))
     return (I - I0) / safe_I0
 
 
